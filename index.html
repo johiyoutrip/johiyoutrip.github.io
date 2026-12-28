@@ -479,6 +479,19 @@
   .lg-item.sp b { color: var(--point); }
 
   .foot { margin-top: 2px; padding: 2px 4px 0; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .foot-visit { margin: 0; }
+  .visit-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 8px; padding: 3px 10px 3px 9px; border-radius: 999px;
+    background: var(--point-bg); color: var(--point);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45;
+  }
+  .visit-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; flex: 0 0 auto; }
+  .visit-pill b { font-weight: 900; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .visit-pill { border-color: rgba(96, 165, 250, 0.24); }
+  }
 
   @media (min-width: 720px) {
     .wrap { padding: 0 24px; }
@@ -512,6 +525,9 @@
   <main id="stage"></main>
 
   <footer class="foot">
+    <div class="foot-visit">
+      <span class="visit-pill" id="visitPill" hidden>누적 방문 <b id="visitCount">0</b>회</span>
+    </div>
     <strong>출처: 조하이유</strong> · 2026-12-28 기준 · 인천공항공사·국토교통부·관세청·외교부·항공사 공식 안내 기준. 카운터·운영시간·규정은 당일 공식 안내를 우선 확인하세요.
   </footer>
 </div>
@@ -3561,6 +3577,31 @@
 
   navStack.push(homeEntry);
   renderNav();
+})();
+</script>
+<script>
+/* 방문자 수 카운터 — Abacus(abacus.jasoncameron.dev) 무료 JSON 카운터. 가입·키·쿠키·개인정보 수집 없음.
+   같은 탭 새로고침은 sessionStorage로 중복 집계하지 않고, 오프라인·차단 등 실패 시 조용히 숨김. */
+(function () {
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  var NS = 'johiyoutrip.github.io', KEY = 'visits';
+  var FLAG = 'johiyoutrip.visitCounted';
+  var pill = document.getElementById('visitPill');
+  var out = document.getElementById('visitCount');
+  if (!pill || !out || !window.fetch) return;
+  var counted = false;
+  try { counted = sessionStorage.getItem(FLAG) === '1'; } catch (e) {}
+  var url = BASE + (counted ? 'get/' : 'hit/') + NS + '/' + KEY;
+  fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var n = data && Number(data.value);
+      if (typeof n !== 'number' || !isFinite(n)) throw new Error('bad value');
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      out.textContent = n.toLocaleString('ko-KR');
+      pill.hidden = false;
+    })
+    .catch(function () { pill.hidden = true; });
 })();
 </script>
 </body>
