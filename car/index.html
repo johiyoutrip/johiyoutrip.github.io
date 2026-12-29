@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="자동차 경고등의 색·뜻·지금 할 일과 사고 대응을 3초 만에 확인하는 자동차 경고등 치트시트 (출처: 조하이유)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="조하이유">
+<meta property="og:title" content="가끔 떠서 헷갈리는 자동차 경고등">
+<meta property="og:description" content="자동차 경고등의 색·뜻·지금 할 일과 사고 대응을 3초 만에 확인하는 자동차 경고등 치트시트 (출처: 조하이유)">
+<meta property="og:url" content="https://johiyoutrip.github.io/car/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<title>가끔 떠서 헷갈리는 자동차 경고등 | 조하이유</title>
+<style>
+  :root {
+    --ground: #F4F6F9;
+    --card: #FFFFFF;
+    --fill: #F3F5F8;
+    --line: rgba(17, 18, 20, 0.07);
+    --text: #111318;
+    --quiet: #5B6472;
+    --faint: #6E7683;
+    --warn-bg: #FEF2F2;
+    --warn-ink: #B91C1C;
+    --good-bg: #F0FDF4;
+    --good-ink: #15803D;
+    --point: #2563EB;
+    --point-bg: #EFF6FF;
+    --r-card: 18px;
+    --r-part: 12px;
+    --f-bg: #EFF6FF;
+    --f-bd: #BFDBFE;
+    --f-ink: #1D4ED8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #9AA3AF;
+      --warn-bg: rgba(248, 113, 113, 0.14);
+      --warn-ink: #FCA5A5;
+      --good-bg: rgba(74, 222, 128, 0.14);
+      --good-ink: #86EFAC;
+      --point: #60A5FA;
+      --point-bg: rgba(96, 165, 250, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 상단 바 */
+  .topbar { position: sticky; top: 0; z-index: 60; margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; background: var(--ground); }
+  body:not(.home-mode) .topbar { border-bottom: 1px solid var(--line); }
+  .topbar-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tb-title { font-size: 17.5px; font-weight: 800; letter-spacing: -0.03em; padding: 6px 2px; line-height: 1.3; }
+  .back-main {
+    appearance: none; border: 0; flex: 0 0 auto;
+    min-height: 48px; padding: 0 16px 0 12px; border-radius: 14px;
+    background: #1D4ED8; color: #FFFFFF;
+    font: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer; box-shadow: 0 2px 0 #1E3A8A; white-space: nowrap;
+    transition: transform 120ms ease;
+  }
+  .back-main:active { transform: scale(0.95); }
+  @media (prefers-color-scheme: dark) {
+    .back-main { background: #60A5FA; color: #0B1220; box-shadow: 0 2px 0 #1E40AF; }
+  }
+  .crumb { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; overflow-wrap: anywhere; }
+  .home-btn {
+    appearance: none; flex: 0 0 auto;
+    min-height: 44px; padding: 0 11px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .home-btn:active { transform: scale(0.96); }
+
+  /* 홈 */
+  #homeScreen { display: none; flex-direction: column; gap: 14px; }
+  body.home-mode #homeScreen { display: flex; }
+  body.home-mode main { display: none; }
+  .home-head { padding: 4px 2px 0; }
+  .home-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .home-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .folder-tile {
+    appearance: none; font: inherit; text-align: left;
+    color: var(--text); border: 1px solid var(--line); border-radius: var(--r-card);
+    padding: 18px 16px; min-height: 104px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    cursor: pointer; min-width: 0;
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  .folder-tile:active { transform: scale(0.97); opacity: 0.9; }
+  .folder-tile .ft-name { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #FFFFFF; }
+  .folder-tile .ft-desc { font-size: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .folder-tile { border: none; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10); }
+
+  .folder-tile[data-folder="panic"]  { background: #991B1B; grid-column: 1 / -1; min-height: 118px; padding: 20px 18px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(127, 29, 29, 0.28); }
+  .folder-tile[data-folder="panic"] .ft-name { font-size: 25px; letter-spacing: -0.03em; }
+  .folder-tile[data-folder="panic"] .ft-desc { font-size: 13px; }
+  .folder-tile[data-folder="sudden"] { background: #B91C1C; }
+  .folder-tile[data-folder="red"]    { background: #DC2626; }
+  .folder-tile[data-folder="amber"]  { background: #D97706; }
+  .folder-tile[data-folder="ev"]     { background: #059669; }
+  .folder-tile[data-folder="crash"]  { background: #0F172A; }
+  .folder-tile[data-folder="phone"]  { background: #BE123C; }
+  .folder-tile[data-folder="tire"]   { background: #334155; }
+  .folder-tile[data-folder="hw"]     { background: #1D4ED8; }
+  .folder-tile[data-folder="tow"]    { background: #0F766E; }
+  .folder-tile[data-folder="copy"]   { background: #0891B2; }
+
+  body[data-active-folder="panic"]  { --f-bg: #FEF2F2; --f-bd: #FCA5A5; --f-ink: #991B1B; }
+  body[data-active-folder="sudden"] { --f-bg: #FEF2F2; --f-bd: #FECACA; --f-ink: #B91C1C; }
+  body[data-active-folder="red"]    { --f-bg: #FEF2F2; --f-bd: #FECACA; --f-ink: #DC2626; }
+  body[data-active-folder="amber"]  { --f-bg: #FFFBEB; --f-bd: #FDE68A; --f-ink: #B45309; }
+  body[data-active-folder="ev"]     { --f-bg: #ECFDF5; --f-bd: #A7F3D0; --f-ink: #047857; }
+  body[data-active-folder="crash"]  { --f-bg: #F1F5F9; --f-bd: #CBD5E1; --f-ink: #0F172A; }
+  body[data-active-folder="phone"]  { --f-bg: #FFF1F2; --f-bd: #FECDD3; --f-ink: #BE123C; }
+  body[data-active-folder="tire"]   { --f-bg: #F1F5F9; --f-bd: #CBD5E1; --f-ink: #334155; }
+  body[data-active-folder="hw"]     { --f-bg: #EFF6FF; --f-bd: #BFDBFE; --f-ink: #1D4ED8; }
+  body[data-active-folder="tow"]    { --f-bg: #F0FDFA; --f-bd: #99F6E4; --f-ink: #0F766E; }
+  body[data-active-folder="copy"]   { --f-bg: #ECFEFF; --f-bd: #A5F3FC; --f-ink: #0E7490; }
+
+  @media (prefers-color-scheme: dark) {
+    body[data-active-folder="panic"]  { --f-bg: rgba(153,27,27,0.26); --f-bd: rgba(248,113,113,0.55); --f-ink: #FCA5A5; }
+    body[data-active-folder="sudden"] { --f-bg: rgba(185,28,28,0.22); --f-bd: rgba(248,113,113,0.5); --f-ink: #FCA5A5; }
+    body[data-active-folder="red"]    { --f-bg: rgba(220,38,38,0.22); --f-bd: rgba(248,113,113,0.45); --f-ink: #FCA5A5; }
+    body[data-active-folder="amber"]  { --f-bg: rgba(217,119,6,0.22); --f-bd: rgba(251,191,36,0.45); --f-ink: #FCD34D; }
+    body[data-active-folder="ev"]     { --f-bg: rgba(5,150,105,0.22); --f-bd: rgba(52,211,153,0.45); --f-ink: #6EE7B7; }
+    body[data-active-folder="crash"]  { --f-bg: rgba(51,65,85,0.45); --f-bd: rgba(148,163,184,0.45); --f-ink: #E2E8F0; }
+    body[data-active-folder="phone"]  { --f-bg: rgba(190,18,60,0.24); --f-bd: rgba(251,113,133,0.45); --f-ink: #FDA4AF; }
+    body[data-active-folder="tire"]   { --f-bg: rgba(100,116,139,0.24); --f-bd: rgba(148,163,184,0.45); --f-ink: #CBD5E1; }
+    body[data-active-folder="hw"]     { --f-bg: rgba(37,99,235,0.22); --f-bd: rgba(96,165,250,0.45); --f-ink: #93C5FD; }
+    body[data-active-folder="tow"]    { --f-bg: rgba(15,118,110,0.24); --f-bd: rgba(45,212,191,0.45); --f-ink: #5EEAD4; }
+    body[data-active-folder="copy"]   { --f-bg: rgba(8,145,178,0.22); --f-bd: rgba(34,211,238,0.45); --f-ink: #67E8F9; }
+  }
+
+  /* 폴더 화면 */
+  .folder-head { padding: 2px 2px 0; }
+  .folder-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .folder-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card { background: var(--card); border-radius: var(--r-card); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card.kawi-card { padding: 14px 14px 16px; }
+  .card h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .lead { margin: 0; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .lead b { color: var(--text); font-weight: 800; }
+  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.55; }
+
+  /* 한 줄 결론 배너 */
+  .tldr-bar {
+    display: block;
+    background: var(--f-ink);
+    color: #FFFFFF;
+    border: 2px solid var(--f-ink);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 16.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tldr-bar { color: #0B1220; }
+  }
+
+  /* 카위 칩 */
+  .kawi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kawi-chip {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700;
+    min-height: 44px; padding: 0 13px; border-radius: 12px;
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .kawi-chip:active { transform: scale(0.96); }
+  .kawi-chip.is-red { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; font-weight: 800; }
+  .kawi-chip.is-red.on { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .kawi-chip.is-amber { background: #FFF7ED; border-color: #FDBA74; color: #C2410C; font-weight: 800; }
+  .kawi-chip.is-amber.on { background: #EA580C; border-color: #EA580C; color: #FFFFFF; }
+  .kawi-chip.is-green { background: #F0FDF4; border-color: #86EFAC; color: #15803D; font-weight: 800; }
+  .kawi-chip.is-green.on { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .kawi-chip.is-blue { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; font-weight: 800; }
+  .kawi-chip.is-blue.on { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+  .kawi-body { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .kawi-body .kawi-body { margin-top: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .kawi-chip { background: #1E293B; border-color: #475569; color: #E2E8F0; }
+    .kawi-chip.is-red { background: rgba(220,38,38,0.18); border-color: rgba(248,113,113,0.55); color: #FCA5A5; }
+    .kawi-chip.is-red.on { background: #DC2626; border-color: #EF4444; color: #FFFFFF; }
+    .kawi-chip.is-amber { background: rgba(234,88,12,0.18); border-color: rgba(251,146,60,0.55); color: #FDBA74; }
+    .kawi-chip.is-amber.on { background: #EA580C; border-color: #FB923C; color: #FFFFFF; }
+    .kawi-chip.is-green { background: rgba(22,163,74,0.18); border-color: rgba(74,222,128,0.55); color: #86EFAC; }
+    .kawi-chip.is-green.on { background: #16A34A; border-color: #22C55E; color: #FFFFFF; }
+    .kawi-chip.is-blue { background: rgba(37,99,235,0.2); border-color: rgba(96,165,250,0.55); color: #93C5FD; }
+    .kawi-chip.is-blue.on { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
+  }
+
+  /* 경고등 표시 */
+  .lamp-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .lamp-panel {
+    background: radial-gradient(130% 120% at 50% 25%, #1F2937 0%, #0B1220 72%);
+    border-radius: 18px; padding: 14px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .lamp-panel svg { width: 108px; height: 108px; display: block; }
+  .lamp-t-red .lamp-panel svg { color: #FF5252; filter: drop-shadow(0 0 12px rgba(255, 60, 60, 0.55)); }
+  .lamp-t-amber .lamp-panel svg { color: #FFB020; filter: drop-shadow(0 0 12px rgba(255, 170, 30, 0.5)); }
+  .lamp-t-green .lamp-panel svg { color: #34D399; filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.45)); }
+  .lamp-t-blue .lamp-panel svg { color: #60A5FA; filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5)); }
+  .lamp-cap { text-align: center; font-size: 11.5px; color: var(--faint); font-weight: 700; margin-top: -4px; }
+  .lamp-name { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; }
+  .lamp-meaning { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.55; }
+  .lamp-meaning .m-k { color: var(--quiet); font-weight: 800; margin-right: 5px; }
+  .lamp-do { display: flex; gap: 9px; align-items: flex-start; background: var(--fill); border-radius: 14px; padding: 12px 13px; }
+  .lamp-do .do-k { flex: 0 0 auto; font-size: 12px; font-weight: 900; color: #FFFFFF; background: #111827; padding: 3px 9px; border-radius: 999px; margin-top: 1px; white-space: nowrap; }
+  .lamp-t-red .lamp-do .do-k { background: #DC2626; }
+  .lamp-t-amber .lamp-do .do-k { background: #EA580C; }
+  .lamp-t-green .lamp-do .do-k { background: #16A34A; }
+  .lamp-t-blue .lamp-do .do-k { background: #2563EB; }
+  .lamp-do .do-t { font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--text); }
+  .lamp-fine { font-size: 12.5px; color: var(--quiet); line-height: 1.55; margin: 0; }
+  .lamp-fine b { color: var(--text); font-weight: 800; }
+
+  /* 점등 vs 점멸 */
+  .split-state { border: 1.5px solid transparent; border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; }
+  .split-state.s-amber { background: #FFF7ED; border-color: #FDBA74; }
+  .split-state.s-red { background: #FEF2F2; border-color: #FCA5A5; }
+  .split-state .lamp-do { background: rgba(255, 255, 255, 0.65); }
+  .ss-h { display: flex; align-items: center; gap: 8px; }
+  .ss-b { font-size: 15px; font-weight: 900; padding: 2px 10px; border-radius: 999px; color: #FFFFFF; }
+  .s-amber .ss-b { background: #EA580C; }
+  .s-red .ss-b { background: #DC2626; }
+  .ss-s { font-size: 12px; font-weight: 800; color: var(--quiet); }
+  @media (prefers-color-scheme: dark) {
+    .split-state.s-amber { background: rgba(234, 88, 12, 0.16); border-color: rgba(251, 146, 60, 0.5); }
+    .split-state.s-red { background: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.55); }
+    .split-state .lamp-do { background: rgba(255, 255, 255, 0.06); }
+  }
+
+  /* 규칙 리스트 */
+  .rules { display: flex; flex-direction: column; gap: 10px; }
+  .rule { display: flex; flex-direction: column; gap: 2px; }
+  .rule + .rule { border-top: 1px solid var(--line); padding-top: 10px; }
+  .rule .r-h { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; letter-spacing: -0.01em; }
+  .rule .r-b { font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .rule .r-b b { color: var(--text); font-weight: 800; }
+  .rule.accent { background: var(--fill); border-radius: var(--r-part); padding: 12px 14px; }
+  .rule.accent + .rule { border-top: 0; padding-top: 0; }
+
+  .callout { border-radius: var(--r-part); padding: 11px 13px; font-size: 13.5px; line-height: 1.55; font-weight: 700; }
+  .callout.point { background: var(--f-bg); color: var(--f-ink); }
+  .callout.danger { background: #FEF2F2; color: #B91C1C; }
+  .callout b { font-weight: 900; }
+  @media (prefers-color-scheme: dark) {
+    .callout.danger { background: rgba(220, 38, 38, 0.16); color: #FCA5A5; }
+  }
+
+  /* 표 */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; font-size: 12px; font-weight: 800; color: var(--quiet); padding: 4px 4px 8px; border-bottom: 1px solid var(--line); }
+  .tbl th.ta-r, .tbl td.ta-r { text-align: right; }
+  .tbl td { padding: 9px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl .t-main { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .tbl .t-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; margin-top: 1px; }
+
+  /* 불가능 / 가능 */
+  .yn { border-radius: 16px; padding: 14px 14px 10px; border: 1.5px solid; }
+  .yn-no { background: #FEF2F2; border-color: #EF4444; }
+  .yn-yes { background: #F0FDF4; border-color: #16A34A; }
+  .yn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .yn-badge { display: inline-flex; align-items: center; font-size: 14px; font-weight: 900; color: #FFFFFF; padding: 3px 11px; border-radius: 999px; letter-spacing: -0.01em; }
+  .yn-no .yn-badge { background: #DC2626; }
+  .yn-yes .yn-badge { background: #16A34A; }
+  .yn-sub { font-size: 12px; font-weight: 700; color: #B91C1C; }
+  .yn-yes .yn-sub { color: #15803D; }
+  .yn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .yn-list li { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-top: 1px solid rgba(220, 38, 38, 0.16); }
+  .yn-yes .yn-list li { border-top-color: rgba(22, 163, 74, 0.2); }
+  .yn-list li:first-child { border-top: 0; }
+  .yn-ic { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #FFFFFF; margin-top: 1px; }
+  .yn-no .yn-ic { background: #DC2626; }
+  .yn-yes .yn-ic { background: #16A34A; }
+  .yn-yes .steps { gap: 7px; }
+  .yn-yes .step { background: rgba(255, 255, 255, 0.72); padding: 10px 12px; }
+  .yn-yes .step-n { background: #16A34A; color: #FFFFFF; }
+  .yn-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .yn-d { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 1px; }
+  .yn-d b { color: var(--text); font-weight: 800; }
+  @media (prefers-color-scheme: dark) {
+    .yn-no { background: rgba(220, 38, 38, 0.13); border-color: rgba(248, 113, 113, 0.55); }
+    .yn-yes { background: rgba(22, 163, 74, 0.13); border-color: rgba(74, 222, 128, 0.55); }
+    .yn-no .yn-sub { color: #FCA5A5; }
+    .yn-yes .yn-sub { color: #86EFAC; }
+    .yn-list li { border-top-color: rgba(248, 113, 113, 0.22); }
+    .yn-yes .yn-list li { border-top-color: rgba(74, 222, 128, 0.25); }
+    .yn-yes .step { background: rgba(255, 255, 255, 0.07); }
+  }
+
+  /* 절차 스텝 */
+  .steps { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; background: var(--fill); border-radius: 14px; padding: 12px; }
+  .step-n { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-ink); color: var(--card); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .step-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .step-d { font-size: 13px; color: var(--quiet); line-height: 1.55; margin-top: 1px; }
+  .step-d b { color: var(--text); font-weight: 800; }
+
+  /* 3초 요약 타일 */
+  .qsteps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qstep { display: flex; align-items: center; gap: 9px; background: #FEF2F2; border: 1.5px solid #FCA5A5; border-radius: 14px; padding: 10px 11px; min-width: 0; }
+  .qs-n { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #B91C1C; color: #fff; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .qs-t { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .qs-t b { font-weight: 900; }
+  @media (prefers-color-scheme: dark) {
+    .qstep { background: rgba(185, 28, 28, 0.18); border-color: rgba(248, 113, 113, 0.55); }
+    .qs-n { background: #DC2626; }
+  }
+
+  /* 비트박스 4행 */
+  .bit { display: flex; flex-direction: column; gap: 6px; }
+  .bit-row { display: flex; align-items: center; gap: 10px; background: #FEF2F2; border-radius: 14px; padding: 8px 12px; }
+  .bit-l { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px; background: #DC2626; color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .bit-t { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .bit-t small { display: block; font-size: 12px; font-weight: 700; color: var(--quiet); }
+  @media (prefers-color-scheme: dark) {
+    .bit-row { background: rgba(220, 38, 38, 0.15); }
+  }
+
+  /* 긴급 전화 배너 */
+  .emerg-card { background: #DC2626; color: #FFFFFF; gap: 10px; }
+  .emerg-card h2 { color: #FFFFFF; font-size: 18px; }
+  .emerg-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .emerg-btn {
+    display: flex; flex-direction: column; gap: 1px; text-decoration: none;
+    background: #FFFFFF; color: #B91C1C; border-radius: 14px; padding: 11px 12px 10px;
+    min-height: 44px; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease;
+  }
+  .emerg-btn:active { transform: scale(0.97); }
+  .e-num { font-size: 29px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.12; }
+  .e-name { font-size: 13.5px; font-weight: 800; color: #111318; }
+  .e-desc { font-size: 11.5px; font-weight: 700; color: #6B7280; line-height: 1.35; }
+  .emerg-card .fine { color: rgba(255, 255, 255, 0.9); }
+
+  /* tel 버튼 */
+  .tel-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 12px; border-radius: 12px;
+    background: var(--f-bg); border: 1.5px solid var(--f-bd); color: var(--f-ink);
+    font-weight: 900; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tel-btn:active { transform: scale(0.96); }
+
+  /* 전화 · 폴더 이동 버튼 줄 */
+  .call-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goto-btn {
+    appearance: none; font: inherit; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border-radius: 12px;
+    background: var(--card); border: 1.5px solid var(--f-bd); color: var(--f-ink);
+    font-weight: 800; font-size: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease;
+  }
+  .goto-btn:active { transform: scale(0.96); }
+
+  /* 공기압 */
+  .psi-box { background: var(--f-bg); border: 1.5px solid var(--f-bd); border-radius: 16px; padding: 14px 16px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .psi-v { font-size: 40px; font-weight: 900; letter-spacing: -0.04em; color: var(--f-ink); line-height: 1.1; }
+  .psi-u { font-size: 16px; font-weight: 900; color: var(--f-ink); }
+  .psi-s { flex: 1 1 100%; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .psi-trio { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; }
+  .pt-col { border-radius: 16px; padding: 14px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 2px solid transparent; }
+  .pt-summer { background: #FFF7ED; border-color: #FDBA74; color: #C2410C; }
+  .pt-mid { background: #1E293B; border-color: #0F172A; color: #FFFFFF; }
+  .pt-winter { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+  .pt-lbl { font-size: 13px; font-weight: 800; opacity: 0.92; }
+  .pt-sign { font-size: 38px; font-weight: 900; line-height: 1; margin: 2px 0; }
+  .pt-num { font-size: 27px; font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+  .pt-sub { font-size: 12px; font-weight: 800; opacity: 0.9; }
+  .pt-tip { font-size: 11px; font-weight: 700; opacity: 0.78; margin-top: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .pt-summer { background: #431407; border-color: #EA580C; color: #FDBA74; }
+    .pt-mid { background: #0F172A; border-color: #475569; color: #F8FAFC; }
+    .pt-winter { background: #172554; border-color: #3B82F6; color: #93C5FD; }
+  }
+
+  /* 동전 팁 */
+  .coin-box { display: flex; gap: 12px; align-items: center; background: var(--fill); border-radius: 14px; padding: 12px; }
+  .coin-svg { flex: 0 0 92px; width: 92px; height: 92px; display: block; }
+  .coin-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .coin-d { font-size: 13px; color: var(--quiet); line-height: 1.55; margin-top: 2px; }
+  .coin-d b { color: var(--text); font-weight: 800; }
+  .ct-body { fill: #94A3B8; }
+  .ct-groove { fill: #475569; }
+  .ct-coin { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 3; }
+  .ct-num { fill: #1E293B; font-weight: 900; font-family: Pretendard, system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .ct-body { fill: #64748B; }
+    .ct-groove { fill: #1E293B; }
+    .ct-coin { fill: #E2E8F0; }
+  }
+
+  /* 점프선 도식 */
+  .svg-box { background: #EEF2F7; border-radius: 14px; padding: 10px; }
+  .jump-svg { width: 100%; height: auto; display: block; }
+  .jb-zone { fill: none; stroke: #94A3B8; stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .jb-zone-t { font-size: 12px; font-weight: 800; fill: #475569; }
+  .jb-body { fill: #334155; stroke: #64748B; stroke-width: 2; }
+  .jb-plus { fill: #DC2626; }
+  .jb-minus { fill: #64748B; }
+  .jb-sign { font-size: 13px; font-weight: 900; }
+  .jb-pt { fill: #DC2626; }
+  .jb-mt { fill: #475569; }
+  .jb-gnd { stroke: #475569; stroke-width: 3.5; stroke-linecap: round; fill: none; }
+  .jb-red { fill: none; stroke: #DC2626; stroke-width: 6; stroke-linecap: round; }
+  .jb-black { fill: none; stroke: #111827; stroke-width: 6; stroke-linecap: round; }
+  .jb-c1 { fill: #DC2626; }
+  .jb-c3 { fill: #111827; }
+  .jb-num { font-size: 12px; font-weight: 900; fill: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    .svg-box { background: #0F172A; }
+    .jb-zone { stroke: #64748B; }
+    .jb-zone-t { fill: #CBD5E1; }
+    .jb-body { fill: #475569; stroke: #94A3B8; }
+    .jb-minus { fill: #94A3B8; }
+    .jb-mt { fill: #CBD5E1; }
+    .jb-gnd { stroke: #CBD5E1; }
+    .jb-black { stroke: #E2E8F0; }
+    .jb-c3 { fill: #1F2937; stroke: #E2E8F0; stroke-width: 2; }
+  }
+  .jump-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .jump-legend li { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--text); background: var(--fill); border-radius: 10px; padding: 7px 9px; }
+  .jump-legend b { font-weight: 900; }
+  .jl-n { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+  .jl-r { background: #DC2626; }
+  .jl-k { background: #111827; }
+  @media (prefers-color-scheme: dark) { .jl-k { background: #475569; } }
+
+  /* 사진 4장 타일 */
+  .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .shot { background: var(--fill); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .shot-top { display: flex; align-items: center; gap: 6px; }
+  .shot-n { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: var(--f-ink); color: var(--card); font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+  .shot-t { font-size: 14.5px; font-weight: 800; }
+  .shot-svg { width: 100%; height: auto; display: block; background: var(--card); border-radius: 10px; }
+  .shot-d { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .ss-road { fill: #CBD5E1; }
+  .ss-dash { stroke: #FFFFFF; stroke-width: 2; stroke-dasharray: 6 5; }
+  .ss-car { fill: #334155; }
+  .ss-other { fill: #DC2626; }
+  .ss-cam { fill: #2563EB; }
+  .ss-arrow { stroke: #2563EB; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ss-lens { stroke: #2563EB; stroke-width: 3.5; fill: none; stroke-linecap: round; }
+  .ss-plate { fill: #F8FAFC; stroke: #64748B; stroke-width: 2; }
+  .ss-plate-t { fill: #111318; font-weight: 900; font-family: Pretendard, system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .ss-road { fill: #334155; }
+    .ss-car { fill: #CBD5E1; }
+  }
+
+  /* 체크리스트 */
+  .flow { display: flex; flex-direction: column; gap: 6px; }
+  .flow-item { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-height: 52px; cursor: pointer; position: relative; user-select: none; }
+  .flow-item:active { transform: scale(0.99); }
+  .flow-cb { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .flow-num { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-bg); border: 1.5px solid var(--f-bd); color: var(--f-ink); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: background 120ms ease; }
+  .flow-tx { display: flex; flex-direction: column; min-width: 0; }
+  .flow-tx b { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .flow-tx span { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .flow-cb:checked ~ .flow-num { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .flow-cb:checked ~ .flow-tx { opacity: 0.55; }
+  .flow-cnt { font-weight: 700; }
+
+  /* 복사 멘트 */
+  .msg-list { display: flex; flex-direction: column; gap: 8px; }
+  .msg { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 7px; }
+  .msg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .msg-tag { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .tone-0 { background: #FEF3C7; color: #92400E; }
+  .tone-1 { background: #DBEAFE; color: #1D4ED8; }
+  .tone-2 { background: #E2E8F0; color: #334155; }
+  @media (prefers-color-scheme: dark) {
+    .tone-0 { background: rgba(251, 191, 36, 0.2); color: #FCD34D; }
+    .tone-1 { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+    .tone-2 { background: rgba(148, 163, 184, 0.22); color: #CBD5E1; }
+  }
+  .msg-text { font-size: 14.5px; font-weight: 500; color: var(--text); line-height: 1.6; user-select: text; -webkit-user-select: text; white-space: pre-wrap; }
+  .copy-btn {
+    appearance: none; font: inherit; font-size: 13px; font-weight: 800;
+    min-height: 44px; min-width: 70px; padding: 0 14px; border-radius: 12px; border: 0;
+    background: #0891B2; color: #FFFFFF; cursor: pointer; flex: 0 0 auto;
+    -webkit-tap-highlight-color: transparent; transition: transform 100ms ease, background 120ms ease;
+  }
+  .copy-btn:active { transform: scale(0.95); }
+  .copy-btn.copied { background: #16A34A; }
+
+  /* 토스트 */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    background: #111827; color: #FFFFFF; padding: 11px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; white-space: nowrap; z-index: 99;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .foot { margin-top: 2px; padding: 2px 4px 0; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .foot strong { color: var(--quiet); }
+  .foot-visit { margin: 0; }
+  .visit-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 8px; padding: 3px 10px 3px 9px; border-radius: 999px;
+    background: var(--point-bg); color: var(--point);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45;
+  }
+  .visit-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; flex: 0 0 auto; }
+  .visit-pill b { font-weight: 900; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .visit-pill { border-color: rgba(96, 165, 250, 0.24); }
+  }
+
+  @media (min-width: 720px) {
+    .wrap { padding: 0 24px; }
+    .topbar { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="home-mode">
+<div class="wrap">
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-row" id="topbarTitle"><span class="tb-title">가끔 떠서 헷갈리는 자동차 경고등 · 사고 대응</span></div>
+    <div class="topbar-row" id="topbarNav" hidden>
+      <button type="button" class="back-main" id="btnBack">← 뒤로</button>
+      <div class="crumb" id="crumb" aria-live="polite"></div>
+      <button type="button" class="home-btn" id="btnHome">⌂ 홈</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" aria-label="자동차 경고등 폴더">
+    <div class="home-head">
+      <h1>지금 불 켜진 거 뭐예요?</h1>
+      <p>경고등은 <b>색부터</b> 보고, 누르면 <b>뜻 · 지금 할 일</b>이 바로 나와요. <b>주행 중 당황</b>은 맨 위 <b>갑자기!!</b>.</p>
+    </div>
+    <div class="home-grid" id="home-grid"></div>
+  </section>
+
+  <main id="stage"></main>
+
+  <footer class="foot">
+    <div class="foot-visit">
+      <span class="visit-pill" id="visitPill" hidden>누적 방문 <b id="visitCount">0</b>회</span>
+    </div>
+    <strong>출처: 조하이유</strong> · 2026-12-29 기준 · 경고등 모양·색은 차량마다 조금씩 달라요. 내 차 매뉴얼이 우선입니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_PREFIX = 'car2026.';
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ========== 1) 내비게이션 (navStack · ← 뒤로 · ⌂ 홈) ========== */
+  var stage = document.getElementById('stage');
+  var crumbEl = document.getElementById('crumb');
+  var topbarTitle = document.getElementById('topbarTitle');
+  var topbarNav = document.getElementById('topbarNav');
+  var navStack = [];
+  var FOLDERS = [];
+  var FOLDER_BY_ID = {};
+  function addFolder(f) { FOLDERS.push(f); FOLDER_BY_ID[f.id] = f; return f; }
+
+  var homeEntry = { kind: 'home', crumb: '가끔 떠서 헷갈리는 자동차 경고등 · 사고 대응', render: function () {} };
+
+  function pushEntry(entry) {
+    var cur = navStack[navStack.length - 1];
+    if (cur) cur.scrollY = window.scrollY || 0;
+    navStack.push(entry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function backEntry() {
+    if (navStack.length <= 1) return;
+    navStack.pop();
+    renderNav();
+    var cur = navStack[navStack.length - 1];
+    try { window.scrollTo(0, (cur && cur.scrollY) || 0); } catch (e) {}
+  }
+  function goHomeEntry() {
+    navStack.length = 0;
+    navStack.push(homeEntry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function folderEntry(f) {
+    return { kind: 'folder', folderId: f.id, crumb: f.name, render: function () { renderFolder(f); } };
+  }
+  function renderNav() {
+    var e = navStack[navStack.length - 1];
+    var home = e.kind === 'home';
+    document.body.classList.toggle('home-mode', home);
+    if (home) {
+      document.body.removeAttribute('data-active-folder');
+    } else {
+      var fid = null;
+      for (var i = navStack.length - 1; i >= 0; i--) {
+        if (navStack[i].folderId) { fid = navStack[i].folderId; break; }
+      }
+      if (fid) document.body.setAttribute('data-active-folder', fid);
+    }
+    topbarTitle.hidden = !home;
+    topbarNav.hidden = home;
+    if (!home) crumbEl.textContent = e.crumb || '';
+    stage.innerHTML = '';
+    if (!home) e.render();
+  }
+  document.getElementById('btnBack').addEventListener('click', backEntry);
+  document.getElementById('btnHome').addEventListener('click', goHomeEntry);
+
+  function renderFolder(f) {
+    if (f.customRender) { f.customRender(stage); return; }
+    stage.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+  }
+
+  /* ========== 2) 카위 공통 (칩 → 내용) ========== */
+  function mountKawi(host, items, accent, initial) {
+    var chips = document.createElement('div');
+    chips.className = 'kawi-chips';
+    var body = document.createElement('div');
+    body.className = 'kawi-body';
+    host.appendChild(chips);
+    host.appendChild(body);
+    var cur = initial || 0;
+    function draw() {
+      for (var i = 0; i < chips.children.length; i++) {
+        var it = items[i], b = chips.children[i];
+        b.className = 'kawi-chip' + (it.tone ? ' is-' + it.tone : '') + (i === cur ? ' on' : '');
+        b.style.background = ''; b.style.borderColor = ''; b.style.color = '';
+        if (!it.tone && i === cur) { b.style.background = accent; b.style.borderColor = accent; b.style.color = '#FFFFFF'; }
+        b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+      }
+      body.innerHTML = '';
+      items[cur].render(body);
+    }
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kawi-chip';
+      b.textContent = it.label;
+      b.addEventListener('click', function () { cur = i; draw(); });
+      chips.appendChild(b);
+    });
+    draw();
+  }
+
+  function renderFolderKawi(host, f, items, accent, initial) {
+    host.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+    var card = document.createElement('section');
+    card.className = 'card kawi-card';
+    host.appendChild(card);
+    mountKawi(card, items, accent, initial);
+  }
+
+  /* ========== 3) 불가능 / 가능 공통 ========== */
+  function ynNo(list, badge, sub) {
+    return '<div class="yn yn-no"><div class="yn-head"><span class="yn-badge">' + (badge || '불가능') + '</span><span class="yn-sub">' + (sub || '이건 하지 말아요') + '</span></div><ul class="yn-list">' +
+      list.map(function (it) {
+        return '<li><span class="yn-ic" aria-hidden="true">✕</span><div><div class="yn-t">' + it[0] + '</div>' + (it[1] ? '<div class="yn-d">' + it[1] + '</div>' : '') + '</div></li>';
+      }).join('') + '</ul></div>';
+  }
+  function ynYes(list, badge, sub) {
+    return '<div class="yn yn-yes"><div class="yn-head"><span class="yn-badge">' + (badge || '가능') + '</span><span class="yn-sub">' + (sub || '이렇게 하면 OK') + '</span></div><ul class="yn-list">' +
+      list.map(function (it) {
+        return '<li><span class="yn-ic" aria-hidden="true">✓</span><div><div class="yn-t">' + it[0] + '</div>' + (it[1] ? '<div class="yn-d">' + it[1] + '</div>' : '') + '</div></li>';
+      }).join('') + '</ul></div>';
+  }
+  function stepsHTML(list) {
+    return '<div class="steps">' + list.map(function (s, i) {
+      return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div><div class="step-t">' + s[0] + '</div><div class="step-d">' + s[1] + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+  function rulesHTML(list) {
+    return '<div class="rules">' + list.map(function (r) {
+      return '<div class="rule"><span class="r-h">' + r[0] + '</span><span class="r-b">' + r[1] + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function tldrHTML(text) {
+    return '<div class="tldr-bar">' + text + '</div>';
+  }
+
+  /* ========== 4) 체크리스트 (localStorage 개별 키) ========== */
+  function checkList(host, group, items, doneMsg) {
+    var wrap = document.createElement('div');
+    wrap.className = 'flow';
+    items.forEach(function (st, i) {
+      var key = STORE_PREFIX + 'chk.' + group + '.' + i;
+      var lab = document.createElement('label');
+      lab.className = 'flow-item';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'flow-cb';
+      try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+      var num = document.createElement('span');
+      num.className = 'flow-num';
+      num.textContent = String(i + 1);
+      var tx = document.createElement('span');
+      tx.className = 'flow-tx';
+      tx.innerHTML = '<b>' + st[0] + '</b>' + (st[1] ? '<span>' + st[1] + '</span>' : '');
+      cb.addEventListener('change', function () {
+        try { if (cb.checked) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch (e) {}
+        updateCnt();
+      });
+      lab.appendChild(cb);
+      lab.appendChild(num);
+      lab.appendChild(tx);
+      wrap.appendChild(lab);
+    });
+    host.appendChild(wrap);
+    var cnt = document.createElement('p');
+    cnt.className = 'fine flow-cnt';
+    host.appendChild(cnt);
+    function updateCnt() {
+      var n = 0, all = wrap.querySelectorAll('.flow-cb');
+      for (var i = 0; i < all.length; i++) if (all[i].checked) n++;
+      cnt.textContent = n === all.length ? (doneMsg || '완료!') : '체크 ' + n + '/' + all.length + ' — 누르면 체크돼요';
+    }
+    updateCnt();
+  }
+
+  /* ========== 5) 경고등 SVG 아이콘 ========== */
+  var IC = {
+    /* --- 빨강 --- */
+    oil: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M50 58 L18 40 L13 49 L44 68 Z" fill="currentColor"/>' +
+      '<rect x="46" y="54" width="46" height="30" rx="8" fill="currentColor"/>' +
+      '<rect x="58" y="45" width="14" height="9" rx="2" fill="currentColor"/>' +
+      '<path d="M92 60 h6 a9 9 0 0 1 0 18 h-6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M18 64 C12 72 13 80 18 80 C23 80 24 72 18 64 Z" fill="currentColor"/>' +
+      '</svg>',
+    temp: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M54 24 a6 6 0 0 1 12 0 v42 a17 17 0 1 1 -12 0 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>' +
+      '<circle cx="60" cy="82" r="6.5" fill="currentColor"/>' +
+      '<path d="M60 38 V72" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M12 106 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>' +
+      '</svg>',
+    battery: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="14" y="42" width="80" height="46" rx="7" fill="none" stroke="currentColor" stroke-width="7"/>' +
+      '<rect x="28" y="30" width="16" height="12" rx="2" fill="currentColor"/>' +
+      '<rect x="64" y="30" width="16" height="12" rx="2" fill="currentColor"/>' +
+      '<path d="M26 65 H44" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M70 65 H88 M79 56 V74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '</svg>',
+    brake: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="60" cy="60" r="24" fill="none" stroke="currentColor" stroke-width="8"/>' +
+      '<path d="M60 45 V65" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="77" r="5" fill="currentColor"/>' +
+      '<path d="M27 36 C13 46 13 74 27 84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M93 36 C107 46 107 74 93 84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '</svg>',
+    park: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="60" cy="60" r="25" fill="none" stroke="currentColor" stroke-width="8"/>' +
+      '<path d="M52 76 V44 H63 a9 9 0 0 1 0 18 H52" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M23 38 C9 48 9 72 23 82" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M97 38 C111 48 111 72 97 82" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '</svg>',
+    airbag: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="36" cy="30" r="10" fill="currentColor"/>' +
+      '<path d="M24 50 q0 -8 8 -8 h10 q8 0 8 8 v28 h-26 Z" fill="currentColor"/>' +
+      '<rect x="28" y="76" width="44" height="12" rx="6" fill="currentColor"/>' +
+      '<circle cx="86" cy="60" r="17" fill="currentColor"/>' +
+      '<path d="M86 32 V26 M106 60 H112 M95 42 L99 38 M95 78 L99 82" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>' +
+      '</svg>',
+    door: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="50" y="12" width="34" height="96" rx="12" fill="none" stroke="currentColor" stroke-width="6"/>' +
+      '<path d="M58 28 H76 M58 92 H76" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M50 42 L22 30 V64 L50 68 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>' +
+      '<circle cx="32" cy="50" r="3.5" fill="currentColor"/>' +
+      '</svg>',
+    belt: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="60" cy="22" r="10" fill="currentColor"/>' +
+      '<rect x="34" y="36" width="52" height="56" rx="14" fill="currentColor"/>' +
+      '<path d="M43 41 L80 84" stroke="#111827" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M42 82 H82" stroke="#111827" stroke-width="7" stroke-linecap="round"/>' +
+      '<rect x="76" y="76" width="12" height="12" rx="2" fill="#111827"/>' +
+      '</svg>',
+    /* --- 주황 --- */
+    engine: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="12" y="54" width="16" height="10" rx="2" fill="currentColor"/>' +
+      '<rect x="22" y="46" width="70" height="40" rx="5" fill="currentColor"/>' +
+      '<rect x="30" y="33" width="22" height="15" rx="3" fill="currentColor"/>' +
+      '<rect x="62" y="38" width="14" height="10" rx="2" fill="currentColor"/>' +
+      '<rect x="90" y="54" width="14" height="24" rx="3" fill="currentColor"/>' +
+      '<rect x="36" y="57" width="12" height="12" rx="2" fill="#0B1220"/>' +
+      '<rect x="56" y="57" width="12" height="12" rx="2" fill="#0B1220"/>' +
+      '<rect x="76" y="57" width="12" height="12" rx="2" fill="#0B1220"/>' +
+      '</svg>',
+    tpms: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M22 84 V56 a38 38 0 0 1 76 0 V84 h-16 V56 a22 22 0 0 0 -44 0 V84 Z" fill="currentColor"/>' +
+      '<path d="M60 50 V66" stroke="#0B1220" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="78" r="5" fill="#0B1220"/>' +
+      '</svg>',
+    abs: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="7"/>' +
+      '<text x="60" y="68" text-anchor="middle" font-size="22" font-weight="900" font-family="Pretendard, system-ui, sans-serif" fill="currentColor">ABS</text>' +
+      '<path d="M18 36 C6 48 6 72 18 84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M102 36 C114 48 114 72 102 84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '</svg>',
+    pad: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="60" cy="60" r="23" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="9 7" stroke-linecap="round"/>' +
+      '<path d="M60 47 V65" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="77" r="5" fill="currentColor"/>' +
+      '<path d="M26 37 C12 47 12 73 26 83" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M94 37 C108 47 108 73 94 83" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '</svg>',
+    fuel: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="22" y="24" width="44" height="76" rx="6" fill="none" stroke="currentColor" stroke-width="7"/>' +
+      '<rect x="31" y="34" width="26" height="18" rx="3" fill="currentColor"/>' +
+      '<path d="M66 46 H72 Q80 46 80 54 V78 a6 6 0 0 0 12 0 V56 L82 42" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M22 86 H66" stroke="currentColor" stroke-width="6"/>' +
+      '</svg>',
+    washer: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M30 88 V42 Q30 30 42 30 H82 Q92 30 94 42 L98 88 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>' +
+      '<path d="M40 56 C48 46 56 62 64 52" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M40 74 C52 62 64 80 78 68" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="20" r="4" fill="currentColor"/>' +
+      '<circle cx="62" cy="15" r="4" fill="currentColor"/>' +
+      '<circle cx="76" cy="20" r="4" fill="currentColor"/>' +
+      '</svg>',
+    esp: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M38 62 L44 44 Q46 38 52 38 H68 Q74 38 76 44 L82 62 Z" fill="currentColor"/>' +
+      '<rect x="30" y="60" width="60" height="18" rx="7" fill="currentColor"/>' +
+      '<circle cx="44" cy="82" r="7" fill="currentColor"/>' +
+      '<circle cx="76" cy="82" r="7" fill="currentColor"/>' +
+      '<path d="M42 94 q-8 5 0 10 t0 10" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<path d="M78 94 q8 5 0 10 t0 10" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>' +
+      '</svg>',
+    dpf: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="14" y="48" width="66" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="7"/>' +
+      '<circle cx="32" cy="67" r="4.5" fill="currentColor"/>' +
+      '<circle cx="47" cy="67" r="4.5" fill="currentColor"/>' +
+      '<circle cx="62" cy="67" r="4.5" fill="currentColor"/>' +
+      '<path d="M80 60 H90 Q96 60 96 66 V70" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>' +
+      '<circle cx="100" cy="40" r="8" fill="currentColor" opacity="0.75"/>' +
+      '<circle cx="108" cy="24" r="6" fill="currentColor" opacity="0.55"/>' +
+      '</svg>',
+    immo: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="36" cy="52" r="17" fill="none" stroke="currentColor" stroke-width="8"/>' +
+      '<circle cx="36" cy="52" r="4.5" fill="currentColor"/>' +
+      '<path d="M48 64 L90 106 M76 90 L86 80 M86 100 L96 90" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>' +
+      '<path d="M92 14 V34" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="92" cy="48" r="5" fill="currentColor"/>' +
+      '</svg>',
+    /* --- 초록·파랑·전기차 --- */
+    hv: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="14" y="40" width="80" height="48" rx="7" fill="none" stroke="currentColor" stroke-width="7"/>' +
+      '<rect x="26" y="30" width="14" height="10" rx="2" fill="currentColor"/>' +
+      '<rect x="68" y="30" width="14" height="10" rx="2" fill="currentColor"/>' +
+      '<path d="M64 46 L44 68 H58 L52 88 L76 62 H62 Z" fill="currentColor"/>' +
+      '</svg>',
+    turtle: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<ellipse cx="52" cy="62" rx="30" ry="20" fill="currentColor"/>' +
+      '<circle cx="90" cy="54" r="10" fill="currentColor"/>' +
+      '<path d="M24 60 L8 54 V66 Z" fill="currentColor"/>' +
+      '<rect x="32" y="78" width="12" height="20" rx="5" fill="currentColor"/>' +
+      '<rect x="60" y="78" width="12" height="20" rx="5" fill="currentColor"/>' +
+      '<path d="M46 48 q-7 14 0 28 M62 46 q-7 16 0 32" fill="none" stroke="#0B1220" stroke-width="4" stroke-linecap="round" opacity="0.65"/>' +
+      '</svg>',
+    plug: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="40" y="22" width="32" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="7"/>' +
+      '<path d="M50 8 V24 M62 8 V24" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M56 56 V68 Q56 86 44 88 Q28 90 28 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '</svg>',
+    ready: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect x="6" y="42" width="108" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="6"/>' +
+      '<text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" letter-spacing="2" font-family="Pretendard, system-ui, sans-serif" fill="currentColor">READY</text>' +
+      '</svg>',
+    highbeam: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M74 40 h10 a20 20 0 0 1 0 40 h-10 Z" fill="currentColor"/>' +
+      '<path d="M14 46 H58 M14 56 H58 M14 66 H58 M14 76 H58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>' +
+      '</svg>',
+    fog: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M74 40 h10 a20 20 0 0 1 0 40 h-10 Z" fill="currentColor"/>' +
+      '<path d="M58 50 L22 42 M58 59 L18 59 M58 68 L22 76" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>' +
+      '<path d="M12 94 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>' +
+      '</svg>',
+    cruise: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M22 86 a38 38 0 1 1 76 0" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M60 86 L78 56" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="86" r="6" fill="currentColor"/>' +
+      '<path d="M29 64 l6 -3 M60 40 v8 M91 64 l-6 -3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>' +
+      '</svg>',
+    autohold: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="7"/>' +
+      '<path d="M48 76 L60 44 L72 76 M52 66 H68" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M20 36 C8 48 8 72 20 84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M100 36 C112 48 112 72 100 84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '</svg>',
+    lane: '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M44 104 L18 24 M76 104 L102 24" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<rect x="48" y="52" width="24" height="36" rx="7" fill="currentColor"/>' +
+      '<path d="M52 64 H68" stroke="#0B1220" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M84 34 L104 26 M84 34 L100 44" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>' +
+      '</svg>'
+  };
+
+  /* ========== 6) 경고등 데이터 ========== */
+  function lampBody(it) {
+    return '<div class="lamp-wrap lamp-t-' + it.tone + '">' +
+      (it.tldr ? tldrHTML(it.tldr) : '') +
+      '<div class="lamp-panel" role="img" aria-label="' + it.name + ' 아이콘">' + IC[it.icon] + '</div>' +
+      '<div class="lamp-cap">대시보드에 이렇게 떠요</div>' +
+      '<div class="lamp-name">' + it.name + '</div>' +
+      '<div class="lamp-meaning"><span class="m-k">뜻</span>' + it.meaning + '</div>' +
+      '<div class="lamp-do"><span class="do-k">지금</span><span class="do-t">' + it.action + '</span></div>' +
+      (it.fine ? '<p class="lamp-fine">' + it.fine + '</p>' : '') +
+      '</div>';
+  }
+  function lampKawiItems(list) {
+    return list.map(function (l) {
+      return {
+        label: l.label,
+        tone: l.tone || null,
+        render: function (h) { h.innerHTML = l.html ? l.html : lampBody(l); }
+      };
+    });
+  }
+
+  var RED_LAMPS = [
+    { label: '오일압력', tone: 'red', icon: 'oil', tldr: '즉시 정차! 계속 달리면 엔진 사망', name: '오일압력 경고등',
+      meaning: '엔진 오일 압력이 낮음 — 오일 부족이거나 오일펌프·센서 이상.',
+      action: '안전한 곳에 즉시 정차 → 시동 끄고 → 다시 걸지 말고 견인. 1~2분만 더 달려도 엔진이 망가져요.',
+      fine: '오일 레벨은 엔진을 식힌 뒤에 확인. 보충해도 경고등이 계속 켜지면 견인.' },
+    { label: '냉각수 과열', tone: 'red', icon: 'temp', tldr: '에어컨 끄고 정차 → 시동 켠 채 보닛 열어 식히기!', name: '냉각수 과열 경고등',
+      meaning: '엔진 냉각수 온도가 너무 높음 — 과열.',
+      action: '에어컨 OFF · 히터 최대 → 안전한 곳에 정차 → 증기 안 나면 시동 켠 채 보닛 열어 식히기(냉각팬 멈출 때까지) → 수온 안 내려가면 시동 끄고 30분 이상 대기.',
+      fine: '증기·냉각수 분출 → 바로 시동 끄고 차에서 멀리 대피. <b>뜨거운 라디에이터 캡은 절대 열지 말 것</b>(화상).' },
+    { label: '배터리·충전', tone: 'red', icon: 'battery', tldr: '라이트·에어컨 전부 끄고 가까운 정비소로!', name: '배터리·충전 경고등',
+      meaning: '충전이 안 되고 있음 — 발전기(알터네이터) 고장 또는 배터리 불량.',
+      action: '라이트·에어컨·오디오 전부 끄고 가까운 정비소로. 시동이 꺼지면 재시동이 안 될 수 있어요.',
+      fine: '주행 중 켜지면 배터리만으로 달리는 중 — 고속도로면 1588-2504에 안전 확보부터.' },
+    { label: '브레이크', tone: 'red', icon: 'brake', tldr: '페달 푹 들어가면 즉시 정차 · 견인!', name: '브레이크 경고등',
+      meaning: '브레이크액 부족·유압 이상, 또는 주차브레이크가 풀리지 않음.',
+      action: '페달을 밟아 확인 → 푹 들어가거나 제동이 이상하면 즉시 정차·견인.',
+      fine: '주행 중 점등이면 브레이크액 부족·누유가 흔해요 — 서행하며 안전한 곳까지.' },
+    { label: '주차 (P)', tone: 'red', icon: 'park', tldr: '주행 중이면 먼저 P 버튼으로 해제!', name: '주차브레이크 경고등',
+      meaning: '사이드브레이크·전자식 주차브레이크(EPB)가 잡혀 있음.',
+      action: '주행 중 켜져 있으면 먼저 P 버튼으로 해제 → 그래도 켜지면 정차 후 브레이크액 확인.',
+      fine: '주차 중엔 켜지는 게 정상.' },
+    { label: '에어백', tone: 'red', icon: 'airbag', tldr: '운행은 되지만 1~2주 안에 정비소!', name: '에어백 경고등',
+      meaning: '에어백(SRS) 시스템 이상 — 사고 때 에어백이 안 터질 수 있음.',
+      action: '운행은 되지만 미루지 말고 정비소. 시동 직후 잠깐 켰다 꺼지는 건 정상 점검.',
+      fine: '점등이 계속되면 사고 시 보호가 안 돼요 — 1~2주 안에 점검.' },
+    { label: '문 열림', tone: 'red', icon: 'door', tldr: '서서히 정차 → 문·트렁크·본넷 다시 닫기!', name: '문 열림 경고등',
+      meaning: '문·트렁크·본넷 중 하나가 완전히 닫히지 않음.',
+      action: '주행 중이면 안전한 곳에 정차 → 4개 문·트렁크·본넷 모두 다시 닫고 출발.',
+      fine: '주행 중 문이 열리면 급제동 말고 서서히 감속.' },
+    { label: '안전벨트', tone: 'red', icon: 'belt', tldr: '뒷자리까지 전원 벨트 체크!', name: '안전벨트 경고등',
+      meaning: '안전벨트가 풀려 있음 — 운전석·동승석.',
+      action: '모든 탑승자 벨트 다시 체결. 뒷자리도 필수.',
+      fine: '벨트를 채워도 켜지면 버클 센서 — 정비소에서 점검.' }
+  ];
+
+  var ENGINE_HTML =
+    '<div class="lamp-wrap lamp-t-amber">' +
+      '<div class="tldr-bar">깜빡이면 즉시 정차 · 켜져만 있으면 서행 정비소</div>' +
+      '<div class="lamp-panel" role="img" aria-label="엔진 경고등 아이콘">' + IC.engine + '</div>' +
+      '<div class="lamp-cap">대시보드에 이렇게 떠요</div>' +
+      '<div class="lamp-name">엔진 경고등 — 점등 vs 점멸</div>' +
+      '<div class="split-state s-amber">' +
+        '<div class="ss-h"><span class="ss-b">점등</span><span class="ss-s">계속 켜짐</span></div>' +
+        '<div class="lamp-meaning"><span class="m-k">뜻</span>배기가스·엔진 센서 이상.</div>' +
+        '<div class="lamp-do"><span class="do-k">지금</span><span class="do-t">차가 덜컹거리거나 힘 빠짐·타는 냄새가 없으면 천천히 정비소로. 주행은 가능해요.</span></div>' +
+      '</div>' +
+      '<div class="split-state s-red">' +
+        '<div class="ss-h"><span class="ss-b">점멸</span><span class="ss-s">깜빡임 = 큰일</span></div>' +
+        '<div class="lamp-meaning"><span class="m-k">뜻</span>엔진 실화 — 촉매가 망가질 수 있는 고장.</div>' +
+        '<div class="lamp-do"><span class="do-k">지금</span><span class="do-t">즉시 안전한 곳에 정차 → 시동 끄고 → 견인. 계속 달리면 엔진·촉매가 손상돼요.</span></div>' +
+      '</div>' +
+      '<p class="lamp-fine">떨림·힘 빠짐·타는 냄새 중 하나라도 있으면 <b>점등이어도 즉시 정차</b>.</p>' +
+    '</div>';
+
+  var AMBER_LAMPS = [
+    { label: '엔진 경고등', tone: 'amber', html: ENGINE_HTML },
+    { label: '타이어 공기압', tone: 'amber', icon: 'tpms', tldr: '눈으로 4바퀴 확인, 계속 빠지면 펑크', name: '타이어 공기압 경고등 (TPMS)',
+      meaning: '타이어 공기압이 낮음 — 펑크 또는 기온 하락. 예비 타이어·센서도 이 등에 포함될 수 있음.',
+      action: '안전한 곳에 정차해 4바퀴 눈으로 확인 → 공기 주입 → TPMS 리셋(차량마다 버튼·메뉴). 계속 빠지면 펑크 → 긴급출동.',
+      fine: '겨울엔 기온이 10°C 떨어지면 약 1~2 PSI씩 빠져요.' },
+    { label: 'ABS', tone: 'amber', icon: 'abs', tldr: '브레이크는 정상 — 차간거리 2배로 정비소!', name: 'ABS 경고등',
+      meaning: 'ABS(잠김 방지 브레이크) 이상 — 미끄러운 길에서 바퀴 잠김 방지만 안 됨.',
+      action: '일반 브레이크는 정상. 급제동 때 바퀴가 미끄러질 수 있으니 차간거리 2배로 두고 정비소로.',
+      fine: 'ABS가 켜져 있어도 브레이크는 밟힙니다. 페달이 드드득 밀리는 건 ABS 정상 작동.' },
+    { label: '브레이크 패드', tone: 'amber', icon: 'pad', tldr: '1~2주 안에 교체 — 끼익 소리 나면 즉시!', name: '브레이크 패드 마모 경고등',
+      meaning: '브레이크 패드(라이닝)가 거의 닳음 — 교체 시기.',
+      action: "미루지 말고 1~2주 안에 정비소. '끼익'·금속 갈리는 소리가 나면 즉시 교체(디스크까지 망가져요).",
+      fine: '이 등이 없는 차도 많아요 — 2~3만 km마다 눈으로 확인.' },
+    { label: '연료 부족', tone: 'amber', icon: 'fuel', tldr: '가까운 주유소 직행 — 고속도로면 다음 출구부터 확인!', name: '연료 부족 경고등',
+      meaning: '연료가 바닥 — 보통 10L 미만(차량마다 다름).',
+      action: '가까운 주유소 직행. 고속도로면 다음 출구·휴게소 거리부터 확인.',
+      fine: '고속도로에서 멈췄다면 1588-2504로 안전 확보부터. 비상급유는 보험사 긴급출동(특약 확인).' },
+    { label: '워셔액', tone: 'amber', icon: 'washer', tldr: '워셔액 보충 — 겨울엔 -30°C 부동액으로!', name: '워셔액 부족 경고등',
+      meaning: '워셔액이 부족.',
+      action: "워셔액 보충 — 겨울엔 반드시 '부동액(-30°C)' 워셔액. 앞이 안 보이면 위험해요.",
+      fine: '수돗물만 넣으면 겨울에 얼어 노즐이 막혀요.' },
+    { label: 'ESP 차체자세', tone: 'amber', icon: 'esp', tldr: '깜빡이면 감속, 계속 켜지면 ESP OFF 확인·정비소!', name: 'ESP(차체자세제어) 표시등',
+      meaning: 'ESP(ESC)가 개입 중(깜빡임) 또는 고장(계속 켜짐).',
+      action: '깜빡이면 미끄러운 길 → 속도를 줄이고 핸들·브레이크를 부드럽게. 계속 켜져 있으면 ESP OFF 버튼 확인 → 정비소.',
+      fine: 'ESP OFF가 눌려 있으면 OFF 표시가 같이 떠요.' },
+    { label: 'DPF 디젤', tone: 'amber', icon: 'dpf', tldr: '60~80km/h로 20~30분 달려 재생!', name: 'DPF(매연여과장치) 경고등',
+      meaning: '디젤 매연여과장치(DPF)가 막히고 있음 — 재생 필요.',
+      action: '60~80km/h로 20~30분 주행(재생). 안 꺼지면 정비소 — 엔진오일 점검.',
+      fine: '주로 시내만 짧게 타는 디젤차에서 잘 떠요.' },
+    { label: '이모빌라이저', tone: 'amber', icon: 'immo', tldr: '키를 손에 들고 시동 — 스마트키 배터리 교체!', name: '이모빌라이저 경고등',
+      meaning: '차 키를 인식 못 함 — 도난방지 장치가 시동을 막음.',
+      action: '스마트키를 시동 버튼에 가까이 대고 시동 → 스마트키 배터리 교체. 키 케이스에 붙은 카드·금속·다른 전자기기 제거.',
+      fine: '그래도 안 되면 배터리 방전 가능성 → 점프·긴급출동.' }
+  ];
+
+  var EV_LAMPS = [
+    { label: '고전압 배터리', tone: 'red', icon: 'hv', tldr: '즉시 정차 → 시동 끄고 서비스센터·견인!', name: '고전압 배터리 경고등',
+      meaning: 'EV·하이브리드 고전압 배터리 이상 — 절연·온도·충전 이상.',
+      action: '안전한 곳에 즉시 정차 → 시동(P) 끄고 → 제조사 서비스센터·견인.',
+      fine: '배터리에서 연기·타는 냄새 → 차에서 멀리 대피 → 119.' },
+    { label: '거북이 (출력제한)', tone: 'amber', icon: 'turtle', tldr: '출력 제한! 급가속 X, 식히거나 충전', name: 'EV 거북이 경고등 (출력 제한)',
+      meaning: '출력 제한(거북이 모드) — 배터리 온도가 높거나 충전이 부족해 힘·최고속도가 제한됨.',
+      action: '안전한 곳에 정차 → 시동 껐다 5분 뒤 다시 → 서늘해지거나 충전하면 복귀. 계속이면 배터리 이상 → 견인·서비스센터.',
+      fine: '고속 주행·급가속을 피하고 서행. 거북이 모드에선 급가속이 안 돼요.' },
+    { label: '충전구 열림', tone: 'amber', icon: 'plug', tldr: '정차 후 충전구 닫기 — 충전 중엔 시동 X!', name: '충전구 열림 표시등',
+      meaning: '충전구(또는 충전 케이블 연결 상태) — 주행 중 열려 있음.',
+      action: '안전한 곳에 정차 → 충전구 닫기. 충전 중이면 케이블 뺄 때까지 시동 걸지 말 것.',
+      fine: '충전 중에 켜지는 불은 정상 — 충전 상태 표시예요.' },
+    { label: 'READY', tone: 'green', icon: 'ready', tldr: 'READY가 켜져야 주행 가능!', name: 'READY 표시등',
+      meaning: "시동 켜짐 — 전기차·하이브리드는 엔진 소리가 없어 READY가 '시동 ON' 표시.",
+      action: 'READY가 켜져 있어야 주행 가능. 안 뜨면 브레이크 꾹 밟고 버튼 다시.',
+      fine: '하이브리드는 READY 후에도 엔진이 알아서 켜졌다 꺼져요.' },
+    { label: '상향등', tone: 'blue', icon: 'highbeam', tldr: '앞차·마주 오는 차 있으면 즉시 하향!', name: '상향등 표시등',
+      meaning: '상향등이 켜져 있음.',
+      action: '마주 오거나 앞차가 있으면 즉시 하향. 레버를 뒤로(당김) 하향·번쩍임.',
+      fine: '차종마다 레버 방향이 달라요 — 계기판에 파란 상향등이 보이면 상향 ON.' },
+    { label: '안개등', tone: 'green', icon: 'fog', tldr: '비·안개·눈일 때만, 맑으면 끄기!', name: '안개등 표시등',
+      meaning: '안개등이 켜져 있음 — 앞(초록)·뒤(노랑·주황).',
+      action: '비·안개·눈일 때만, 맑을 땐 끄기. 뒤 안개등은 밤에 뒤차 눈부심을 줘요.',
+      fine: '뒤 안개등은 차량에 따라 노란색으로 떠요.' },
+    { label: '크루즈', tone: 'green', icon: 'cruise', tldr: '비·눈길·차 많은 도로에선 끄기!', name: '크루즈 컨트롤 표시등',
+      meaning: '크루즈 컨트롤이 켜짐/대기 중.',
+      action: '브레이크 밟으면 해제. 비·눈길·차 많은 도로에선 끄기.',
+      fine: '초록 = 켜짐, 흰색 = 대기(아직 속도 미설정).' },
+    { label: '오토홀드', tone: 'green', icon: 'autohold', tldr: '출발은 가속페달 그냥 — 세차·견인 땐 해제!', name: '오토홀드 표시등',
+      meaning: '정차하면 브레이크가 자동으로 잡아주는 오토홀드 작동 중.',
+      action: '출발할 땐 그냥 가속 페달. 문 열고 내리면 전자식 P로 자동 전환되는 차가 많아요.',
+      fine: '세차·견인할 땐 오토홀드·전자 P 해제 — 견인차가 당기면 차가 손상될 수 있어요.' },
+    { label: '차선 이탈', tone: 'green', icon: 'lane', tldr: '차선 변경 땐 방향지시등 — 손은 핸들에!', name: '차선 이탈 방지 표시등',
+      meaning: '차선 이탈 방지(LKA·LDW) 켜짐 — 깜빡이 없이 차선을 넘으면 경고·조향.',
+      action: '차선 바꿀 땐 꼭 방향지시등. 시스템이 핸들을 잡을 수 있으니 손은 항상 핸들에.',
+      fine: '비·눈으로 차선이 안 보이면 제대로 못 잡아요.' }
+  ];
+
+  /* ========== 6.5) 폴더 0 · 갑자기!! (주행 중 당황 6) ========== */
+  var PANIC_LIST = [
+    {
+      label: '핸들이 안 돌아가요', sub: '주행 중 핸들 잠김 · 무거워짐',
+      tldr: '힘껏 돌리면 돌아가요, 키만 뽑지 마!',
+      no: [
+        ['시동 키 확 뽑기', '핸들이 잠겨 조향 불가(조향 잠금) — <b>절대 금지</b>'],
+        ['급브레이크로 뒷차 추돌', '뒤차가 피할 틈이 없어요 — <b>비상등 먼저</b>'],
+        ['두 손 떼기', '무거워도 양손으로 힘껏 잡아야 돌아가요']
+      ],
+      steps: [
+        ['비상등 켜기', '세모 버튼 먼저 — 뒤차에 위험을 알려요.'],
+        ['양손으로 힘껏 잡기', '완전히 잠긴 게 아니면 <b>무거워진 상태라 돌아가요</b>.'],
+        ['감속하며 우측 갓길로', '급핸들 금지 — 속도를 줄이며 천천히.'],
+        ['정차 후 견인', '<b>1588-2504</b>(한국도로공사) 또는 보험사 긴급출동.']
+      ],
+      fine: 'EPS(전동 파워스티어링) 고장 · 발전기/벨트 이상 · 시동 꺼짐이 원인이 될 수 있어요.',
+      calls: [['1588-2504', '1588-2504']],
+      goto: [['phone', '긴급 · 보험전화']]
+    },
+    {
+      label: '엔진에서 연기가 나요', sub: '흰 수증기 = 냉각수 과열 / 검은·매캐한 연기 = 화재',
+      tldr: '본네트 열지 말고 일단 차 밖으로!',
+      no: [
+        ['본네트(보닛) 바로 활짝 열기', '산소가 들어가 <b>폭발 · 화상</b> 위험 — 절대 금지!'],
+        ['물 붓기', '엔진 균열 · 오일·전기 화재를 키워요!'],
+        ['차 안에서 기다리기', '유독가스 — 차 밖으로 나가야 해요']
+      ],
+      steps: [
+        ['즉시 갓길 정차 + 비상등', '더 달리지 말고 바로 세우세요.'],
+        ['시동 OFF', '키는 꽂아 둔 채로 차 밖으로.'],
+        ['차 밖(가드레일 뒤)으로 대피', '본네트는 열지 말고 차에서 멀리.'],
+        ['매캐하거나 불꽃 보이면 119 신고', '불꽃이 크면 진화는 포기하고 대피 먼저.'],
+        ['수증기만 나면 30분 이상 대기', '엔진이 완전히 식은 뒤에 점검 — 뜨거울 때 냉각수 캡 열지 말 것.']
+      ],
+      fine: '흰 수증기 = 냉각수 과열이 흔해요. 검은 연기 · 타는 냄새 · 불꽃 = 화재 → 바로 <b>119</b>.',
+      calls: [['119', '119']],
+      goto: [['red', '빨강 경고등']]
+    },
+    {
+      label: 'RPM이 치솟고 굉음이 나요', sub: '급발진 · 가속페달/매트 끼임 · 기어 빠짐',
+      tldr: '두 발로 브레이크 꾹 + 기어 N!',
+      no: [
+        ['브레이크 여러 번 펌핑', '한 번에 끝까지 세게 — <b>떼지 말 것</b>'],
+        ['주행 중 P(파킹) 넣기', '변속기 파손·바퀴 잠김 — <b>N(중립)</b>이 정답'],
+        ['주행 중 시동 바로 끄기', '핸들 잠김 — 브레이크·N으로 속도를 먼저 줄이고']
+      ],
+      steps: [
+        ['매트·발 위치 0.5초 확인', '브레이크는 왼쪽의 넓은 페달 — 가속페달 밟고 있는지 확인.'],
+        ['브레이크 두 발로 끝까지 한 번에', '떼지 말고 유지. 대부분 차는 브레이크가 가속보다 셉니다.'],
+        ['기어 N(중립)', '가속이 끊김 — 안 되면 <b>EPB(Ⓟ) 버튼 계속 당기기</b>.'],
+        ['비상등 + 갓길 감속', '안 되면 가드레일·중앙분리대에 <b>측면을 스치며</b> 감속.'],
+        ['정차 후 시동 OFF', '버튼식은 <b>3초 이상 길게</b>. 열쇠식은 ACC까지만.']
+      ],
+      fine: '매트가 페달을 누르고 있거나 기어가 빠진 경우도 있어요.',
+      goto: [['sudden', '급발진 대처']]
+    },
+    {
+      label: '시동이 갑자기 꺼져요', sub: '주행 중 엔진 정지 — 핸들·브레이크가 급격히 무거워짐',
+      tldr: '비상등 켜고 무거워져도 한 번에 밟아 갓길!',
+      no: [
+        ['당황해서 핸들 급조작', '양손으로 꽉 잡고 직진 유지'],
+        ['브레이크 여러 번 펌핑', '진공 잔여가 1~2회뿐 — <b>묵직하게 한 번에</b>'],
+        ['키 완전히 빼기', '핸들 잠김 — <b>ACC까지만</b>']
+      ],
+      steps: [
+        ['비상등 켜기', '세모 버튼 먼저.'],
+        ['브레이크 묵직하게 한 번에 밟기', '보조 없이 무거워요 — 한 번에 끝까지.'],
+        ['관성으로 우측 갓길 정차', '핸들은 무거워도 양손으로 천천히.'],
+        ['기어 N(중립)', '갓길에 완전히 선 뒤 P.'],
+        ['안전하면 재시동 1회만', '안 되면 즉시 견인 — <b>1588-2504</b> / 보험사.']
+      ],
+      fine: '연료 떨어짐 · 배터리 · 발전기 · 연료펌프가 흔한 원인이에요.',
+      calls: [['1588-2504', '1588-2504']]
+    },
+    {
+      label: '브레이크가 안 밟혀요', sub: '딱딱해짐 = 진공배력 상실 / 푹 꺼짐 = 페이드·베이퍼록',
+      tldr: '저단 엔진브레이크 + EPB 계속 당기기!',
+      no: [
+        ['발 떼고 멍때리기', '브레이크를 <b>계속 밟고 있어야</b> 해요'],
+        ['시동 바로 끄기', '파워 핸들·브레이크 보조까지 사라져요']
+      ],
+      steps: [
+        ['비상등 켜기', '세모 버튼과 경음기로 주변에 알리기.'],
+        ['기어 저단(패들/수동 −)', '엔진브레이크 — <b>한 단씩</b> 내리기.'],
+        ['EPB(Ⓟ) 버튼 계속 당기기', '당기고 있는 동안 제동 — 손 떼면 풀려요. 수동 사이드는 서서히.'],
+        ['갓길·안전지대 정차', '안 되면 가드레일 <b>측면 마찰</b>로 감속.'],
+        ['멈추면 재출발 X → 견인', '<b>1588-2504</b> · 보험사 긴급출동.']
+      ],
+      fine: '딱딱함 = 진공배력 상실(시동 꺼짐·호스 이탈), 푹 꺼짐 = 페이드(과열)·베이퍼록(유압). 긴 내리막은 저단으로 미리.',
+      calls: [['1588-2504', '1588-2504']],
+      goto: [['hw', '고속도로 위급']]
+    },
+    {
+      label: '차가 쏠리고 떨려요', sub: '타이어 펑크 · 휠/하체 이상',
+      tldr: '급브레이크 X, 발 떼고 직진 유지!',
+      no: [
+        ['급브레이크', '전복·스핀 위험 — 절대 금지!'],
+        ['급핸들', '쏠리는 쪽으로 확 꺾여요 — 절대 금지!'],
+        ['가속페달 계속 밟기', '천천히 발을 떼세요']
+      ],
+      steps: [
+        ['가속페달 천천히 발 떼기', '브레이크는 급하게 밟지 않기.'],
+        ['핸들 양손으로 꽉 잡고 직진 유지', '쏠리는 반대로 살짝만 보정.'],
+        ['자연 감속하며 비상등', '속도가 줄면 우측 갓길로.'],
+        ['갓길 정차 후 타이어 확인', '차를 세우면 사람은 가드레일 밖으로 먼저.'],
+        ['보험사·도로공사 견인', '<b>1588-2504</b>(고속도로 무료) — 갓길에서 직접 갈기 X.']
+      ],
+      fine: '"툭" 소리 + 쏠림 = 펑크. 핸들 떨림 = 휠 밸런스·휠너트 풀림·하체 이상.',
+      calls: [['1588-2504', '1588-2504']],
+      goto: [['tire', '타이어 · 배터리']]
+    }
+  ];
+  function panicHTML(p) {
+    var out = tldrHTML(p.tldr);
+    out += '<p class="lead"><b>' + p.label + '</b> — ' + p.sub + '</p>';
+    out += ynNo(p.no, '절대 금지', '이건 절대 하지 마세요');
+    out += '<div class="yn yn-yes"><div class="yn-head"><span class="yn-badge">3초 행동 순서</span><span class="yn-sub">이 순서대로만 하세요</span></div>' + stepsHTML(p.steps) + '</div>';
+    if (p.fine) out += '<p class="fine">' + p.fine + '</p>';
+    var row = '';
+    (p.calls || []).forEach(function (c) {
+      row += '<a class="tel-btn" href="tel:' + c[0] + '">' + c[1] + '</a>';
+    });
+    (p.goto || []).forEach(function (g) {
+      row += '<button type="button" class="goto-btn" data-goto="' + g[0] + '">' + g[1] + ' →</button>';
+    });
+    if (row) out += '<div class="call-row">' + row + '</div>';
+    return out;
+  }
+  function bindPanicLinks(h) {
+    $all('[data-goto]', h).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = FOLDER_BY_ID[b.getAttribute('data-goto')];
+        if (f) pushEntry(folderEntry(f));
+      });
+    });
+  }
+  addFolder({
+    id: 'panic', name: '갑자기!!', short: '핸들 · 연기 · 굉음 · 시동 꺼짐 · 브레이크 · 쏠림',
+    intro: '주행 중 당황한 순간 6가지 — 절대 금지부터 보고, 3초 행동 순서대로',
+    customRender: function (host) {
+      var items = PANIC_LIST.map(function (p) {
+        return {
+          label: p.label, tone: 'red',
+          render: function (h) { h.innerHTML = panicHTML(p); bindPanicLinks(h); }
+        };
+      });
+      renderFolderKawi(host, FOLDER_BY_ID.panic, items, '#991B1B', 0);
+      var c = document.createElement('section');
+      c.className = 'card emerg-card';
+      c.innerHTML =
+        tldrHTML('사람 다치면 119 · 고속도로면 1588-2504!') +
+        '<h2>갑자기 — 바로 전화</h2>' +
+        '<div class="emerg-top">' +
+          '<a class="emerg-btn" href="tel:119"><span class="e-num">119</span><span class="e-name">소방 · 구급</span><span class="e-desc">연기 · 불꽃 · 화재</span></a>' +
+          '<a class="emerg-btn" href="tel:1588-2504"><span class="e-num">1588-2504</span><span class="e-name">한국도로공사</span><span class="e-desc">고속도로 고장 → 무료 긴급견인</span></a>' +
+        '</div>' +
+        '<p class="fine">통화 연결 전 확인 창이 한 번 떠요. 보험사 번호는 “긴급 · 보험전화” 폴더.</p>';
+      host.appendChild(c);
+    }
+  });
+
+  /* ========== 7) 폴더 1 · 급발진 대처 ========== */
+  var SUDDEN_NO = [
+    ['브레이크 펌핑 — 떼었다 밟았다', '진공 배력이 사라져 페달이 딱딱해져요 — <b>한 번에 끝까지 세게, 떼지 말 것</b>'],
+    ['주행 중 P(파킹) 넣기', '변속기 파손·바퀴 잠김 — <b>N(중립)</b>이 정답'],
+    ['주행 중 시동 버튼 바로 끄기', '핸들 잠김·조향 파워 상실 — 브레이크·N으로 속도를 먼저 줄이고'],
+    ['열쇠식 차 키 뽑기', '핸들이 잠겨 조향 불가 — <b>ACC까지만</b>'],
+    ['가속페달 밟고 있는지 착각', '발 밑 확인 — 브레이크는 왼쪽의 넓은 페달'],
+    ['가드레일에 정면으로 박기', '속도 줄일 땐 <b>측면 스치기</b> — 정면은 최후의 수단']
+  ];
+  var SUDDEN_STEPS = [
+    ['브레이크 — 두 발로 끝까지 세게, 떼지 말 것', '한 번에 강하게 유지. 대부분 차는 브레이크 힘이 가속보다 셉니다.'],
+    ['기어를 N(중립)으로', 'D에서 위로 한 칸 → 가속이 끊김. 기어가 안 움직이면 <b>EPB(Ⓟ) 버튼 계속 당기기</b>.'],
+    ['비상등 + 감속', '비상등 켜고 갓길·안전지대로. 안 되면 가드레일·중앙분리대에 <b>측면을 스치며</b> 속도 줄이기.'],
+    ['완전히 멈추면 P → 시동 OFF', '정차 확인 후 P. 버튼식은 <b>3초 이상 길게</b>(또는 3~5회 연속). 열쇠식은 ACC까지만.'],
+    ['신고 · 기록', '119/112 신고 → 페달 블랙박스·블랙박스 영상 확보 → 보험사 접수.']
+  ];
+  var SUDDEN_DIFF = [
+    ['내연기관 · 열쇠식', '브레이크 + N → 키를 <b>ACC까지만</b> (시동만 끄고 키는 뽑지 않기 — 핸들 잠김 방지)'],
+    ['내연기관 · 버튼식', '브레이크 + N → 시동 버튼 <b>3초 이상 길게</b> 또는 3~5회 연속 누르기'],
+    ['전기차 · 하이브리드', '가속 페달 떼면 회생제동 → 브레이크 + N → 시동 버튼 길게. EPB도 함께'],
+    ['모든 차 공통 — EPB(Ⓟ)', '전자식 주차브레이크 버튼을 <b>계속 당기기</b> — 브레이크와 독립 작동(한국교통안전공단 권장). 손 떼면 제동이 풀려요.'],
+    ['원인 쌓기 · 페달 블랙박스', '운전석 매트·물병·신발 등 페달 걸림 → 발밑 정리. 두꺼운 신발·슬리퍼보다 밀착된 운전화.'],
+    ['증거 남기기', '페달 블랙박스(브레이크·가속 페달 영상)가 원인 입증에 결정적. 블랙박스 영상은 덮어쓰기 전에 백업.']
+  ];
+  var QSTEPS_HTML =
+    '<div class="tldr-bar">두 발로 브레이크 꾹 · N · 멈춘 뒤 시동 OFF!</div>' +
+    '<div class="card-h"><h2>3초 요약 — 이 순서만</h2><span class="tag">급발진</span></div>' +
+    '<div class="qsteps">' +
+      '<div class="qstep"><span class="qs-n">1</span><span class="qs-t">브레이크<br><b>두 발로 끝까지</b></span></div>' +
+      '<div class="qstep"><span class="qs-n">2</span><span class="qs-t">기어<br><b>N(중립)</b></span></div>' +
+      '<div class="qstep"><span class="qs-n">3</span><span class="qs-t">비상등<br><b>+ 감속·대피</b></span></div>' +
+      '<div class="qstep"><span class="qs-n">4</span><span class="qs-t">정차 후<br><b>P → 시동 OFF</b></span></div>' +
+    '</div>' +
+    '<p class="fine">떼지 말고 유지 · 브레이크가 안 들으면 <b>EPB(Ⓟ) 버튼 계속 당기기</b> · 주행 중 P·키 뽑기 금지</p>';
+  addFolder({
+    id: 'sudden', name: '급발진 대처', short: '절대 금지 · 5단계 순서 · EPB',
+    intro: '브레이크 두 발로 → N(중립) → 비상등 → 멈추면 P·시동 OFF',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.sudden, [
+        { label: '절대 금지', tone: 'red', render: function (h) { h.innerHTML = tldrHTML('두 발로 브레이크 꾹 · N · 멈춘 뒤 시동 OFF!') + ynNo(SUDDEN_NO, '불가능', '이건 절대 하지 마세요'); } },
+        { label: '1~5단계 순서', render: function (h) { h.innerHTML = tldrHTML('두 발로 브레이크 꾹 · N · 멈춘 뒤 시동 OFF!') + '<h2>급발진 — 5단계 순서</h2>' + stepsHTML(SUDDEN_STEPS) + '<div class="callout point">핵심은 <b>브레이크를 떼지 않기</b> · <b>N(중립)</b> · <b>EPB(Ⓟ) 계속 당기기</b></div>'; } },
+        { label: '차량별 차이', render: function (h) { h.innerHTML = tldrHTML('두 발로 브레이크 꾹 · N · 멈춘 뒤 시동 OFF!') + '<h2>차량별 차이 · 팁</h2>' + rulesHTML(SUDDEN_DIFF); } }
+      ], '#B91C1C', 0);
+      var c = document.createElement('section');
+      c.className = 'card';
+      c.innerHTML = QSTEPS_HTML;
+      host.appendChild(c);
+    }
+  });
+
+  /* ========== 8) 폴더 2 · 빨강 경고등 ========== */
+  addFolder({
+    id: 'red', name: '빨강 경고등', short: '오일압력 · 과열 · 배터리 · 브레이크 · 에어백',
+    intro: '빨강 = 당장 정차·운행 금지. 아이콘을 누르면 뜻과 지금 할 일이 나와요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.red, lampKawiItems(RED_LAMPS), '#DC2626', 0);
+      var c = document.createElement('section');
+      c.className = 'card';
+      c.innerHTML =
+        tldrHTML('빨강 = 정차 1순위 — 오일·과열은 재시동 금지!') +
+        '<h2>빨강등 3초 룰</h2>' +
+        stepsHTML([
+          ['비상등 켜고 → 안전한 곳에 정차', '갓길·주차장·휴게소. 고속도로면 1588-2504.'],
+          ['시동 끄고 → 냄새·누유·김이 나는지 확인', '차 밖에서 냄새·연기·기름 자국을 봐요.'],
+          ['오일압력·과열이면 다시 시동 걸지 말고 견인', '브레이크·에어백·문·벨트는 확인 후 운행, 오일·과열·배터리는 세우는 게 먼저.']
+        ]) +
+        '<p class="fine">빨강등이 켜졌다고 무조건 같은 상황은 아니에요 — 오일·과열은 엔진이 망가지니 <b>정차가 1순위</b>, 에어백·문·벨트는 확인 후 출발.</p>';
+      host.appendChild(c);
+    }
+  });
+
+  /* ========== 9) 폴더 3 · 주황 경고등 ========== */
+  addFolder({
+    id: 'amber', name: '주황 경고등', short: '엔진 점등/점멸 · TPMS · ABS · 패드 · DPF',
+    intro: '주황 = 주의·정비소 점검. 단, 엔진이 깜빡이면 즉시 정차!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.amber, lampKawiItems(AMBER_LAMPS), '#D97706', 0);
+      var c = document.createElement('section');
+      c.className = 'card';
+      c.innerHTML =
+        tldrHTML('주황은 서행 정비소 — 단, 깜빡이면 즉시 정차!') +
+        '<h2>주황등 룰</h2>' +
+        '<div class="rules">' +
+          '<div class="rule"><span class="r-h">주행은 가능 — 하지만 방치 금지</span><span class="r-b">주황이 계속 켜져 있으면 <b>1주 안에</b> 정비소. 그사이 급가속·장거리는 피해요.</span></div>' +
+          '<div class="rule"><span class="r-h">단, 깜빡이면 빨강</span><span class="r-b"><b>엔진 경고등 점멸</b>만은 예외 — 즉시 정차·견인.</span></div>' +
+          '<div class="rule"><span class="r-h">주황이 켜진 채 주행해도 되나?</span><span class="r-b">차가 정상 움직이고 소리·냄새·진동이 없으면 서행으로 정비소까지 OK.</span></div>' +
+        '</div>';
+      host.appendChild(c);
+    }
+  });
+
+  /* ========== 10) 폴더 4 · 초록·파랑·전기차 ========== */
+  addFolder({
+    id: 'ev', name: '초록·파랑·전기차', short: 'READY · 상향등 · 크루즈 · 거북이 · 고전압',
+    intro: '초록·파랑은 작동 표시, 앞의 빨강·주황 3개는 EV 위험 신호 — 위에서부터 봐요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.ev, lampKawiItems(EV_LAMPS), '#059669', 0);
+    }
+  });
+
+  /* ========== 11) 폴더 5 · 사고 3초 대응 ========== */
+  var CRASH_NO = [
+    ['현장에서 합의·현금 정산', '보험사 접수 먼저 — 나중에 과실·합의금 다툼이 돼요'],
+    ['도로에 서서 말하기', '2차 사고는 고속도로 사망의 약 17% — 치사율은 일반 사고의 6~7배'],
+    ['차 안에서 안전벨트 매고 기다리기', '갓길 차량은 2차 추돌 위험 — 가드레일 밖으로 먼저 대피'],
+    ['비상등 없이 차만 세워 두기', '비상등 + 트렁크 열기가 가장 멀리서도 잘 보여요'],
+    ['상대 번호·보험사 없이 헤어지기', '번호판·연락처·보험사 — 사진 4장으로 남기기'],
+    ['"현금 주면 끝" 유도·협박에 응하기', '112 신고. 합의는 보험사·경찰을 통해'],
+    ['보험사 접수 전에 수리', '손해사정 전 수리는 보험 처리가 안 될 수 있어요'],
+    ['블랙박스 영상 확인 전에 덮어쓰기', '사고 전후 30초부터 백업 — 지우면 증거가 사라져요']
+  ];
+  var CRASH_STEPS = [
+    ['비상등 켜기', '세모 버튼 한 번. 손이 바로 찾게 미리 위치를 기억해 두세요.'],
+    ['차를 갓길로 · 안 되면 트렁크 열기', '움직이면 갓길·안전지대로. 못 움직이면 비상등 + 트렁크 열고.'],
+    ['사람 먼저 — 가드레일 밖으로 대피', '차에 남지 말 것. 후방 차보다 먼 곳, 가드레일 바깥으로.'],
+    ['삼각대 — 뒤차가 확인할 수 있는 위치에', '법정 고정 거리는 없음. 밤엔 적색 불꽃신호기(섬광신호)도. ※ 세우러 걷다가 사고 — 무리하면 대피가 먼저.'],
+    ['신고 — 1588-2504 · 112 · 119 · 보험사', '고속도로는 도로공사(무료 긴급견인), 부상·다툼은 경찰·소방.'],
+    ['사진 4장 + 상대 정보', '안전 확보 후: 원거리·근거리·번호판·블랙박스. 상대 번호·보험사 확인.']
+  ];
+  var SHOTS_HTML =
+    '<h2>사진 4장 — 이 각도로</h2>' +
+    '<div class="shot-grid">' +
+      '<div class="shot">' +
+        '<div class="shot-top"><span class="shot-n">1</span><span class="shot-t">원거리</span></div>' +
+        '<svg viewBox="0 0 120 64" class="shot-svg" aria-hidden="true">' +
+          '<rect x="0" y="20" width="120" height="26" class="ss-road"/>' +
+          '<path d="M0 33 H120" class="ss-dash"/>' +
+          '<rect x="24" y="23" width="30" height="12" rx="4" class="ss-car"/>' +
+          '<rect x="74" y="25" width="24" height="10" rx="4" class="ss-other"/>' +
+          '<circle cx="12" cy="55" r="7" class="ss-cam"/>' +
+          '<path d="M22 55 H102 M94 49 L104 55 L94 61" class="ss-arrow"/>' +
+        '</svg>' +
+        '<div class="shot-d">4~5걸음 뒤에서 — 내 차·상대 차·도로 흐름까지 한 장</div>' +
+      '</div>' +
+      '<div class="shot">' +
+        '<div class="shot-top"><span class="shot-n">2</span><span class="shot-t">근거리</span></div>' +
+        '<svg viewBox="0 0 120 64" class="shot-svg" aria-hidden="true">' +
+          '<path d="M10 46 Q10 28 30 26 H80 Q104 26 108 46 V58 H10 Z" class="ss-car"/>' +
+          '<path d="M58 30 L66 42 L78 36 L70 48 L82 54 L66 52 L60 62 L56 50 L44 52 L54 44 L46 34 L58 40 Z" class="ss-other"/>' +
+          '<circle cx="88" cy="22" r="13" fill="none" class="ss-lens"/>' +
+          '<path d="M98 32 L110 44" class="ss-lens"/>' +
+        '</svg>' +
+        '<div class="shot-d">파손 부위 클로즈업 — 서로 겹치게 2~3장</div>' +
+      '</div>' +
+      '<div class="shot">' +
+        '<div class="shot-top"><span class="shot-n">3</span><span class="shot-t">번호판</span></div>' +
+        '<svg viewBox="0 0 120 64" class="shot-svg" aria-hidden="true">' +
+          '<rect x="12" y="12" width="96" height="40" rx="8" class="ss-plate"/>' +
+          '<text x="60" y="40" text-anchor="middle" class="ss-plate-t" font-size="19">12가 3456</text>' +
+        '</svg>' +
+        '<div class="shot-d">상대 차 + 내 차 번호판</div>' +
+      '</div>' +
+      '<div class="shot">' +
+        '<div class="shot-top"><span class="shot-n">4</span><span class="shot-t">블랙박스</span></div>' +
+        '<svg viewBox="0 0 120 64" class="shot-svg" aria-hidden="true">' +
+          '<rect x="14" y="16" width="56" height="30" rx="8" class="ss-car"/>' +
+          '<circle cx="42" cy="31" r="9" class="ss-cam"/>' +
+          '<circle cx="42" cy="31" r="4" class="ss-road"/>' +
+          '<path d="M82 22 L100 13 V49 L82 40 Z" fill="none" class="ss-lens"/>' +
+          '<text x="92" y="60" text-anchor="middle" class="ss-plate-t" font-size="11">30초</text>' +
+        '</svg>' +
+        '<div class="shot-d">사고 전후 30초 영상 백업 — 덮어쓰기 전에</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="callout point">추가로 있으면 좋은 컷 — <b>기점표지판·출구 표지</b>(위치), <b>신호등·차선·표지판</b>(과실), 상대 운전자·보험사·면허증</div>' +
+    '<p class="fine">사진은 안전 확보 후에. 도로 가운데에서 찍지 말고 갓길·가드레일 밖에서.</p>';
+  addFolder({
+    id: 'crash', name: '사고 3초 대응', short: '절대 금지 · 1~6단계 · 사진 4장',
+    intro: '불가능은 빨강 → 비상등·트렁크·대피·신고 6단계 → 사진 4장',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.crash, [
+        { label: '절대 금지', tone: 'red', render: function (h) {
+            h.innerHTML = tldrHTML('현장 합의 금지 · 사진 4장 · 보험사 접수!') + ynNo(CRASH_NO, '절대 금지', '현장에서 이건 하지 마세요') +
+              '<div class="callout point">합의는 보험사 접수 뒤에. 현장에서 현금 주고받으면 과실·보험 처리에 문제가 생겨요.</div>';
+          } },
+        { label: '1~6단계 순서', render: function (h) {
+            h.innerHTML = tldrHTML('현장 합의 금지 · 사진 4장 · 보험사 접수!') + '<h2>사고 직후 — 6단계 순서</h2>' + stepsHTML(CRASH_STEPS) +
+              '<div class="callout point">삼각대는 <b>뒤차가 확인할 수 있는 위치</b>에 — 2018년부터 법에서 100m·200m 고정 거리는 없앴어요(도로교통법 시행규칙 제40조, 고속도로·자동차전용도로). 밤엔 사방 500m에서 보이는 적색 섬광·불꽃신호도 함께.</div>' +
+              '<p class="fine">차가 안 움직이면 무리해서 삼각대 세우러 가지 말고 대피가 먼저.</p>';
+          } },
+        { label: '사진 4장', render: function (h) { h.innerHTML = tldrHTML('현장 합의 금지 · 사진 4장 · 보험사 접수!') + SHOTS_HTML; } }
+      ], '#0F172A', 0);
+    }
+  });
+
+  /* ========== 12) 폴더 6 · 긴급 · 보험전화 ========== */
+  var INSURERS = [
+    ['삼성화재', '애니카서비스', '1588-5114', '1588-5114'],
+    ['현대해상', '하이카서비스', '1588-5656', '1588-5656'],
+    ['DB손해보험', '프로미카 SOS', '1588-0100', '1588-0100'],
+    ['KB손해보험', '매직카서비스', '1544-0114', '1544-0114'],
+    ['메리츠화재', 'Readycar 긴급출동', '1566-7711', '1566-7711'],
+    ['한화손해보험', '사고접수 · 긴급출동', '1566-8000', '1566-8000']
+  ];
+  function insurerTableHTML() {
+    var rows = INSURERS.map(function (r) {
+      return '<tr><td><div class="t-main">' + r[0] + '</div><div class="t-sub">' + r[1] + '</div></td>' +
+        '<td class="ta-r"><a class="tel-btn" href="tel:' + r[3] + '">' + r[2] + '</a></td></tr>';
+    }).join('');
+    return '<h2>보험사 긴급출동 · 사고접수</h2>' +
+      '<table class="tbl"><tbody>' + rows + '</tbody></table>' +
+      '<div class="callout point">내 보험사 <b>하나만</b> — 보험증권·보험사 앱에 적힌 번호가 우선(다이렉트는 전용 번호가 따로 있을 수 있어요). 24시간.</div>' +
+      '<p class="fine">전화하면 ARS에서 사고접수·긴급출동을 고르세요. 회사마다 1·2번 순서가 달라요.</p>';
+  }
+  var PHONE_WHERE = [
+    ['사고 — 다친 사람 없음', '내 보험사 <b>사고접수</b> → 상대와 정보 교환. 부상·사망이 있으면 <b>112 신고는 의무</b> — 119 구급도 바로.'],
+    ['고속도로 고장·사고', '<b>1588-2504</b> 한국도로공사 → 무료 긴급견인 + 보험사 긴급출동.'],
+    ['상대가 협박 · 합의 강요 · 보험사기 의심', '<b>112</b> 신고 먼저. 현장 합의는 하지 말고 보험사로.'],
+    ['음주 · 무면허 · 뺑소니 상대', '<b>112</b> 신고 먼저 — 번호판·차종 사진이라도 남기기.'],
+    ['차가 안 움직임(고장)', '내 보험사 <b>긴급출동</b> — 배터리·타이어·잠금·견인(무료 횟수·거리 특약 확인).'],
+    ['부상 · 화재 · 연기', '<b>119</b> 구급·소방. 2차 사고 위험이 크면 사람부터 대피.']
+  ];
+  var PHONE_SAY = [
+    ['① 내 위치', '고속도로: <b>기점표지판</b>(노선명·방향·km). 일반도로: 도로명·가까운 건물·출구 번호.'],
+    ['② 차량번호', '내 차·상대 차 번호판.'],
+    ['③ 상황', '접촉인지 추돌인지, 다친 사람 있는지, 차가 움직이는지.'],
+    ['④ 상대 있음/없음', '뺑소니면 112 신고. 상대 있으면 보험사·연락처.'],
+    ['⑤ 사진', '원거리·근거리·번호판·블랙박스 — 접수 문자로 보내면 끝.']
+  ];
+  var PHONE_TLDR = '사람 다치면 119 · 고속도로면 1588-2504!';
+  function renderPhoneFolder(host) {
+    var f = FOLDER_BY_ID.phone;
+    host.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+    var ec = document.createElement('section');
+    ec.className = 'card emerg-card';
+    ec.innerHTML =
+      tldrHTML(PHONE_TLDR) +
+      '<h2>긴급전화 — 누르면 바로 걸려요</h2>' +
+      '<div class="emerg-top">' +
+        '<a class="emerg-btn" href="tel:112"><span class="e-num">112</span><span class="e-name">경찰</span><span class="e-desc">다툼 · 협박 · 뺑소니</span></a>' +
+        '<a class="emerg-btn" href="tel:119"><span class="e-num">119</span><span class="e-name">소방 · 구급</span><span class="e-desc">부상 · 연기 · 화재</span></a>' +
+      '</div>' +
+      '<a class="emerg-btn" href="tel:1588-2504"><span class="e-num">1588-2504</span><span class="e-name">한국도로공사</span><span class="e-desc">고속도로 고장·사고 → 무료 긴급견인</span></a>' +
+      '<p class="fine">mini-app 밖 통화 연결은 확인 창이 한 번 떠요.</p>';
+    host.appendChild(ec);
+    var card = document.createElement('section');
+    card.className = 'card kawi-card';
+    host.appendChild(card);
+    mountKawi(card, [
+      { label: '보험사 번호 6곳', render: function (h) { h.innerHTML = tldrHTML(PHONE_TLDR) + insurerTableHTML(); } },
+      { label: '상황별 어디로', render: function (h) { h.innerHTML = tldrHTML(PHONE_TLDR) + '<h2>상황별 — 어디에 거나</h2>' + rulesHTML(PHONE_WHERE); } },
+      { label: '접수 때 말할 것', render: function (h) { h.innerHTML = tldrHTML(PHONE_TLDR) + '<h2>접수 전화 — 5가지만 말하면 끝</h2>' + rulesHTML(PHONE_SAY); } }
+    ], '#BE123C', 0);
+  }
+  addFolder({
+    id: 'phone', name: '긴급 · 보험전화', short: '112 · 119 · 도로공사 · 보험사 6곳',
+    intro: '빨간 배너는 누르면 바로 전화 — 보험사 6곳 번호는 공식 번호로 확인했어요',
+    customRender: renderPhoneFolder
+  });
+
+  /* ========== 13) 폴더 7 · 타이어 · 배터리 ========== */
+  var JUMP_SVG =
+    '<svg class="jump-svg" viewBox="0 0 340 230" role="img" aria-label="점프선 연결: 1 빨강 방전차 플러스, 2 빨강 정상차 플러스, 3 검정 정상차 마이너스, 4 검정 방전차 차체 접지">' +
+      '<rect x="8" y="40" width="154" height="178" rx="12" class="jb-zone"/>' +
+      '<rect x="178" y="40" width="154" height="178" rx="12" class="jb-zone"/>' +
+      '<text x="18" y="60" class="jb-zone-t">방전차</text>' +
+      '<text x="324" y="60" text-anchor="end" class="jb-zone-t">정상차</text>' +
+      '<rect x="26" y="98" width="118" height="70" rx="8" class="jb-body"/>' +
+      '<rect x="42" y="84" width="28" height="14" rx="3" class="jb-plus"/>' +
+      '<rect x="100" y="84" width="28" height="14" rx="3" class="jb-minus"/>' +
+      '<text x="56" y="79" text-anchor="middle" class="jb-sign jb-pt">+</text>' +
+      '<text x="114" y="79" text-anchor="middle" class="jb-sign jb-mt">−</text>' +
+      '<rect x="196" y="98" width="118" height="70" rx="8" class="jb-body"/>' +
+      '<rect x="212" y="84" width="28" height="14" rx="3" class="jb-plus"/>' +
+      '<rect x="270" y="84" width="28" height="14" rx="3" class="jb-minus"/>' +
+      '<text x="226" y="79" text-anchor="middle" class="jb-sign jb-pt">+</text>' +
+      '<text x="284" y="79" text-anchor="middle" class="jb-sign jb-mt">−</text>' +
+      '<path d="M85 168 V184" class="jb-gnd"/>' +
+      '<path d="M64 186 H106 M72 193 H98 M80 200 H90" class="jb-gnd"/>' +
+      '<path d="M56 84 V58 Q56 48 66 48 H220 Q230 48 230 58 V84" class="jb-red"/>' +
+      '<path d="M284 84 H306 Q316 84 316 94 V200 Q316 212 304 212 H97 Q85 212 85 202 V186" class="jb-black"/>' +
+      '<circle cx="30" cy="76" r="11" class="jb-c1"/><text x="30" y="80" text-anchor="middle" class="jb-num">1</text>' +
+      '<circle cx="256" cy="70" r="11" class="jb-c1"/><text x="256" y="74" text-anchor="middle" class="jb-num">2</text>' +
+      '<circle cx="314" cy="100" r="11" class="jb-c3"/><text x="314" y="104" text-anchor="middle" class="jb-num">3</text>' +
+      '<circle cx="126" cy="190" r="11" class="jb-c3"/><text x="126" y="194" text-anchor="middle" class="jb-num">4</text>' +
+    '</svg>';
+  var COIN_SVG =
+    '<svg class="coin-svg" viewBox="0 0 120 120" role="img" aria-label="100원 동전을 타이어 홈에 거꾸로 끼워 마모를 확인하는 그림">' +
+      '<rect x="8" y="20" width="104" height="76" rx="10" class="ct-body"/>' +
+      '<rect x="24" y="20" width="18" height="76" class="ct-groove"/>' +
+      '<rect x="52" y="20" width="18" height="76" class="ct-groove"/>' +
+      '<rect x="80" y="20" width="18" height="76" class="ct-groove"/>' +
+      '<circle cx="61" cy="46" r="22" class="ct-coin"/>' +
+      '<text x="61" y="52" text-anchor="middle" class="ct-num" font-size="15">100</text>' +
+      '<path d="M30 106 H92" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>' +
+    '</svg>';
+  var PUNCTURE_HTML =
+    '<div class="tldr-bar">급브레이크 X · 핸들 꽉 · 서서히 갓길!</div>' +
+    '<h2>펑크 — 순서대로</h2>' +
+    stepsHTML([
+      ['핸들 꽉 잡고 서서히 감속', '급제동·급핸들 X. 쏠리는 반대쪽으로 살짝 보정하며 속도를 줄여요.'],
+      ['갓길·안전한 곳 정차 + 비상등', '고속도로면 사람은 가드레일 밖으로 먼저 대피.'],
+      ['스페어 or 타이어 수리 키트', '요즘 차는 스페어 없이 수리 키트만 있는 경우가 많아요 — 트렁크 바닥 확인.'],
+      ['보험사 긴급출동 (타이어 수리·교체)', '특약 있으면 무료. 고속도로면 1588-2504 먼저 → 안전지대까지 무료 견인.']
+    ]) +
+    '<div class="callout danger">고속도로 갓길에서 직접 타이어 갈기 X — 달리는 차 쪽에서 작업하면 2차 사고. 휴게소·안전지대로 옮긴 뒤에 교체.</div>' +
+    '<p class="fine">옆면(사이드월) 찢어짐·바람 빠짐은 때울 수 없어요 → 교체. 수리 키트만 있으면 못 고치는 경우가 많아 긴급출동이 빠릅니다.</p>';
+  var PRESSURE_HTML =
+    '<div class="card-h"><h2>적정 공기압 · 마모</h2><span class="tag">승용차 기준</span></div>' +
+    '<div class="psi-trio">' +
+      '<div class="pt-col pt-summer"><span class="pt-lbl">☀️ 여름</span><span class="pt-sign">−</span><span class="pt-sub">덜 넣기</span><span class="pt-tip">주행 후 +2~4</span></div>' +
+      '<div class="pt-col pt-mid"><span class="pt-lbl">적정 압력</span><span class="pt-num">32~36</span><span class="pt-sub">PSI</span><span class="pt-tip">SUV·EV 35~40</span></div>' +
+      '<div class="pt-col pt-winter"><span class="pt-lbl">❄️ 겨울</span><span class="pt-sign">+</span><span class="pt-sub">더 넣기</span><span class="pt-tip">+2~3 PSI 권장</span></div>' +
+    '</div>' +
+    rulesHTML([
+      ['내 차 기준이 1순위', '운전석 <b>문 안쪽(또는 주유구 안쪽) 스티커</b> 숫자 — 그게 정답이에요.'],
+      ['겨울엔 더 빠져요', '기온이 <b>10°C 떨어지면 약 1~2 PSI</b> 감소 → 겨울엔 기준 +2~3 PSI 더. 여름엔 주행 후 <b>+2~4 PSI 자연 상승</b>이라 과하게 넣지 않기.'],
+      ['한 달에 한 번, 아침에', '주행 전 차가 차가울 때 측정. 타이어 공기압 불이 자주 뜨면 그때그때 확인.']
+    ]) +
+    '<div class="tldr-bar">100원 동전 거꾸로 — 감투 절반 이상 보이면 교체!</div>' +
+    '<div class="coin-box">' + COIN_SVG +
+      '<div><div class="coin-t">마모 한계 1.6mm — 100원 동전</div>' +
+      '<div class="coin-d">동전을 <b>거꾸로</b>(이순신 장군 감투) 홈에 끼워 <b>감투가 절반 이상 보이면 교체</b>. 홈 속 마모 표시(돌출부)와 같은 높이(1.6mm)여도 교체.</div></div>' +
+    '</div>' +
+    '<p class="fine">한쪽만 닳으면(편마모) 공기압·얼라인먼트 문제. 타이어 제조일 5년 넘으면 연 1회 점검, 10년이면 교체.</p>';
+  var JUMP_HTML =
+    '<div class="tldr-bar">빨강 + → +, 검정 − → 차체 접지!</div>' +
+    '<h2>방전 — 점프 순서</h2>' +
+    '<div class="svg-box">' + JUMP_SVG + '</div>' +
+    '<ul class="jump-legend">' +
+      '<li><span class="jl-n jl-r">1</span><span>빨강 — 방전차 <b>+</b></span></li>' +
+      '<li><span class="jl-n jl-r">2</span><span>빨강 — 정상차 <b>+</b></span></li>' +
+      '<li><span class="jl-n jl-k">3</span><span>검정 — 정상차 <b>−</b></span></li>' +
+      '<li><span class="jl-n jl-k">4</span><span>검정 — 방전차 <b>차체 접지</b></span></li>' +
+    '</ul>' +
+    stepsHTML([
+      ['준비', '두 차 시동 OFF, 기어 P. 차끼리 금속이 닿지 않게 해요.'],
+      ['연결 — ①→②→③→④', '배터리 − 단자에 검정을 직접 물리지 말고 <b>엔진 블록·브래킷 볼트(차체)</b>에.'],
+      ['시동 — 정상차 먼저', '정상차 시동 2~3분 → 방전차 시동. 떼는 건 역순(④→③→②→①).']
+    ]) +
+    '<div class="callout danger">+/− 바꿔 연결 X — 전자기기가 탈 수 있어요. 배터리에서 연기·부풂·액 누출 → 점프 X, 119·보험사.</div>' +
+    '<p class="fine">점프 후에도 배터리·경고등이 그대로면 배터리 수명·발전기 문제 — 정비소 점검.</p>';
+  addFolder({
+    id: 'tire', name: '타이어 · 배터리', short: '펑크 · 공기압 · 마모 · 방전 점프',
+    intro: '펑크 → 공기압·마모 → 방전 점프. 점프선은 ①→②→③→④ 순서만 기억',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.tire, [
+        { label: '펑크', tone: 'red', render: function (h) { h.innerHTML = PUNCTURE_HTML; } },
+        { label: '공기압 · 마모', tone: 'amber', render: function (h) { h.innerHTML = PRESSURE_HTML; } },
+        { label: '방전 점프', render: function (h) { h.innerHTML = JUMP_HTML; } }
+      ], '#334155', 0);
+    }
+  });
+
+  /* ========== 14) 폴더 8 · 고속도로 위급 ========== */
+  var HW_BITBOX_HTML =
+    '<div class="tldr-bar">비상등 · 트렁크 · 밖으로 · 스마트폰!</div>' +
+    '<h2>비트박스 — 2차 사고 방지 4행</h2>' +
+    '<div class="bit">' +
+      '<div class="bit-row"><span class="bit-l">비</span><span class="bit-t">비상등 켜고<small>세모 버튼 · 트렁크도 함께 열기</small></span></div>' +
+      '<div class="bit-row"><span class="bit-l">트</span><span class="bit-t">트렁크 열고<small>차가 안 움직이면 트렁크가 가장 잘 보여요</small></span></div>' +
+      '<div class="bit-row"><span class="bit-l">박</span><span class="bit-t">밖으로 대피<small>가드레일 밖, 차보다 먼 곳으로</small></span></div>' +
+      '<div class="bit-row"><span class="bit-l">스</span><span class="bit-t">스마트폰으로 신고<small>1588-2504 · 112 · 119</small></span></div>' +
+    '</div>' +
+    '<div class="callout point">고속도로에서 멈췄으면 <b>1588-2504</b> — 가까운 휴게소·영업소·졸음쉼터까지 <b>무료 긴급견인</b>. 자세한 건 "고속도로 · 견인" 폴더.</div>' +
+    '<p class="fine">2차 사고 치사율은 일반 사고의 6~7배. 삼각대는 뒤차가 확인 가능한 위치에 — 법정 고정 거리는 없어요(2018년 폐지). 밤엔 불꽃신호기·적색 섬광도 함께.</p>';
+  var HW_PUNCTURE_HTML =
+    '<div class="tldr-bar">급브레이크 X · 핸들 꽉 · 서서히 갓길!</div>' +
+    '<h2>고속도로 주행 중 펑크</h2>' +
+    stepsHTML([
+      ['핸들 꽉 잡고 서서히 감속', '급브레이크·급핸들 금지. 쏠리는 쪽 반대로 살짝 보정하며 속도만 줄여요.'],
+      ['비상등 → 갓길 정차', '차를 세우면 사람은 바로 가드레일 밖으로 대피.'],
+      ['스페어·수리 키트 or 긴급출동', '보험사 타이어 수리·교체 특약. 고속도로면 1588-2504 먼저.']
+    ]) +
+    '<div class="callout danger">고속도로 갓길에서 직접 타이어 갈기 X — 휴게소·안전지대로 옮긴 뒤 교체.</div>';
+  var HW_BRAKE_HTML =
+    '<div class="tldr-bar">저단 엔진브레이크 + EPB 계속 당기기!</div>' +
+    '<h2>브레이크 고장 — 페달이 푹 들어갈 때</h2>' +
+    stepsHTML([
+      ['비상등 켜고 페달을 여러 번 나눠 밟기', '압력을 살리는 동작. <b>단, 급발진(가속 중)이면 펌핑 X — 떼지 말고 끝까지 유지.</b>'],
+      ['엔진브레이크로 저단 변속', '패들 시프트 – 또는 수동 모드·L·2단으로 <b>한 단씩</b> 내리기.'],
+      ['EPB(Ⓟ) 스위치를 계속 당기기', '전자식 주차브레이크 비상제동 — 당기고 있는 동안 제동, 손 떼면 풀림.'],
+      ['경음기·비상등으로 알리고 안전지대 정차', '최후엔 가드레일 측면 마찰. 멈추면 재출발 X → 견인.']
+    ]) +
+    '<div class="callout danger">주행 중 시동 끄기 X — 파워 핸들·브레이크 보조가 사라지고 핸들이 잠길 수 있어요.</div>' +
+    '<p class="fine">긴 내리막은 저단으로 미리 내려 브레이크 과열(페이드)을 막아요. 물컵·신발 등 페달 걸림도 점검.</p>';
+  var HW_TUNNEL_HTML =
+    '<div class="tldr-bar">시동 끄고 키 꽂은 채 연기 반대쪽으로 대피!</div>' +
+    '<h2>터널 안 화재 · 사고</h2>' +
+    stepsHTML([
+      ['갓길·비상주차대에 정차 → 시동 끄고 <b>키는 꽂아 둔 채</b> 하차', '키를 뽑으면 문이 잠기거나 차가 못 움직여요.'],
+      ['작은 불은 초기 진화', '터널엔 50m마다 소화기·옥내소화전. 불꽃이 크면 바로 포기하고 대피.'],
+      ['대피 — <b>연기 반대 방향</b>으로', '몸을 낮추고 벽을 짚어 바람이 부는 쪽(연기 반대)으로.'],
+      ['피난유도등 따라 비상구·피난연결통로', '250~300m 간격 — 옆 터널로 넘어가 터널 밖까지.'],
+      ['119 신고', '피난연결통로 번호·소화전 번호·진입 방향을 말하면 위치가 정확해져요.']
+    ]) +
+    '<div class="callout danger">연기가 보이면 차로 돌아가지 말 것. 두꺼운 연기는 한 번에 숨을 못 쉬게 해요 — 몸을 최대한 낮춰 이동.</div>' +
+    '<p class="fine">터널 진입 전 전조등 켜기. 터널 안 사고를 목격하면 차가 움직일 수 있으면 터널 밖으로 빼고 신고.</p>';
+  var HW_RAIN_HTML =
+    '<div class="tldr-bar">빗길 20% · 눈길 50% 감속, 차간거리 2배!</div>' +
+    '<h2>빗길 · 눈길</h2>' +
+    '<div class="gift-grid">' +
+      '<div class="psi-box" style="padding:12px 14px"><span class="psi-v" style="font-size:32px">20%</span><span class="psi-u">감속</span><span class="psi-s">비 — 노면이 젖었을 때</span></div>' +
+      '<div class="psi-box" style="padding:12px 14px"><span class="psi-v" style="font-size:32px">50%</span><span class="psi-u">감속</span><span class="psi-s">눈 — 20mm 이상 쌓였을 때</span></div>' +
+    '</div>' +
+    rulesHTML([
+      ['차간거리 2배 이상', '빗길·눈길은 제동거리가 길어져요. 앞차 꼬리에 붙지 않기.'],
+      ['수막현상 — 핸들이 뻣뻣, 물 튀는 소리', '급조작 X. 가속 페달 떼고 핸들 꽉 잡아 서서히 감속.'],
+      ['브레이크는 나눠서 부드럽게', 'ABS의 드드득 페달 밀림은 정상 — 떼지 말고 밟아 유지.'],
+      ['전조등·안개등 켜기', '차선 변경·급가속 자제. 터널 출입구·교량·그늘은 얼음 주의.']
+    ]) +
+    '<p class="fine">감속 %는 도로교통법 시행규칙의 속도 감속 기준이에요 — 실제로는 그보다 더 줄여도 좋아요.</p>';
+  addFolder({
+    id: 'hw', name: '고속도로 위급', short: '펑크 · 브레이크 고장 · 터널 화재 · 빗길',
+    intro: '비트박스 → 펑크 → 브레이크 고장 → 터널 화재 → 빗길·눈길',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.hw, [
+        { label: '2차사고·무료견인', tone: 'red', render: function (h) { h.innerHTML = HW_BITBOX_HTML; } },
+        { label: '타이어 펑크', render: function (h) { h.innerHTML = HW_PUNCTURE_HTML; } },
+        { label: '브레이크 고장', render: function (h) { h.innerHTML = HW_BRAKE_HTML; } },
+        { label: '터널 화재', render: function (h) { h.innerHTML = HW_TUNNEL_HTML; } },
+        { label: '빗길·눈길', render: function (h) { h.innerHTML = HW_RAIN_HTML; } }
+      ], '#1D4ED8', 0);
+    }
+  });
+
+  /* ========== 15) 폴더 9 · 고속도로 · 견인 ========== */
+  var TOW_NO = [
+    ['신고 전에 먼저 온 사설 견인차 그냥 맡기기', '사고 직후 바가지 요금 성행 — 먼저 1588-2504·보험사에 전화'],
+    ['구난동의서 없이 차 넘기기', '요금 설명 + 서면 동의서(구난동의서) 없이 견인하면 위법(운행정지 10일)'],
+    ['현금부터 내라는 말에 응하기', '영수증·사업자 정보 요구. 보험사 무료견인 한도(기본 10km 안팎) 밖만 내면 돼요'],
+    ['"보험사 불러도 똑같다"는 말에 속기', '보험사 긴급출동은 특약으로 무료 횟수·거리가 정해져 있어요'],
+    ['차 상태 사진 없이 인수 맡기기', '긁힘·파손·차 안 물건 — 인수 전에 4면 사진으로 남기기']
+  ];
+  var TOW_FREE_STEPS = [
+    ['1588-2504 전화', '한국도로공사 콜센터 — 24시간 연중무휴.'],
+    ['위치 말하기 — 기점표지판', '갓길에 200m 간격으로 있는 표지판: 노선명·방향·km를 그대로 읽어 주면 돼요.'],
+    ['안전지대까지 무료', '가장 가까운 휴게소·영업소·졸음쉼터까지 견인비 0원(도로공사 부담).'],
+    ['정비소까지는 보험사 긴급출동', '기본 무료 10km 안팎 — 초과는 유료(특약 확인).']
+  ];
+  var TOW_AGREE = [
+    ['요금 먼저', '기본요금·거리(km)·야간·공휴일 할증까지 말로 확인. 기준: 2.5t 미만 10km 72,000원·20km 95,000원(고시).'],
+    ['목적지', '어디까지 가는지 — 정비소 이름·주소. "가까운 곳"은 안 돼요.'],
+    ['동의서에 금액이 적혀 있나', '빈칸·서명 먼저 하지 않기. 서면 구난동의서에 금액·목적지가 적혀야 해요.'],
+    ['차 상태 4면 사진 + 주행거리', '인수 전 긁힘·파손·차 안 물건을 사진으로 남기기.'],
+    ['영수증 · 사업자 정보', '현금영수증·카드 요구, 사업자등록번호 확인.']
+  ];
+  var TOW_TLDR = '사설 견인 타지 말고 1588-2504 무료 견인!';
+  addFolder({
+    id: 'tow', name: '고속도로 · 견인', short: '무료 긴급견인 · 사설 바가지 · 동의서',
+    intro: '사설 견인차 바가지 먼저 → 도로공사 무료 견인 → 동의서 체크',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.tow, [
+        { label: '사설견인 바가지', tone: 'red', render: function (h) {
+            h.innerHTML = tldrHTML(TOW_TLDR) + ynNo(TOW_NO, '불가능', '이건 하지 마세요') +
+              '<div class="callout point">사설 견인 기준요금 — 구난형 2.5t 미만: <b>10km에 72,000원 · 20km 95,000원</b>(국토교통부 고시), 야간·공휴일 할증.</div>' +
+              '<p class="fine">견인 상담의 상당수가 요금 과다청구 — 구난동의서 없이 차를 걸면 사업자 행정처분(운행정지 10일) 대상이에요.</p>';
+          } },
+        { label: '도로공사 무료견인', tone: 'green', render: function (h) {
+            h.innerHTML = tldrHTML(TOW_TLDR) + '<div class="card-h"><h2>한국도로공사 무료 긴급견인</h2><span class="tag">1588-2504</span></div>' +
+              '<div class="psi-box"><span class="psi-v">0원</span><span class="psi-u">안전지대까지</span><span class="psi-s">대상: 승용차 · 16인 이하 승합 · 1.4t 이하 화물</span></div>' +
+              stepsHTML(TOW_FREE_STEPS) +
+              '<div class="callout point">고속도로에서 멈췄으면 견인차를 부르기 전에 <b>1588-2504</b>부터 — 무료예요.</div>' +
+              '<p class="fine">민자고속도로는 그 운영사 콜센터로 접수해야 무료 견인이 적용돼요. 안전지대에 내린 뒤 정비소까지는 보험사 긴급출동으로.</p>';
+          } },
+        { label: '견인 동의서 체크', render: function (h) {
+            h.innerHTML = tldrHTML(TOW_TLDR) + '<h2>견인 동의서 — 서명 전 5가지</h2>' + rulesHTML(TOW_AGREE) +
+              '<div class="callout point">"보험사 처리로 하겠다"고 하면 대부분 OK. 서명 전에 <b>1588-2504·보험사</b>에 한 번 물어봐도 돼요.</div>';
+          } }
+      ], '#0F766E', 0);
+    }
+  });
+
+  /* ========== 16) 폴더 10 · 복사 · 체크 ========== */
+  var COPY_MSGS = [
+    { label: '보험사 접수', tone: 0, tag: '전화 접수 후 문자', text: '방금 사고 접수한 홍길동입니다. 위치는 ○○고속도로 ○○방향 ○○km(기점표지판)이고, 상대 차는 ○○○○입니다. 사진 보내드리겠습니다.' },
+    { label: '상대방', tone: 1, tag: '정보만 교환', text: '방금 접촉사고 낸 홍길동입니다. 서로 보험사 접수하고 보험사끼리 처리해요. 제 차량번호 ○○○○, 연락처 010-○○○○-○○○○입니다.' },
+    { label: '상대방 (합의 거절)', tone: 1, tag: '현장 합의 거절', text: '현장 합의는 안 하고 보험사 접수로 처리할게요. 번호판이랑 보험사만 확인하고 각자 가요.' },
+    { label: '가족', tone: 2, tag: '다친 사람 없음', text: '사고 났는데 다친 사람은 없어. 지금 ○○에서 보험사 접수하고 조치 기다리는 중이야. 좀 늦어.' },
+    { label: '가족 (견인 대기)', tone: 2, tag: '위치 알려주기', text: '견인차 기다리는 중이야. 위치는 ○○고속도로 ○○방향 ○○km. 도착하면 다시 연락할게.' }
+  ];
+  var PHOTO_CHK = [
+    ['원거리 — 내 차·상대 차·도로 흐름까지 한 장', '4~5걸음 뒤에서'],
+    ['근거리 — 파손 부위 클로즈업 2~3장', '서로 겹치게'],
+    ['번호판 — 상대 차 + 내 차', ''],
+    ['블랙박스 — 사고 전후 30초 영상 백업', '덮어쓰기 전에'],
+    ['위치 — 기점표지판·출구 표지·도로 표지', ''],
+    ['상대 정보 — 연락처·보험사·면허증(가능하면)', ''],
+    ['주변 — 신호등·표지판·차선', '과실 판단용']
+  ];
+  var KIT_LIST = [
+    ['안전삼각대', '트렁크 안 위치 확인'],
+    ['반사조끼', '내리기 전에 입기'],
+    ['점프 케이블 (또는 점프 스타터)', ''],
+    ['타이어 공기압 측정기 · 수리 키트', ''],
+    ['손전등 + 장갑', ''],
+    ['보조배터리 · 충전선', ''],
+    ['보험사 긴급출동 번호 즐겨찾기', '내 보험사 번호'],
+    ['가족 연락처 빠른 거는 번호', ''],
+    ['간단 응급키트 (밴드·물)', ''],
+    ['메모지 · 펜', '번호·상황 메모']
+  ];
+  function renderCopyFolder(host) {
+    renderFolderKawi(host, FOLDER_BY_ID.copy, [
+      { label: '보험사 접수', render: function (h) { renderMsgList(h, [COPY_MSGS[0]], '위치·차량번호·상대 차량만 바꿔 전송!'); } },
+      { label: '상대방', render: function (h) { renderMsgList(h, [COPY_MSGS[1], COPY_MSGS[2]], '현장 합의 X — 서로 보험사 접수!'); } },
+      { label: '가족', render: function (h) { renderMsgList(h, [COPY_MSGS[3], COPY_MSGS[4]], '다친 사람 없음 먼저 알리기!'); } },
+      { label: '사고 사진 체크', render: function (h) { h.innerHTML = tldrHTML('안전 확보 후 사진 4장 체크!') + '<h2>사고 현장 사진 체크</h2><p class="lead">안전 확보 후 — 누르면 체크돼요.</p>'; checkList(h, 'photo', PHOTO_CHK, '사진 체크 완료! 📸'); } },
+      { label: '상시 비치물', render: function (h) { h.innerHTML = tldrHTML('트렁크에 미리 챙겨 두면 평생!') + '<h2>트렁크 · 글로브박스 상시 비치물</h2><p class="lead">한 번 챙겨 두면 평생 써요.</p>'; checkList(h, 'kit', KIT_LIST, '비치물 완료! 🚗'); } }
+    ], '#0891B2', 0);
+  }
+  function renderMsgList(host, msgs, tldr) {
+    host.innerHTML = tldr ? tldrHTML(tldr) : '';
+    var wrap = document.createElement('div');
+    wrap.className = 'msg-list';
+    msgs.forEach(function (m) {
+      var card = document.createElement('div');
+      card.className = 'msg';
+      var top = document.createElement('div');
+      top.className = 'msg-top';
+      var tag = document.createElement('span');
+      tag.className = 'msg-tag tone-' + m.tone;
+      tag.textContent = m.tag;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '복사';
+      btn.setAttribute('aria-label', m.tag + ' 메시지 복사');
+      btn.addEventListener('click', function () { copyText(m.text, btn, txt); });
+      top.appendChild(tag);
+      top.appendChild(btn);
+      var txt = document.createElement('div');
+      txt.className = 'msg-text';
+      txt.textContent = m.text;
+      card.appendChild(top);
+      card.appendChild(txt);
+      wrap.appendChild(card);
+    });
+    host.appendChild(wrap);
+    var hint = document.createElement('p');
+    hint.className = 'fine';
+    hint.textContent = '복사 버튼을 누르고 카톡에 붙여넣으면 끝! 버튼이 안 되면 문구를 길게 눌러 직접 복사해요. ○○는 실제 정보로 바꿔 주세요.';
+    host.appendChild(hint);
+  }
+  addFolder({
+    id: 'copy', name: '복사 · 체크', short: '문자 멘트 · 사진 체크 · 비치물 체크',
+    intro: '보험사·상대방·가족에게 보낼 멘트를 1탭 복사, 사진·비치물은 체크',
+    customRender: renderCopyFolder
+  });
+
+  /* ========== 17) 복사 · 토스트 ========== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1700);
+  }
+  function copyText(text, btn, textEl) {
+    function selectText() {
+      try {
+        if (!textEl) return;
+        var r = document.createRange();
+        r.selectNodeContents(textEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+    }
+    function done(ok) {
+      if (ok) {
+        showToast('복사됨! 카톡에 붙여넣기');
+        if (btn) {
+          btn.textContent = '복사됨!';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+        }
+      } else {
+        selectText();
+        if (btn) btn.textContent = '길게 눌러 복사';
+        showToast('문구를 선택했어요 — 길게 눌러 복사해 주세요');
+      }
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+      } else {
+        fallback();
+      }
+    } catch (e) { fallback(); }
+  }
+
+  /* ========== 18) 홈 타일 & 시작 ========== */
+  (function buildHome() {
+    var grid = document.getElementById('home-grid');
+    FOLDERS.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'folder-tile';
+      b.setAttribute('data-folder', f.id);
+      b.innerHTML = '<span class="ft-name">' + f.name + '</span><span class="ft-desc">' + f.short + '</span>';
+      b.addEventListener('click', function () { pushEntry(folderEntry(f)); });
+      grid.appendChild(b);
+    });
+  })();
+
+  navStack.push(homeEntry);
+  renderNav();
+})();
+</script>
+<script>
+/* 방문자 수 카운터 — Abacus(abacus.jasoncameron.dev) 무료 JSON 카운터. 가입·키·쿠키·개인정보 수집 없음.
+   같은 탭 새로고침은 sessionStorage로 중복 집계하지 않고, 오프라인·차단 등 실패 시 조용히 숨김. */
+(function () {
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  var NS = 'johiyoutrip.github.io', KEY = 'car-visits';
+  var FLAG = 'johiyoutrip.carVisitCounted';
+  var pill = document.getElementById('visitPill');
+  var out = document.getElementById('visitCount');
+  if (!pill || !out || !window.fetch) return;
+  var counted = false;
+  try { counted = sessionStorage.getItem(FLAG) === '1'; } catch (e) {}
+  var url = BASE + (counted ? 'get/' : 'hit/') + NS + '/' + KEY;
+  fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var n = data && Number(data.value);
+      if (typeof n !== 'number' || !isFinite(n)) throw new Error('bad value');
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      out.textContent = n.toLocaleString('ko-KR');
+      pill.hidden = false;
+    })
+    .catch(function () { pill.hidden = true; });
+})();
+</script>
+</body>
+</html>

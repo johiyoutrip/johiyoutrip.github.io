@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="골프 룰·벌타·말뚝·그린·매너를 3초 만에 확인하는 골프 치트시트 (출처: 조하이유)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="조하이유">
+<meta property="og:title" content="자주 가도 헷갈리는 골프 룰 · 매너">
+<meta property="og:description" content="골프 룰·벌타·말뚝·그린·매너를 3초 만에 확인하는 골프 치트시트 (출처: 조하이유)">
+<meta property="og:url" content="https://johiyoutrip.github.io/golf/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<title>자주 가도 헷갈리는 골프 룰 · 매너 | 조하이유</title>
+<style>
+  :root {
+    --ground: #F4F6F9;
+    --card: #FFFFFF;
+    --fill: #F3F5F8;
+    --line: rgba(17, 18, 20, 0.07);
+    --text: #111318;
+    --quiet: #5B6472;
+    --faint: #6E7683;
+    --warn-bg: #FEF2F2;
+    --warn-ink: #B91C1C;
+    --good-bg: #F0FDF4;
+    --good-ink: #15803D;
+    --point: #2563EB;
+    --point-bg: #EFF6FF;
+    --r-card: 18px;
+    --r-part: 12px;
+    --f-bg: #EFF6FF;
+    --f-bd: #BFDBFE;
+    --f-ink: #1D4ED8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #9AA3AF;
+      --warn-bg: rgba(248, 113, 113, 0.14);
+      --warn-ink: #FCA5A5;
+      --good-bg: rgba(74, 222, 128, 0.14);
+      --good-ink: #86EFAC;
+      --point: #60A5FA;
+      --point-bg: rgba(96, 165, 250, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 상단 바 */
+  .topbar { position: sticky; top: 0; z-index: 60; margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; background: var(--ground); }
+  body:not(.home-mode) .topbar { border-bottom: 1px solid var(--line); }
+  .topbar-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tb-title { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; padding: 6px 2px; }
+  .back-main {
+    appearance: none; border: 0; flex: 0 0 auto;
+    min-height: 48px; padding: 0 16px 0 12px; border-radius: 14px;
+    background: #1D4ED8; color: #FFFFFF;
+    font: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer; box-shadow: 0 2px 0 #1E3A8A; white-space: nowrap;
+    transition: transform 120ms ease;
+  }
+  .back-main:active { transform: scale(0.95); }
+  @media (prefers-color-scheme: dark) {
+    .back-main { background: #60A5FA; color: #0B1220; box-shadow: 0 2px 0 #1E40AF; }
+  }
+  .crumb { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; overflow-wrap: anywhere; }
+  .home-btn {
+    appearance: none; flex: 0 0 auto;
+    min-height: 44px; padding: 0 11px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .home-btn:active { transform: scale(0.96); }
+
+  /* 홈 */
+  #homeScreen { display: none; flex-direction: column; gap: 14px; }
+  body.home-mode #homeScreen { display: flex; }
+  body.home-mode main { display: none; }
+  .home-head { padding: 4px 2px 0; }
+  .home-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .home-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .folder-tile {
+    appearance: none; font: inherit; text-align: left;
+    color: var(--text); border: 1px solid var(--line); border-radius: var(--r-card);
+    padding: 18px 16px; min-height: 104px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    cursor: pointer; min-width: 0;
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  .folder-tile:active { transform: scale(0.97); opacity: 0.9; }
+  .folder-tile .ft-name { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #FFFFFF; }
+  .folder-tile .ft-desc { font-size: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .folder-tile { border: none; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10); }
+
+    .folder-tile[data-folder="stake"]   { background: #15803D; }
+  .folder-tile[data-folder="free"]    { background: #0D9488; }
+  .folder-tile[data-folder="penalty"] { background: #DC2626; }
+  .folder-tile[data-folder="green"]   { background: #2563EB; }
+  .folder-tile[data-folder="bunker"]  { background: #D97706; }
+  .folder-tile[data-folder="tee"]     { background: #7C3AED; }
+  .folder-tile[data-folder="manner"]  { background: #DB2777; }
+  .folder-tile[data-folder="copy"]    { background: #0891B2; }
+
+  /* 초보 첫 필드 — 맨 위 가로 풀폭 배너 (2×4 아래 폴더와 완벽 대칭) */
+  .folder-tile[data-folder="first"]  { background: #0F766E; grid-column: 1 / -1; min-height: 118px; padding: 20px 18px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(15, 118, 110, 0.28); }
+  .folder-tile[data-folder="first"] .ft-name { font-size: 25px; letter-spacing: -0.03em; }
+  .folder-tile[data-folder="first"] .ft-desc { font-size: 13px; }
+
+  /* 쉬운 골프 룰 — 초보 첫 필드 바로 아래 풀폭 배너 */
+  .folder-tile[data-folder="easy"]   { background: #1D4ED8; grid-column: 1 / -1; min-height: 118px; padding: 20px 18px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.30); }
+  .folder-tile[data-folder="easy"] .ft-name { font-size: 25px; letter-spacing: -0.03em; }
+  .folder-tile[data-folder="easy"] .ft-desc { font-size: 13px; }
+
+  body[data-active-folder="stake"]   { --f-bg: #ECFDF5; --f-bd: #A7F3D0; --f-ink: #15803D; }
+  body[data-active-folder="free"]    { --f-bg: #F0FDFA; --f-bd: #99F6E4; --f-ink: #0F766E; }
+  body[data-active-folder="penalty"] { --f-bg: #FEF2F2; --f-bd: #FECACA; --f-ink: #B91C1C; }
+  body[data-active-folder="green"]   { --f-bg: #EFF6FF; --f-bd: #BFDBFE; --f-ink: #1D4ED8; }
+  body[data-active-folder="bunker"]  { --f-bg: #FFFBEB; --f-bd: #FDE68A; --f-ink: #B45309; }
+  body[data-active-folder="tee"]     { --f-bg: #F5F3FF; --f-bd: #DDD6FE; --f-ink: #6D28D9; }
+  body[data-active-folder="manner"]  { --f-bg: #FDF2F8; --f-bd: #FBCFE8; --f-ink: #BE185D; }
+  body[data-active-folder="copy"]    { --f-bg: #ECFEFF; --f-bd: #A5F3FC; --f-ink: #0E7490; }
+  body[data-active-folder="first"]   { --f-bg: #F0FDFA; --f-bd: #99F6E4; --f-ink: #0F766E; }
+  body[data-active-folder="easy"]    { --f-bg: #EEF2FF; --f-bd: #C7D2FE; --f-ink: #1D4ED8; }
+
+  @media (prefers-color-scheme: dark) {
+    body[data-active-folder="stake"]   { --f-bg: rgba(21,128,61,0.24);   --f-bd: rgba(74,222,128,0.45);  --f-ink: #86EFAC; }
+    body[data-active-folder="free"]    { --f-bg: rgba(13,148,136,0.24);  --f-bd: rgba(45,212,191,0.45);  --f-ink: #5EEAD4; }
+    body[data-active-folder="penalty"] { --f-bg: rgba(220,38,38,0.22);   --f-bd: rgba(248,113,113,0.45); --f-ink: #FCA5A5; }
+    body[data-active-folder="green"]   { --f-bg: rgba(37,99,235,0.22);   --f-bd: rgba(96,165,250,0.45);  --f-ink: #93C5FD; }
+    body[data-active-folder="bunker"]  { --f-bg: rgba(217,119,6,0.22);   --f-bd: rgba(251,191,36,0.45);  --f-ink: #FCD34D; }
+    body[data-active-folder="tee"]     { --f-bg: rgba(124,58,237,0.22);  --f-bd: rgba(167,139,250,0.45); --f-ink: #C4B5FD; }
+    body[data-active-folder="manner"]  { --f-bg: rgba(219,39,119,0.22);  --f-bd: rgba(244,114,182,0.45); --f-ink: #F9A8D4; }
+    body[data-active-folder="copy"]    { --f-bg: rgba(8,145,178,0.22);   --f-bd: rgba(34,211,238,0.45);  --f-ink: #67E8F9; }
+    body[data-active-folder="first"]   { --f-bg: rgba(15,118,110,0.24);  --f-bd: rgba(45,212,191,0.45);  --f-ink: #5EEAD4; }
+    body[data-active-folder="easy"]    { --f-bg: rgba(29,78,216,0.26);   --f-bd: rgba(129,140,248,0.50); --f-ink: #93C5FD; }
+  }
+
+/* 폴더 화면 */
+  .folder-head { padding: 2px 2px 0; }
+  .folder-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .folder-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card { background: var(--card); border-radius: var(--r-card); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card.kawi-card { padding: 14px 14px 16px; }
+  .card h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .lead { margin: 0; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .lead b { color: var(--text); font-weight: 800; }
+  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.55; }
+
+  /* 한 줄 결론 배너 */
+  .tldr-bar {
+    display: block;
+    background: var(--f-ink);
+    color: #FFFFFF;
+    border: 2px solid var(--f-ink);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 16.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tldr-bar { color: #0B1220; }
+  }
+
+  /* 카위 칩 */
+  .kawi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kawi-chip {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700;
+    min-height: 44px; padding: 0 13px; border-radius: 12px;
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .kawi-chip:active { transform: scale(0.96); }
+  .kawi-chip.is-red { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; font-weight: 800; }
+  .kawi-chip.is-red.on { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .kawi-chip.is-green { background: #F0FDF4; border-color: #86EFAC; color: #15803D; font-weight: 800; }
+  .kawi-chip.is-green.on { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .kawi-body { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .kawi-body .kawi-body { margin-top: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .kawi-chip { background: #1E293B; border-color: #475569; color: #E2E8F0; }
+    .kawi-chip.is-red { background: rgba(220,38,38,0.18); border-color: rgba(248,113,113,0.55); color: #FCA5A5; }
+    .kawi-chip.is-red.on { background: #DC2626; border-color: #EF4444; color: #FFFFFF; }
+    .kawi-chip.is-green { background: rgba(22,163,74,0.18); border-color: rgba(74,222,128,0.55); color: #86EFAC; }
+    .kawi-chip.is-green.on { background: #16A34A; border-color: #22C55E; color: #FFFFFF; }
+  }
+
+  /* 3초 계산기 */
+  .calc { display: flex; flex-direction: column; gap: 14px; }
+  .calc-group { display: flex; flex-direction: column; gap: 6px; }
+  .calc-label { font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .opt-grid { display: grid; gap: 6px; }
+  .opt-grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt-grid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt-grid.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+    color: var(--text); background: var(--fill); border: 1.5px solid transparent;
+    border-radius: 12px; min-height: 48px; padding: 6px 8px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background 120ms ease, border-color 120ms ease;
+  }
+  .opt:active { transform: scale(0.97); }
+  .opt[aria-pressed="true"] { background: var(--f-bg); border-color: var(--f-ink); color: var(--f-ink); font-weight: 800; box-shadow: inset 0 0 0 1px var(--f-ink); }
+  .calc-out { background: var(--f-bg); border: 1.5px solid var(--f-bd); border-radius: 16px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .calc-out-k { font-size: 12px; font-weight: 800; color: var(--f-ink); letter-spacing: 0.02em; }
+  .calc-out-v { font-size: 44px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.12; color: var(--f-ink); }
+  .calc-out-r { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.55; margin-top: 2px; }
+  .calc-out-r b { font-weight: 900; }
+  .calc-out-e { margin: 6px 0 0; padding: 8px 0 0 16px; border-top: 1px solid var(--f-bd); font-size: 12.5px; color: var(--quiet); line-height: 1.55; display: flex; flex-direction: column; gap: 2px; }
+
+  /* 규칙 리스트 */
+  .rules { display: flex; flex-direction: column; gap: 10px; }
+  .rule { display: flex; flex-direction: column; gap: 2px; }
+  .rule + .rule { border-top: 1px solid var(--line); padding-top: 10px; }
+  .rule .r-h { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; letter-spacing: -0.01em; }
+  .rule .r-b { font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .rule .r-b b { color: var(--text); font-weight: 800; }
+  .rule.accent { background: var(--fill); border-radius: var(--r-part); padding: 12px 14px; }
+  .rule.accent .r-h { color: var(--text); }
+  .rule.accent + .rule { border-top: 0; padding-top: 0; }
+
+  .callout { border-radius: var(--r-part); padding: 11px 13px; font-size: 13.5px; line-height: 1.55; font-weight: 700; }
+  .callout.point { background: var(--f-bg); color: var(--f-ink); }
+  .callout b { font-weight: 900; }
+
+  /* 표 */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; font-size: 12px; font-weight: 800; color: var(--quiet); padding: 4px 4px 8px; border-bottom: 1px solid var(--line); }
+  .tbl th.ta-r, .tbl td.ta-r { text-align: right; }
+  .tbl td { padding: 11px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl .t-main { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .tbl .t-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; margin-top: 1px; }
+  .tbl .t-sub.t-easy { font-size: 13px; font-weight: 700; color: var(--quiet); margin-top: 2px; }
+  .tbl .t-amt { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--f-ink); white-space: nowrap; }
+
+  /* 불가능 / 가능 */
+  .yn { border-radius: 16px; padding: 14px 14px 10px; border: 1.5px solid; }
+  .yn-no { background: #FEF2F2; border-color: #EF4444; }
+  .yn-yes { background: #F0FDF4; border-color: #16A34A; }
+  .yn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .yn-badge { display: inline-flex; align-items: center; font-size: 14px; font-weight: 900; color: #FFFFFF; padding: 3px 11px; border-radius: 999px; letter-spacing: -0.01em; }
+  .yn-no .yn-badge { background: #DC2626; }
+  .yn-yes .yn-badge { background: #16A34A; }
+  .yn-sub { font-size: 12px; font-weight: 700; color: #B91C1C; }
+  .yn-yes .yn-sub { color: #15803D; }
+  .yn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .yn-list li { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-top: 1px solid rgba(220, 38, 38, 0.16); }
+  .yn-yes .yn-list li { border-top-color: rgba(22, 163, 74, 0.2); }
+  .yn-list li:first-child { border-top: 0; }
+  .yn-ic { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #FFFFFF; margin-top: 1px; }
+  .yn-no .yn-ic { background: #DC2626; }
+  .yn-yes .yn-ic { background: #16A34A; }
+  .yn-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .yn-d { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 1px; }
+  @media (prefers-color-scheme: dark) {
+    .yn-no { background: rgba(220, 38, 38, 0.13); border-color: rgba(248, 113, 113, 0.55); }
+    .yn-yes { background: rgba(22, 163, 74, 0.13); border-color: rgba(74, 222, 128, 0.55); }
+    .yn-no .yn-sub { color: #FCA5A5; }
+    .yn-yes .yn-sub { color: #86EFAC; }
+    .yn-list li { border-top-color: rgba(248, 113, 113, 0.22); }
+    .yn-yes .yn-list li { border-top-color: rgba(74, 222, 128, 0.25); }
+  }
+
+  /* 절차 스텝 */
+  .steps { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; background: var(--fill); border-radius: 14px; padding: 12px; }
+  .step-n { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-ink); color: var(--card); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .step-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .step-d { font-size: 13px; color: var(--quiet); line-height: 1.55; margin-top: 1px; }
+
+  /* 문구 타일 */
+  .phrase-list { display: flex; flex-direction: column; gap: 8px; }
+  .phrase { background: var(--f-bg); border: 1.5px solid var(--f-bd); border-radius: 14px; padding: 12px 14px; font-size: 16.5px; font-weight: 800; color: var(--f-ink); letter-spacing: -0.01em; }
+
+  /* 금액·선물 타일 */
+  .gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gift { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gift .g-k { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .gift .g-v { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.3; }
+  .gift .g-s { font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.5; }
+  .gift .g-name { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+
+  /* 봉투 SVG */
+  .env-head { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .env-badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 900; color: #FFFFFF; background: #7C3AED; padding: 3px 10px; border-radius: 999px; }
+  .env-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .env-svg { width: 100%; height: auto; display: block; }
+  .env-shadow { fill: rgba(15, 23, 42, 0.10); }
+  .env-paper { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.6; }
+  .env-frame { fill: none; stroke: #DCE2EA; stroke-width: 1.2; }
+  .env-hanja { font-family: "Nanum Myeongjo", "Noto Serif CJK KR", "Noto Serif KR", "AppleMyungjo", "Batang", serif; font-weight: 900; fill: #111318; }
+  .env-read { font-size: 15px; font-weight: 800; fill: #334155; letter-spacing: 2px; }
+  .env-alt { font-size: 11.5px; font-weight: 700; fill: #5B6472; }
+  .env-cap { font-size: 12px; font-weight: 700; fill: #5B6472; }
+  .env-flap { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1.4; stroke-linejoin: round; }
+  .env-flap-note { font-size: 10.5px; font-weight: 700; fill: #5B6472; }
+  .env-hl { fill: rgba(124, 58, 237, 0.08); stroke: #7C3AED; stroke-width: 1.3; stroke-dasharray: 4 3; }
+  .env-aff { font-size: 11px; font-weight: 700; fill: #5B6472; }
+  .env-name { font-size: 17px; font-weight: 900; fill: #111318; }
+  .env-call1 { font-size: 12.5px; font-weight: 800; fill: #6D28D9; }
+  .env-call2 { font-size: 11.5px; font-weight: 700; fill: #5B6472; }
+  .env-lead { stroke: #7C3AED; stroke-width: 1.2; stroke-dasharray: 3 2; }
+  .bill { fill: #DCFCE7; stroke: #86EFAC; stroke-width: 1.2; }
+  .bill-face { fill: #22C55E; }
+  .bill-num { fill: #15803D; font-weight: 800; font-family: Barlow Condensed, system-ui, sans-serif; }
+  .bill-fold { stroke: #86EFAC; stroke-width: 1; stroke-dasharray: 3 2; }
+  .env-arrow { stroke: #7C3AED; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .env-arrow-h { fill: #7C3AED; }
+  .env-slit { stroke: #94A3B8; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+  @media (prefers-color-scheme: dark) {
+    .env-shadow { fill: rgba(0, 0, 0, 0.4); }
+    .env-paper { fill: #23262D; stroke: #4B5563; }
+    .env-frame { stroke: #3A3F4B; }
+    .env-hanja { fill: #F4F5F7; }
+    .env-read { fill: #CBD5E1; }
+    .env-alt { fill: #9AA3AF; }
+    .env-cap { fill: #9AA3AF; }
+    .env-flap { fill: #2B2F38; stroke: #4B5563; }
+    .env-flap-note { fill: #9AA3AF; }
+    .env-hl { fill: rgba(167, 139, 250, 0.10); stroke: #A78BFA; }
+    .env-aff { fill: #9AA3AF; }
+    .env-name { fill: #F4F5F7; }
+    .env-call1 { fill: #C4B5FD; }
+    .env-call2 { fill: #9AA3AF; }
+    .env-lead { stroke: #A78BFA; }
+    .bill { fill: #143524; stroke: #2F855A; }
+    .bill-face { fill: #4ADE80; }
+    .bill-num { fill: #86EFAC; }
+    .bill-fold { stroke: #2F855A; }
+    .env-arrow { stroke: #A78BFA; }
+    .env-arrow-h { fill: #A78BFA; }
+    .env-slit { stroke: #64748B; }
+  }
+  .env-tip { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.55; }
+
+  /* 하객 동선 체크 */
+  .flow { display: flex; flex-direction: column; gap: 6px; }
+  .flow-item { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-height: 52px; cursor: pointer; position: relative; user-select: none; }
+  .flow-item:active { transform: scale(0.99); }
+  .flow-cb { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .flow-num { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-bg); border: 1.5px solid var(--f-bd); color: var(--f-ink); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: background 120ms ease; }
+  .flow-tx { display: flex; flex-direction: column; min-width: 0; }
+  .flow-tx b { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .flow-tx span { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .flow-cb:checked ~ .flow-num { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .flow-cb:checked ~ .flow-tx { opacity: 0.55; }
+  .flow-cnt { font-weight: 700; }
+
+  /* 복사 멘트 */
+  .msg-list { display: flex; flex-direction: column; gap: 8px; }
+  .msg { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 7px; }
+  .msg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .msg-tag { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .tone-0 { background: #FEF3C7; color: #92400E; }
+  .tone-1 { background: #DBEAFE; color: #1D4ED8; }
+  .tone-2 { background: #E2E8F0; color: #334155; }
+  @media (prefers-color-scheme: dark) {
+    .tone-0 { background: rgba(251, 191, 36, 0.2); color: #FCD34D; }
+    .tone-1 { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+    .tone-2 { background: rgba(148, 163, 184, 0.22); color: #CBD5E1; }
+  }
+  .msg-text { font-size: 14.5px; font-weight: 500; color: var(--text); line-height: 1.6; user-select: text; -webkit-user-select: text; white-space: pre-wrap; }
+  .copy-btn {
+    appearance: none; font: inherit; font-size: 13px; font-weight: 800;
+    min-height: 44px; min-width: 70px; padding: 0 14px; border-radius: 12px; border: 0;
+    background: #0891B2; color: #FFFFFF; cursor: pointer; flex: 0 0 auto;
+    -webkit-tap-highlight-color: transparent; transition: transform 100ms ease, background 120ms ease;
+  }
+  .copy-btn:active { transform: scale(0.95); }
+  .copy-btn.copied { background: #16A34A; }
+
+  /* 토스트 */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    background: #111827; color: #FFFFFF; padding: 11px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; white-space: nowrap; z-index: 99;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .foot { margin-top: 2px; padding: 2px 4px 0; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .foot strong { color: var(--quiet); }
+  .foot-visit { margin: 0; }
+  .visit-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 8px; padding: 3px 10px 3px 9px; border-radius: 999px;
+    background: var(--point-bg); color: var(--point);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45;
+  }
+  .visit-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; flex: 0 0 auto; }
+  .visit-pill b { font-weight: 900; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .visit-pill { border-color: rgba(96, 165, 250, 0.24); }
+  }
+
+  @media (min-width: 720px) {
+    .wrap { padding: 0 24px; }
+    .topbar { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* 골프 공통 추가 */
+  .callout.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .callout.good { background: var(--good-bg); color: var(--good-ink); }
+  .callout.warn b, .callout.good b { font-weight: 900; }
+  .yn-list li .yn-d b { color: var(--text); font-weight: 800; }
+  .yn-no .yn-list li .yn-d b { color: #991B1B; }
+  .yn-yes .yn-list li .yn-d b { color: #166534; }
+  @media (prefers-color-scheme: dark) {
+    .yn-no .yn-list li .yn-d b { color: #FECACA; }
+    .yn-yes .yn-list li .yn-d b { color: #BBF7D0; }
+  }
+
+  /* 골프 코스 SVG 약도 */
+  .gm { width: 100%; height: auto; display: block; margin: 2px 0 0; }
+  .gm-bg { fill: #EDF0F4; }
+  .gm-fairway { fill: #DDE3EA; }
+  .gm-green { fill: #C6D0DC; }
+  .gm-tee { fill: #C6D0DC; }
+  .gm-sand { fill: #EADFCB; }
+  .gm-road { fill: #CBD3DD; stroke: #94A3B8; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .gm-water { fill: #BFDBFE; stroke: #60A5FA; stroke-width: 1.5; }
+  .gm-dim { fill: #C9D1DC; }
+  .gm-hole { fill: #334155; }
+  .gm-flag { fill: none; stroke: #334155; stroke-width: 1.6; stroke-linejoin: round; }
+  .gm-obline { stroke: #94A3B8; stroke-width: 2; stroke-dasharray: 4 3; fill: none; }
+  .gm-obline.on { stroke: #DC2626; stroke-width: 2.6; stroke-dasharray: none; }
+  .gm-ob-on { fill: #FCA5A5; }
+  .gm-red-on { fill: #F87171; }
+  .gm-yellow-on { fill: #FDE047; }
+  .gm-blue-on { fill: #93C5FD; }
+  .gm-e5-on { fill: #FDBA74; }
+  .gm-stake { fill: #FFFFFF; stroke: #64748B; stroke-width: 1.4; }
+  .gm-stake.on-red { fill: #FFFFFF; stroke: #DC2626; stroke-width: 1.8; }
+  .gm-stake.on-yel { fill: #FEF08A; stroke: #CA8A04; stroke-width: 1.8; }
+  .gm-stake.on-blue { fill: #60A5FA; stroke: #1D4ED8; stroke-width: 1.8; }
+  .gm-txt { font-size: 9px; font-weight: 800; fill: #475569; text-anchor: middle; }
+  .gm-lbl { font-size: 10.5px; font-weight: 900; fill: #111318; text-anchor: middle; }
+  .gm-note { font-size: 9.5px; font-weight: 800; fill: #334155; }
+  .gm-x-t { font-size: 10.5px; font-weight: 900; fill: #111318; }
+  .gm-ball-w { fill: #FFFFFF; stroke: #111318; stroke-width: 1.8; }
+  .gm-zone { fill: rgba(37, 99, 235, 0.10); stroke: #2563EB; stroke-width: 1.6; stroke-dasharray: 5 3; }
+  .gm-np { fill: #2563EB; stroke: #FFFFFF; stroke-width: 1.2; }
+  .gm-arr { fill: none; stroke-width: 2; stroke-linecap: round; }
+  .gm-arr.red { stroke: #DC2626; }
+  .gm-arr.blue { stroke: #2563EB; }
+  .gm-arr.orange { stroke: #EA580C; }
+  .gm-arr.gray { stroke: #64748B; }
+  .gm-arr.dash { stroke-dasharray: 4 3; }
+  .gm-x { fill: #111318; }
+  .gm-nozone { fill: rgba(220, 38, 38, 0.16); stroke: #DC2626; stroke-width: 1.6; stroke-dasharray: 5 3; }
+  @media (prefers-color-scheme: dark) {
+    .gm-bg { fill: #1D2129; }
+    .gm-fairway { fill: #2A313C; }
+    .gm-green { fill: #3A4553; }
+    .gm-tee { fill: #3A4553; }
+    .gm-sand { fill: #4A4132; }
+    .gm-road { fill: #39414D; stroke: #64748B; }
+    .gm-dim { fill: #39414D; }
+    .gm-hole { fill: #CBD5E1; }
+    .gm-flag { stroke: #CBD5E1; }
+    .gm-note { fill: #CBD5E1; }
+    .gm-txt { fill: #CBD5E1; }
+    .gm-stake { stroke: #94A3B8; }
+    .gm-np { fill: #60A5FA; stroke: #1E3A8A; }
+    .gm-zone { fill: rgba(96, 165, 250, 0.12); stroke: #60A5FA; }
+    .gm-arr.blue { stroke: #60A5FA; }
+    .gm-arr.orange { stroke: #FB923C; }
+    .gm-arr.gray { stroke: #94A3B8; }
+    .gm-obline { stroke: #64748B; }
+  }
+
+  /* 초단순 그림 (말뚝 · 무벌타 구제) */
+  .il { width: 100%; height: auto; display: block; margin: 2px 0 0; }
+  .il-grass { fill: #8FD16A; }
+  .il-ob { fill: #E7D3A3; }
+  .il-fairway { fill: #5CBF50; stroke: #2F8F3A; stroke-width: 2.5; }
+  .il-water { fill: #56B4F0; stroke: #1D7FD0; stroke-width: 2.5; }
+  .il-water-hi { fill: none; stroke: #C9E7FC; stroke-width: 4; stroke-linecap: round; }
+  .il-dirt { fill: #B58256; stroke: #8A5E38; stroke-width: 2.4; }
+  .il-road { fill: #A7AEB8; stroke: #6B7280; stroke-width: 2.5; stroke-linejoin: round; }
+  .il-green { fill: #B6F09C; stroke: #4CAF50; stroke-width: 2; }
+  .il-ball { fill: #FFFFFF; stroke: #111827; stroke-width: 2.8; }
+  .il-ball-ghost { fill: #FFFFFF; stroke: #1E293B; stroke-width: 2.4; stroke-dasharray: 4 4; }
+  .il-stake-w { fill: #FFFFFF; stroke: #1E293B; stroke-width: 2.4; }
+  .il-stake-r { fill: #EF4444; stroke: #7F1D1D; stroke-width: 2.4; }
+  .il-stake-y { fill: #FACC15; stroke: #A16207; stroke-width: 2.4; }
+  .il-stake-b { fill: #3B82F6; stroke: #1E3A8A; stroke-width: 2.4; }
+  .il-x { fill: none; stroke: #DC2626; stroke-width: 6; stroke-linecap: round; }
+  .il-ring { fill: #DCFCE7; stroke: #16A34A; stroke-width: 4.5; }
+  .il-otxt { font-size: 21px; font-weight: 900; fill: #15803D; text-anchor: middle; font-family: Jua, Pretendard, sans-serif; }
+  .il-nozone { fill: #FECACA; stroke: #DC2626; stroke-width: 4; }
+  .il-t { font-size: 14px; font-weight: 900; fill: #111318; text-anchor: middle; }
+  .il-t-red { fill: #DC2626; }
+  .il-t-green { fill: #15803D; }
+  .il-cap { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; }
+  .il-cap-t { font-size: 15px; font-weight: 900; fill: #111318; text-anchor: middle; letter-spacing: -0.02em; }
+  .il-cap-t.good { fill: #15803D; }
+  .il-cap-t.warn { fill: #DC2626; }
+  .il-okring { fill: rgba(255, 255, 255, 0.20); stroke: #FFFFFF; stroke-width: 5; stroke-dasharray: 13 9; stroke-linecap: round; }
+
+  /* 쉬운 골프 룰 — 파 비교 카드 · 점수 이름 표 */
+  .par-cards { display: flex; flex-direction: column; gap: 8px; }
+  .par-card { display: flex; align-items: center; gap: 12px; background: var(--fill); border-radius: 14px; padding: 11px 13px; min-width: 0; }
+  .par-badge { flex: 0 0 66px; width: 66px; height: 52px; border-radius: 12px; background: #1D4ED8; color: #FFFFFF; font-size: 23px; font-weight: 900; letter-spacing: -0.03em; display: flex; align-items: center; justify-content: center; }
+  .par-body { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .par-t { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.3; word-break: keep-all; }
+  .par-s { font-size: 13px; font-weight: 700; color: var(--quiet); line-height: 1.45; }
+  .sc-num { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.35; white-space: nowrap; }
+  .sc-diff { display: inline-block; margin-left: 3px; font-size: 12.5px; font-weight: 900; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; }
+  .sc-diff.minus { background: var(--good-bg); color: var(--good-ink); }
+  .sc-diff.zero { background: var(--fill); color: var(--quiet); }
+  .sc-diff.plus { background: var(--warn-bg); color: var(--warn-ink); }
+  .sc-name { font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
+  .sc-name.good { color: var(--good-ink); }
+  .sc-name.par { color: var(--f-ink); }
+  .sc-name.bad { color: var(--warn-ink); }
+  .sc-tbl td { padding: 9px 4px; }
+
+  /* 용어 사전 */
+  .term-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .term { background: var(--fill); border-radius: 12px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .term b { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .term span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+
+</style>
+</head>
+<body class="home-mode">
+<div class="wrap">
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-row" id="topbarTitle"><span class="tb-title">자주 가도 헷갈리는 골프 룰 · 매너</span></div>
+    <div class="topbar-row" id="topbarNav" hidden>
+      <button type="button" class="back-main" id="btnBack">← 뒤로</button>
+      <div class="crumb" id="crumb" aria-live="polite"></div>
+      <button type="button" class="home-btn" id="btnHome">⌂ 홈</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" aria-label="골프 룰 폴더">
+    <div class="home-head">
+      <h1>오늘은 어느 쪽이에요?</h1>
+      <p>말뚝·벌타·그린·매너를 3초 안에 확인해요. 처음 필드면 맨 위 <b>초보 첫 필드</b>부터 — 위의 <b>← 뒤로</b>로 한 단계씩 돌아와요.</p>
+    </div>
+    <div class="home-grid" id="home-grid"></div>
+  </section>
+
+  <main id="stage"></main>
+
+  <footer class="foot">
+    <div class="foot-visit">
+      <span class="visit-pill" id="visitPill" hidden>누적 방문 <b id="visitCount">0</b>회</span>
+    </div>
+    <strong>출처: 조하이유</strong> · 2026-12-29 기준 · R&amp;A·USGA 2023 골프 규칙 기준. 골프장 로컬룰·경기 안내를 우선 확인하세요.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+
+  /* ========== 1) 내비게이션 (navStack · ← 뒤로 · ⌂ 홈) ========== */
+  var stage = document.getElementById('stage');
+  var crumbEl = document.getElementById('crumb');
+  var topbarTitle = document.getElementById('topbarTitle');
+  var topbarNav = document.getElementById('topbarNav');
+  var navStack = [];
+  var FOLDERS = [];
+  var FOLDER_BY_ID = {};
+  function addFolder(f) { FOLDERS.push(f); FOLDER_BY_ID[f.id] = f; return f; }
+
+  var APP_TITLE = '자주 가도 헷갈리는 골프 룰 · 매너';
+  var homeEntry = { kind: 'home', crumb: APP_TITLE, render: function () {} };
+
+  function pushEntry(entry) {
+    var cur = navStack[navStack.length - 1];
+    if (cur) cur.scrollY = window.scrollY || 0;
+    navStack.push(entry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function backEntry() {
+    if (navStack.length <= 1) return;
+    navStack.pop();
+    renderNav();
+    var cur = navStack[navStack.length - 1];
+    try { window.scrollTo(0, (cur && cur.scrollY) || 0); } catch (e) {}
+  }
+  function goHomeEntry() {
+    navStack.length = 0;
+    navStack.push(homeEntry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function folderEntry(f) {
+    return { kind: 'folder', folderId: f.id, crumb: f.name, render: function () { renderFolder(f); } };
+  }
+  function renderNav() {
+    var e = navStack[navStack.length - 1];
+    var home = e.kind === 'home';
+    document.body.classList.toggle('home-mode', home);
+    if (home) {
+      document.body.removeAttribute('data-active-folder');
+    } else {
+      var fid = null;
+      for (var i = navStack.length - 1; i >= 0; i--) {
+        if (navStack[i].folderId) { fid = navStack[i].folderId; break; }
+      }
+      if (fid) document.body.setAttribute('data-active-folder', fid);
+    }
+    topbarTitle.hidden = !home;
+    topbarNav.hidden = home;
+    if (!home) crumbEl.textContent = e.crumb || '';
+    stage.innerHTML = '';
+    if (!home) e.render();
+  }
+  document.getElementById('btnBack').addEventListener('click', backEntry);
+  document.getElementById('btnHome').addEventListener('click', goHomeEntry);
+
+  function renderFolder(f) {
+    if (f.customRender) { f.customRender(stage); return; }
+    stage.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+  }
+
+  /* ========== 2) 카위 공통 (칩 → 내용) ========== */
+  function mountKawi(host, items, accent, initial) {
+    var chips = document.createElement('div');
+    chips.className = 'kawi-chips';
+    var body = document.createElement('div');
+    body.className = 'kawi-body';
+    host.appendChild(chips);
+    host.appendChild(body);
+    var cur = initial || 0;
+    function draw() {
+      for (var i = 0; i < chips.children.length; i++) {
+        var it = items[i], b = chips.children[i];
+        b.className = 'kawi-chip' + (it.tone ? ' is-' + it.tone : '') + (i === cur ? ' on' : '');
+        b.style.background = ''; b.style.borderColor = ''; b.style.color = '';
+        if (!it.tone && i === cur) { b.style.background = accent; b.style.borderColor = accent; b.style.color = '#FFFFFF'; }
+        b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+      }
+      body.innerHTML = '';
+      items[cur].render(body);
+    }
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kawi-chip';
+      b.textContent = it.label;
+      b.addEventListener('click', function () { cur = i; draw(); });
+      chips.appendChild(b);
+    });
+    draw();
+  }
+
+  function renderFolderKawi(host, f, items, accent, initial) {
+    host.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+    var card = document.createElement('section');
+    card.className = 'card kawi-card';
+    host.appendChild(card);
+    mountKawi(card, items, accent, initial);
+  }
+
+  /* ========== 3) 공통 조각 (불가능/가능 · 타일 · 스텝 · 규칙) ========== */
+  function ynBlock(tone, badge, sub, list) {
+    var ic = tone === 'no' ? '✕' : '✓';
+    return '<div class="yn yn-' + (tone === 'no' ? 'no' : 'yes') + '"><div class="yn-head"><span class="yn-badge">' + badge + '</span><span class="yn-sub">' + sub + '</span></div><ul class="yn-list">' +
+      list.map(function (it) {
+        return '<li><span class="yn-ic" aria-hidden="true">' + ic + '</span><div><div class="yn-t">' + it[0] + '</div>' + (it[1] ? '<div class="yn-d">' + it[1] + '</div>' : '') + '</div></li>';
+      }).join('') + '</ul></div>';
+  }
+  function ynNo(list, badge, sub) { return ynBlock('no', badge || '불가능 · 벌타', sub || '이건 하지 마세요', list); }
+  function ynYes(list, badge, sub) { return ynBlock('yes', badge || '가능 · 무벌타', sub || '이렇게 하면 OK', list); }
+  function steps(list) {
+    return '<div class="steps">' + list.map(function (s, i) {
+      return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div><div class="step-t">' + s[0] + '</div><div class="step-d">' + s[1] + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+  function tiles(list) {
+    return '<div class="gift-grid">' + list.map(function (t) {
+      return '<div class="gift"><span class="g-k">' + t[0] + '</span><span class="g-v">' + t[1] + '</span>' + (t[2] ? '<span class="g-s">' + t[2] + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function rules(list) {
+    return '<div class="rules">' + list.map(function (r) {
+      return '<div class="rule"><span class="r-h">' + r[0] + '</span>' + (r[1] ? '<span class="r-b">' + r[1] + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function callout(html, tone) { return '<div class="callout ' + (tone || 'point') + '">' + html + '</div>'; }
+  function tldrHTML(text) { return '<div class="tldr-bar">' + text + '</div>'; }
+
+  /* ========== 4) 초단순 그림 SVG — 말뚝 구역 / 무벌타 구제 / 티잉구역 ========== */
+  function ilW(s, fs) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c === 32) w += fs * 0.32;
+      else if (c < 128) w += fs * 0.62;
+      else w += fs * 1.0;
+    }
+    return w;
+  }
+  var IL_SEQ = 0;
+  var IL_COL = { orange: '#EA580C', red: '#DC2626', green: '#16A34A', gray: '#94A3B8' };
+  function ilTxt(cx, cy, txt, fs, cls) {
+    return '<text class="il-t' + (cls ? ' ' + cls : '') + '" x="' + cx + '" y="' + cy + '" dy=".36em"' + (fs ? ' style="font-size:' + fs + 'px"' : '') + '>' + txt + '</text>';
+  }
+  function ilPill(cx, cy, txt, fs, cls) {
+    fs = fs || 14;
+    var w = ilW(txt, fs) + 20;
+    var h = fs + 11;
+    return '<rect x="' + (cx - w / 2).toFixed(1) + '" y="' + (cy - h / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h + '" rx="' + (h / 2.4).toFixed(1) + '" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+      ilTxt(cx, cy, txt, fs, cls);
+  }
+  function ilStake(x, y, rot, cls) {
+    return '<rect class="' + cls + '" x="' + (x - 5) + '" y="' + (y - 15) + '" width="10" height="30" rx="3" transform="rotate(' + (rot || 0) + ' ' + x + ' ' + y + ')"/>';
+  }
+  function ilX(x, y, s) {
+    s = s || 8;
+    return '<path class="il-x" d="M' + (x - s) + ' ' + (y - s) + ' L' + (x + s) + ' ' + (y + s) + ' M' + (x + s) + ' ' + (y - s) + ' L' + (x - s) + ' ' + (y + s) + '"/>';
+  }
+  function ilBallX(x, y, r) {
+    r = r || 15;
+    return '<circle class="il-ball" cx="' + x + '" cy="' + y + '" r="' + r + '"/>' + ilX(x, y, 8);
+  }
+  function ilDrop(x, y, r) {
+    r = r || 17;
+    return '<circle class="il-ring" cx="' + x + '" cy="' + y + '" r="' + r + '"/>' +
+      '<text class="il-otxt" x="' + x + '" y="' + y + '" dy=".36em">O</text>';
+  }
+  function ilFlag(x, y) {
+    return '<ellipse class="il-green" cx="' + x + '" cy="' + y + '" rx="42" ry="22"/>' +
+      '<ellipse cx="' + x + '" cy="' + y + '" rx="8" ry="4" fill="#1E293B"/>' +
+      '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y - 42) + '" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M' + x + ' ' + (y - 42) + ' L' + (x + 30) + ' ' + (y - 33) + ' L' + x + ' ' + (y - 24) + ' Z" fill="#EF4444"/>';
+  }
+  function ilArrow(d, color, dash) {
+    var c = color || 'orange';
+    return '<path d="' + d + '" fill="none" stroke="' + IL_COL[c] + '" stroke-width="5.5" stroke-linecap="round"' + (dash ? ' stroke-dasharray="10 7"' : '') + ' marker-end="url(#ilA' + IL_SEQ + c + ')"/>';
+  }
+  function ilCap(lines) {
+    var fs = 15, maxW = 0;
+    lines.forEach(function (l) { maxW = Math.max(maxW, ilW(l[0], fs)); });
+    if (maxW > 300) fs = Math.max(12.5, fs * 300 / maxW);
+    var out = '<rect class="il-cap" x="10" y="192" width="320" height="46" rx="12"/>';
+    lines.forEach(function (l, i) {
+      var cy = lines.length === 1 ? 215 : (i === 0 ? 205 : 224.5);
+      out += '<text class="il-cap-t' + (l[1] ? ' ' + l[1] : '') + '" x="170" y="' + cy + '" dy=".36em" style="font-size:' + fs.toFixed(1) + 'px">' + l[0] + '</text>';
+    });
+    return out;
+  }
+  function ilSvg(inner, aria) {
+    var defs = '';
+    Object.keys(IL_COL).forEach(function (k) {
+      defs += '<marker id="ilA' + IL_SEQ + k + '" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="' + IL_COL[k] + '"/></marker>';
+    });
+    return '<svg class="il" viewBox="0 0 340 244" role="img" aria-label="' + aria + '">' +
+      '<defs>' + defs + '<clipPath id="ilC' + IL_SEQ + '"><rect x="0" y="0" width="340" height="244" rx="16"/></clipPath></defs>' +
+      '<rect class="il-grass" x="0" y="0" width="340" height="244" rx="16"/>' +
+      '<g clip-path="url(#ilC' + IL_SEQ + ')">' + inner + '</g>' +
+      '</svg>';
+  }
+
+  function courseMap(active) {
+    IL_SEQ++;
+    var inner, aria;
+    if (active === 'ob') {
+      aria = '흰 말뚝 OB 그림 — 흰 말뚝 밖으로 나간 공은 처음 친 자리로 돌아가서 다시 치기, 1벌타';
+      inner =
+        '<rect class="il-ob" x="236" y="0" width="104" height="244"/>' +
+        ilStake(236, 40, -4, 'il-stake-w') + ilStake(236, 76, 3, 'il-stake-w') + ilStake(236, 112, -3, 'il-stake-w') + ilStake(236, 148, 3, 'il-stake-w') + ilStake(236, 184, -4, 'il-stake-w') +
+        ilPill(288, 22, 'OB (밖)', 14) +
+        ilBallX(292, 86, 15) +
+        ilPill(300, 140, '나감!', 14, 'il-t-red') +
+        '<circle class="il-ball-ghost" cx="68" cy="112" r="13"/>' +
+        '<rect x="62" y="124" width="12" height="12" rx="2" fill="#1E293B"/>' +
+        ilPill(74, 162, '처음 친 자리', 13.5) +
+        ilArrow('M 278 98 C 258 158 165 168 96 124', 'red') +
+        ilCap([['처음 친 자리로 돌아가서 다시 치기'], ['+1벌타', 'warn']]);
+    } else if (active === 'red') {
+      aria = '빨간 말뚝 페널티구역 그림 — 물에 빠진 공 옆으로 2걸음(2클럽) 드롭, 1벌타';
+      inner =
+        '<ellipse class="il-water" cx="222" cy="102" rx="98" ry="80"/>' +
+        '<path class="il-water-hi" d="M168 76 q13 -9 26 0 t26 0"/>' +
+        '<path class="il-water-hi" d="M238 146 q13 -9 26 0 t26 0"/>' +
+        ilStake(150, 46, -18, 'il-stake-r') + ilStake(190, 30, -6, 'il-stake-r') + ilStake(232, 26, 0, 'il-stake-r') + ilStake(274, 32, 10, 'il-stake-r') + ilStake(310, 54, 22, 'il-stake-r') +
+        ilBallX(232, 104, 15) +
+        ilPill(232, 146, '해저드(물)!', 13.5, 'il-t-red') +
+        ilArrow('M 52 54 L 52 80', 'green') +
+        ilDrop(52, 104, 17) +
+        ilPill(52, 142, '여기로 드롭', 13.5) +
+        ilArrow('M 206 100 Q 145 96 82 104', 'orange') +
+        ilPill(140, 66, '2클럽 옆으로', 13.5) +
+        ilCap([['해저드 · 옆으로 2걸음(2클럽) 드롭 (+1벌타)']]);
+    } else if (active === 'yellow') {
+      aria = '노란 말뚝 페널티구역 그림 — 깃발과 공을 잇는 선의 뒤쪽 선 위에만 드롭, 1벌타';
+      inner =
+        '<ellipse class="il-water" cx="178" cy="96" rx="84" ry="50"/>' +
+        '<path class="il-water-hi" d="M110 116 q11 -7 22 0 t22 0"/>' +
+        ilFlag(288, 44) +
+        '<path d="M 288 44 L 92 163" fill="none" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#ilA' + IL_SEQ + 'orange)"/>' +
+        ilStake(114, 72, -30, 'il-stake-y') + ilStake(146, 52, -14, 'il-stake-y') + ilStake(184, 42, 0, 'il-stake-y') + ilStake(224, 48, 12, 'il-stake-y') + ilStake(260, 80, 28, 'il-stake-y') +
+        ilBallX(196, 100, 15) +
+        ilPill(196, 134, '해저드(물)!', 13.5, 'il-t-red') +
+        ilDrop(118, 147, 16) +
+        ilPill(204, 174, '뒤쪽 선 위에 드롭', 13.5) +
+        ilArrow('M 100 104 L 46 104', 'gray') +
+        ilX(73, 104, 9) +
+        ilPill(56, 56, '옆으로 X', 13.5, 'il-t-red') +
+        ilCap([['해저드 · 뒤쪽 선 위에만 드롭 (+1벌타)']]);
+    } else if (active === 'blue') {
+      aria = '파란 말뚝 수리지 그림 — 공사 땅에 있는 공은 벌타 없이 1클럽 안 편한 잔디에 드롭';
+      inner =
+        '<ellipse class="il-dirt" cx="160" cy="98" rx="90" ry="56"/>' +
+        ilStake(110, 50, -12, 'il-stake-b') + ilStake(210, 50, 12, 'il-stake-b') + ilStake(106, 148, 10, 'il-stake-b') + ilStake(214, 150, -10, 'il-stake-b') +
+        ilBallX(140, 94, 15) +
+        ilPill(140, 130, '공사 땅', 13.5) +
+        ilArrow('M 166 100 Q 214 90 264 102', 'orange') +
+        ilPill(216, 122, '1클럽', 13.5) +
+        ilDrop(292, 104, 17) +
+        ilPill(48, 22, '파란 말뚝', 13.5) +
+        ilCap([['벌타 없음(0)!', 'good'], ['1클럽 안 편한 잔디에 드롭']]);
+    } else {
+      aria = 'E-5 2벌타 드롭 그림 — 흰 말뚝 밖으로 나간 공은 다시 안 돌아가고 페어웨이로 드롭, 2벌타';
+      inner =
+        '<rect class="il-ob" x="258" y="0" width="82" height="244"/>' +
+        '<rect class="il-fairway" x="22" y="52" width="228" height="122" rx="30"/>' +
+        ilStake(258, 44, -4, 'il-stake-w') + ilStake(258, 80, 3, 'il-stake-w') + ilStake(258, 116, -3, 'il-stake-w') + ilStake(258, 152, 3, 'il-stake-w') + ilStake(258, 186, -4, 'il-stake-w') +
+        ilPill(300, 20, 'OB (밖)', 13) +
+        ilBallX(298, 86, 15) +
+        ilPill(298, 124, '나감!', 13.5, 'il-t-red') +
+        ilArrow('M 280 94 Q 246 106 212 114', 'orange') +
+        ilPill(210, 64, '+2벌타', 14, 'il-t-red') +
+        ilDrop(188, 118, 17) +
+        ilPill(188, 154, '여기 드롭', 13.5) +
+        ilCap([['다시 안 돌아가고'], ['페어웨이로 드롭 (+2벌타)', 'warn']]);
+    }
+    return ilSvg(inner, aria);
+  }
+
+  function reliefDiag(kind) {
+    IL_SEQ++;
+    var cap = [['벌타 없음(0)!', 'good'], ['바로 옆 편한 잔디에 1클럽 안 드롭']];
+    var inner, aria;
+    if (kind === 'path') {
+      aria = '카트도로 무벌타 구제 그림 — 도로 위 공은 벌타 없이 1클럽 안 편한 잔디에 드롭';
+      inner =
+        '<path class="il-road" d="M 48 0 L 166 0 L 136 244 L 12 244 Z"/>' +
+        '<path d="M 107 0 L 76 244" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="16 14" opacity="0.85"/>' +
+        ilPill(92, 42, '카트도로', 14) +
+        ilBallX(96, 106, 15) +
+        ilArrow('M 118 104 Q 180 92 246 102', 'orange') +
+        ilPill(182, 66, '1클럽', 13.5) +
+        ilDrop(274, 102, 17) +
+        ilCap(cap);
+    } else if (kind === 'embed') {
+      aria = '박힌 공 무벌타 구제 그림 — 박힌 자리 바로 뒤에서 1클럽 안 편한 잔디에 드롭';
+      cap = [['벌타 없음(0)!', 'good'], ['박힌 자리 바로 뒤에서 1클럽 안 드롭']];
+      inner =
+        '<rect class="il-dirt" x="0" y="118" width="340" height="126"/>' +
+        '<ellipse cx="104" cy="123" rx="34" ry="11" fill="#7A4F2C"/>' +
+        '<circle class="il-ball" cx="104" cy="114" r="16"/>' +
+        '<rect x="68" y="123" width="72" height="32" fill="#B58256"/>' +
+        ilX(104, 110, 8) +
+        ilPill(104, 42, '박힌 공', 14) +
+        ilArrow('M 126 108 Q 186 94 246 100', 'orange') +
+        ilPill(188, 64, '1클럽', 13.5) +
+        ilDrop(274, 100, 17) +
+        ilCap(cap);
+    } else if (kind === 'water') {
+      aria = '물웅덩이(캐주얼워터) 무벌타 구제 그림 — 벌타 없이 1클럽 안 편한 잔디에 드롭';
+      inner =
+        '<ellipse class="il-water" cx="112" cy="106" rx="92" ry="58"/>' +
+        '<path class="il-water-hi" d="M138 136 q11 -8 22 0 t22 0"/>' +
+        ilPill(112, 66, '물웅덩이', 14) +
+        ilBallX(104, 114, 15) +
+        ilPill(104, 146, '빠짐!', 13.5, 'il-t-red') +
+        ilArrow('M 126 112 Q 186 98 246 104', 'orange') +
+        ilPill(200, 60, '1클럽', 13.5) +
+        ilDrop(274, 104, 17) +
+        ilCap(cap);
+    } else if (kind === 'obst') {
+      aria = '벤치 장애물 무벌타 구제 그림 — 벌타 없이 1클럽 안 편한 잔디에 드롭';
+      inner =
+        '<ellipse cx="96" cy="152" rx="54" ry="8" fill="rgba(15,23,42,0.14)"/>' +
+        '<rect x="52" y="58" width="92" height="14" rx="6" fill="#B45309" stroke="#78350F" stroke-width="2.4"/>' +
+        '<rect x="52" y="78" width="92" height="12" rx="5" fill="#B45309" stroke="#78350F" stroke-width="2.4"/>' +
+        '<rect x="44" y="96" width="108" height="15" rx="6" fill="#C2681A" stroke="#78350F" stroke-width="2.4"/>' +
+        '<rect x="54" y="111" width="11" height="38" rx="2" fill="#78350F"/>' +
+        '<rect x="131" y="111" width="11" height="38" rx="2" fill="#78350F"/>' +
+        ilPill(96, 34, '벤치', 14) +
+        ilBallX(176, 124, 15) +
+        ilArrow('M 196 120 Q 222 108 246 108', 'orange') +
+        ilPill(214, 80, '1클럽', 13.5) +
+        ilDrop(274, 106, 17) +
+        ilCap(cap);
+    } else {
+      aria = '금지구역 무벌타 구제 그림 — 금지구역 밖 1클럽 안으로 드롭';
+      cap = [['벌타 없음(0)!', 'good'], ['금지구역 밖 1클럽 안으로 드롭']];
+      var zid = 'ilZ' + IL_SEQ;
+      inner =
+        '<clipPath id="' + zid + '"><rect x="44" y="40" width="156" height="126" rx="18"/></clipPath>' +
+        '<rect class="il-nozone" x="44" y="40" width="156" height="126" rx="18"/>' +
+        '<g clip-path="url(#' + zid + ')"><path d="M 20 130 L 110 40 M 80 180 L 200 60 M 150 210 L 280 80" fill="none" stroke="#F87171" stroke-width="12" opacity="0.55"/></g>' +
+        ilPill(116, 60, '금지구역', 14) +
+        ilBallX(122, 114, 15) +
+        ilArrow('M 144 118 Q 196 106 246 108', 'orange') +
+        ilPill(190, 88, '1클럽', 13.5) +
+        ilDrop(274, 106, 17) +
+        ilCap(cap);
+    }
+    return ilSvg(inner, aria);
+  }
+
+  function teeMap() {
+    return '<svg class="gm" viewBox="0 0 340 190" role="img" aria-label="티잉구역 도식 — 티마커 앞선에서 2클럽 뒤까지">' +
+      '<rect x="0" y="0" width="340" height="190" rx="16" class="gm-bg"/>' +
+      '<rect x="84" y="74" width="172" height="64" rx="4" class="gm-zone"/>' +
+      '<line x1="84" y1="138" x2="256" y2="138" class="gm-arr red"/>' +
+      '<rect x="84" y="134" width="18" height="10" rx="2" class="gm-hole"/>' +
+      '<rect x="238" y="134" width="18" height="10" rx="2" class="gm-hole"/>' +
+      '<line x1="268" y1="74" x2="268" y2="138" class="gm-arr blue"/>' +
+      '<line x1="261" y1="74" x2="275" y2="74" class="gm-arr blue"/>' +
+      '<line x1="261" y1="138" x2="275" y2="138" class="gm-arr blue"/>' +
+      '<text x="282" y="110" class="gm-note">2클럽</text>' +
+      '<text x="170" y="98" class="gm-lbl">티잉구역</text>' +
+      '<circle cx="170" cy="112" r="5" class="gm-ball-w"/>' +
+      '<line x1="170" y1="118" x2="170" y2="130" class="gm-arr gray"/>' +
+      '<text x="93" y="160" class="gm-note" text-anchor="middle">티마커</text>' +
+      '<text x="247" y="160" class="gm-note" text-anchor="middle">티마커</text>' +
+      '<text x="170" y="178" class="gm-note" text-anchor="middle">앞선(빨간 선) 밖 = 티 밖 → 2벌타</text>' +
+      '<text x="250" y="62" class="gm-note" text-anchor="end">폭 = 마커 바깥선까지</text>' +
+    '</svg>';
+  }
+
+  /* ========== 0) 폴더 0 · 초보 첫 필드 (풀폭 배너) ========== */
+  function renderFirstDay(host) {
+    host.innerHTML =
+      tldrHTML('50분 전 도착 · 10분 전 카트 앞!') +
+      steps([
+        ['출발 전', '공 12~15개 · 장갑 · 티 · 마커 · 캐디피(팀당 15만 내외, 현금/이체)'],
+        ['입구 도착', '직원이 골프백 내려 줌 → 옷가방만 들고 주차장'],
+        ['체크인 (40분 전)', '프론트나 키오스크에서 이름/번호 입력 → 락커키 받기 (신분증 거의 안 봄)'],
+        ['환복·식사', '아침 먹을 거면 1시간 20분 전 도착. 안 먹으면 바로 갈아입고 연습그린'],
+        ['10분 전 카트 앞', '내 백 확인하고 캐디·동반자 인사']
+      ]);
+  }
+  function renderFirstPlay(host) {
+    host.innerHTML =
+      tldrHTML('미리 준비 · 뒤팀 안 밀리게!') +
+      steps([
+        ['샷 전', '내 공 근처에서 클럽 미리 챙겨 두기'],
+        ['어프로치 갈 때', '웨지 + 퍼터 같이 들고 가기 (카트 왕복 X)'],
+        ['공 못 찾으면', '캐디 말 듣고 깔끔하게 다음 진행'],
+        ['9번홀 끝나면', '잠깐 쉬어 가는 <b>그늘집</b> 이동 (옆 탭 참고)']
+      ]) +
+      ynNo([
+        ['티샷 때 소리·통화', '조용히 + 무음'],
+        ['남 라인 밟기', '돌아서 가기'],
+        ['연습 스윙 3번 이상', '1~2번만 하고 치기']
+      ], '이것만 조심', '라운딩 중');
+  }
+  function renderFirstShelter(host) {
+    host.innerHTML =
+      tldrHTML('9번홀 끝나고 잠깐 쉬어 가는 곳 (10~20분)') +
+      steps([
+        ['화장실 먼저', '후반엔 중간 화장실이 멀 수 있음'],
+        ['빠른 메뉴 시키기', '어묵탕 · 떡볶이 · 계란 · 김밥 · 음료 (전골처럼 오래 걸리는 건 X)'],
+        ['캐디 센스', '"음료 하나 드실래요?" 가볍게 한 마디'],
+        ['계산은 후불', '락커키 찍어 두고 나갈 때 프론트에서 결제'],
+        ['출발 콜', '캐디 부르면 바로 카트 탑승 (자리 비우지 말기)']
+      ]);
+  }
+  function renderFirstAfter(host) {
+    host.innerHTML =
+      tldrHTML('채 확인·싸인 → 캐디피 엔빵 → 프론트 결제!') +
+      steps([
+        ['18홀 끝나면 (카트 앞)', '캐디가 불러 주는 채 개수 확인하고 싸인'],
+        ['캐디피만 따로 엔빵', '팀당 15만 내외 (4인 약 3.7~4만 · 3인 약 5만) — 한 명이 모아서 현금/이체'],
+        ['샤워·환복', '나오면서 입구에 빼 둔 내 백 차에 싣기'],
+        ['프론트 정산', '락커키 내고 남은 금액 결제 (더치 가능)']
+      ]) +
+      '<table class="tbl"><thead><tr><th>항목</th><th>결제</th></tr></thead><tbody>' +
+        '<tr><td><div class="t-main">그린피</div><div class="t-sub t-easy">골프장 사용료</div></td><td rowspan="2"><div class="t-main">대부분 같이 결제</div><div class="t-sub t-easy">프론트 · 예약 포함</div></td></tr>' +
+        '<tr><td><div class="t-main">카트비</div><div class="t-sub t-easy">전동 카트 빌리는 돈</div></td></tr>' +
+        '<tr><td><div class="t-main">캐디피</div><div class="t-sub t-easy">진행 도와주는 도우미 수고비 (1/N)</div></td><td><div class="t-main">캐디피만 현금!</div><div class="t-sub t-easy">현장 엔빵 (이체·카드 되는 곳도 있음)</div></td></tr>' +
+        '<tr><td><div class="t-main">그늘집</div><div class="t-sub t-easy">9번홀 뒤 중간 매점 간식값</div></td><td><div class="t-main">후불 (락커키 합산)</div><div class="t-sub t-easy">나갈 때 프론트 결제</div></td></tr>' +
+      '</tbody></table>';
+  }
+  addFolder({
+    id: 'first', name: '초보 첫 필드', short: '당일 도착 · 라운딩 중 · 그늘집 · 정산',
+    intro: '처음 갈 때 딱 필요한 순서만 짧게',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.first, [
+        { label: '라운딩 당일', render: renderFirstDay },
+        { label: '라운딩 중', render: renderFirstPlay },
+        { label: '그늘집', render: renderFirstShelter },
+        { label: '라운딩 후', render: renderFirstAfter }
+      ], '#0F766E', 0);
+    }
+  });
+
+  /* ========== 0-2) 폴더 0-2 · 쉬운 골프 룰 (풀폭 배너) ========== */
+  function easyParLane(rowY, par, gx) {
+    var shots = par - 2;
+    var y = rowY + 36;
+    var startX = 96, endX = gx - 34;
+    var out = '<rect x="6" y="' + rowY + '" width="328" height="72" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>';
+    out += '<rect x="14" y="' + (rowY + 18) + '" width="56" height="36" rx="10" fill="#1D4ED8"/>';
+    out += '<text x="42" y="' + y + '" dy=".36em" text-anchor="middle" style="font-size:18px;font-weight:900;fill:#FFFFFF">파' + par + '</text>';
+    out += '<circle cx="84" cy="' + y + '" r="6.5" fill="#FFFFFF" stroke="#111827" stroke-width="2.5"/>';
+    var gap = 6;
+    var seg = (endX - startX - gap * (shots - 1)) / shots;
+    for (var i = 0; i < shots; i++) {
+      var sx = startX + i * (seg + gap), ex = sx + seg, mx = (sx + ex) / 2;
+      out += '<line x1="' + sx.toFixed(1) + '" y1="' + y + '" x2="' + (ex - 7).toFixed(1) + '" y2="' + y + '" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>';
+      out += '<path d="M' + (ex - 10).toFixed(1) + ' ' + (y - 6) + ' L' + ex.toFixed(1) + ' ' + y + ' L' + (ex - 10).toFixed(1) + ' ' + (y + 6) + ' Z" fill="#EA580C"/>';
+      out += '<circle cx="' + mx.toFixed(1) + '" cy="' + y + '" r="9.5" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.5"/>';
+      out += '<text x="' + mx.toFixed(1) + '" y="' + y + '" dy=".36em" text-anchor="middle" style="font-size:12px;font-weight:900;fill:#C2410C">' + (i + 1) + '</text>';
+    }
+    out += '<ellipse cx="' + gx + '" cy="' + y + '" rx="30" ry="13" fill="#B6F09C" stroke="#4CAF50" stroke-width="2"/>';
+    out += '<line x1="' + (gx + 4) + '" y1="' + y + '" x2="' + (gx + 4) + '" y2="' + (rowY + 8) + '" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>';
+    out += '<path d="M' + (gx + 4) + ' ' + (rowY + 8) + ' L' + (gx + 26) + ' ' + (rowY + 15) + ' L' + (gx + 4) + ' ' + (rowY + 22) + ' Z" fill="#EF4444"/>';
+    out += '<text x="' + gx + '" y="' + (rowY + 63) + '" dy=".36em" text-anchor="middle" style="font-size:12.5px;font-weight:900;fill:#15803D">퍼팅 2번</text>';
+    return out;
+  }
+  function easyParDiag() {
+    return '<svg class="il" viewBox="0 0 340 244" role="img" aria-label="파3 파4 파5 비교 그림 — 파3은 티샷 한 번에 그린으로 가서 퍼팅 2번(3번), 파4는 두 번에 그린으로 가서 퍼팅 2번(4번), 파5는 세 번에 그린으로 가서 퍼팅 2번(5번)">' +
+      easyParLane(6, 3, 232) + easyParLane(86, 4, 264) + easyParLane(166, 5, 296) +
+      '</svg>';
+  }
+  function renderEasyPar(host) {
+    host.innerHTML =
+      tldrHTML('파 숫자 = 몇 번 만에 넣어야 하는지!') +
+      easyParDiag() +
+      '<div class="par-cards">' +
+        '<div class="par-card"><span class="par-badge">파3</span><div class="par-body"><div class="par-t">짧은 홀 · 3번 만에 넣기</div><div class="par-s">티샷 한 번에 그린 노림</div></div></div>' +
+        '<div class="par-card"><span class="par-badge">파4</span><div class="par-body"><div class="par-t">중간 홀 · 4번 만에 넣기</div><div class="par-s">티샷 → 세컨샷 → 퍼팅 2번</div></div></div>' +
+        '<div class="par-card"><span class="par-badge">파5</span><div class="par-body"><div class="par-t">긴 홀 · 5번 만에 넣기</div><div class="par-s">멀리 쳐서 3번에 그린 → 퍼팅 2번</div></div></div>' +
+      '</div>' +
+      callout('보통 18홀 = <b>파3(4개) + 파4(10개) + 파5(4개)</b> = 다 합쳐서 <b>72타!</b>', 'point');
+  }
+  function scRow(num, diff, diffTone, name, nameTone, note) {
+    return '<tr><td><div class="sc-num">' + num + (diff ? '<span class="sc-diff ' + diffTone + '">' + diff + '</span>' : '') + '</div></td>' +
+      '<td><div class="sc-name ' + nameTone + '">' + name + '</div>' + (note ? '<div class="t-sub">' + note + '</div>' : '') + '</td></tr>';
+  }
+  function renderEasyScore(host) {
+    host.innerHTML =
+      tldrHTML('기준보다 덜 넣으면 좋은 것(-), 더 넣으면 아쉬운 것(+)') +
+      '<table class="tbl sc-tbl"><thead><tr><th>파4 기준 (넣은 수)</th><th>점수 이름</th></tr></thead><tbody>' +
+        scRow('1번', '', '', '홀인원', 'good', '파3에서 한 방!') +
+        scRow('2번', '-2', 'minus', '이글', 'good', '2번 덜!') +
+        scRow('3번', '-1', 'minus', '버디', 'good', '1번 덜!') +
+        scRow('4번', '0', 'zero', '파', 'par', '딱 맞춤!') +
+        scRow('5번', '+1', 'plus', '보기', 'bad', '1번 더!') +
+        scRow('6번', '+2', 'plus', '더블보기', 'bad', '2번 더!') +
+        scRow('7번', '+3', 'plus', '트리플보기', 'bad', '3번 더!') +
+        scRow('기준 × 2', '6/8/10', 'plus', '양파', 'bad', '더블파 · 그만 치고 공 줍기!') +
+      '</tbody></table>' +
+      '<p class="fine">파4 기준 예시예요! 파3은 3번, 파5는 5번이 기준(0)이에요.</p>';
+  }
+  addFolder({
+    id: 'easy', name: '쉬운 골프 룰', short: '규칙을 알고 매너를 챙기지 · 파3·파4·파5 · 점수 이름',
+    intro: '규칙을 알고 매너를 챙기지 — 파3·파4·파5 · 점수 이름 한눈에',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.easy, [
+        { label: '파3·파4·파5', render: renderEasyPar },
+        { label: '점수 이름', render: renderEasyScore }
+      ], '#1D4ED8', 0);
+    }
+  });
+
+  /* ========== 5) 폴더 1 · 말뚝 · 구역 ========== */
+  function renderStakeOb(host) {
+    host.innerHTML =
+      courseMap('ob') +
+      '<p class="fine">흰 말뚝 = 코스 경계(OB). 공 전체가 밖이면 OB — 조금이라도 걸치면 IN.</p>' +
+      tiles([
+        ['벌타', '1벌타', '스트로크 & 거리 — 직전 친 곳'],
+        ['E-5 로컬룰', '2벌타', '페어웨이 쪽 드롭']
+      ]) +
+      rules([
+        ['OB 판정', '공 <b>전체</b>가 경계 밖이면 OB. 살짝 걸쳐 있으면 IN — 몸은 밖에 서서 쳐도 OK.'],
+        ['티샷 OB', '다시 쳐서 <b>3번째 샷</b> (1타 + 벌타 1).'],
+        ['OB티(특설티)', '국내 골프장 로컬룰 — 보통 <b>4번째 샷</b>으로 치는 곳이 많아요. 그날 안내 확인.']
+      ]) +
+      callout('페널티구역(물·해저드)에 들어간 건 OB가 아니에요 — <b>1벌타</b> 구제. 옆 탭 참고.', 'point');
+  }
+  function renderStakeRed(host) {
+    host.innerHTML =
+      courseMap('red') +
+      '<p class="fine">빨간 말뚝 = 측면 페널티구역(연못·개울). X = 마지막으로 경계를 넘은 지점.</p>' +
+      tiles([
+        ['벌타', '1벌타', '세 가지 중 하나'],
+        ['측면 구제', '2클럽', 'X에서, 홀에 가깝지 않게']
+      ]) +
+      steps([
+        ['스트로크 & 거리', '직전 친 곳에서 다시 — 1벌타'],
+        ['후방선 구제', '홀과 X를 잇는 선 위, X보다 뒤에 드롭. 떨어진 자리에서 <b>1클럽 안</b> — X보다 홀에 가깝지만 않게 — 1벌타'],
+        ['측면 구제 (빨간 말뚝만)', 'X에서 2클럽 이내, 홀에 가깝지 않게 — 1벌타']
+      ]) +
+      rules([
+        ['그냥 쳐도 OK', '페널티구역 안이라도 그대로 칠 수 있어요 — <b>벌타 없음</b>. 클럽 대기·낙엽 치우기도 OK (2019~).'],
+        ['드롭', '무릎 높이 · 구제 구역 안에 멈춰야 OK. 후방선은 선 위에 떨어뜨려 <b>1클럽 안</b> (2023~).'],
+        ['X 찾기', '공이 빠진 곳이 아니라 <b>마지막으로 경계를 넘은 지점</b>.']
+      ]);
+  }
+  function renderStakeYellow(host) {
+    host.innerHTML =
+      courseMap('yellow') +
+      '<p class="fine">노란 말뚝 = 페널티구역(물·계곡). 측면 구제가 없고 후방선만.</p>' +
+      tiles([
+        ['벌타', '1벌타', '두 가지 중 하나'],
+        ['측면 구제', '없음', '노란 말뚝은 후방선만']
+      ]) +
+      steps([
+        ['스트로크 & 거리', '직전 친 곳에서 다시 — 1벌타'],
+        ['후방선 구제', '홀과 X를 잇는 선 위, X보다 뒤에 드롭. 떨어진 자리에서 <b>1클럽 안</b> — 1벌타']
+      ]) +
+      rules([
+        ['빨간 말뚝과 차이', 'X에서 <b>2클럽 측면 구제가 없어요</b>. 옆으로 못 빼고 홀-X 선 위, X 뒤쪽으로만.'],
+        ['그냥 쳐도 OK', '페널티구역 안에서 그대로 쳐도 벌타 없음.'],
+        ['X', '공이 <b>마지막으로 경계를 넘은 지점</b>.']
+      ]);
+  }
+  function renderStakeBlue(host) {
+    host.innerHTML =
+      courseMap('blue') +
+      '<p class="fine">파란 말뚝(·선) = 수리지(GUR). 초록 머리 말뚝이면 금지구역.</p>' +
+      tiles([
+        ['벌타', '무벌타', '0벌타'],
+        ['드롭 거리', '1클럽', '니얼리스트 포인트에서']
+      ]) +
+      steps([
+        ['니얼리스트 포인트', '공·스탠스·스윙이 수리지를 완전히 벗어나는 가장 가까운 지점'],
+        ['1클럽 이내 드롭', '홀에 가깝지 않게, 일반 구역에. 1클럽 = 퍼터 뺀 가장 긴 클럽'],
+        ['무릎 높이로', '서서 무릎 높이에서 떨어뜨리기']
+      ]) +
+      rules([
+        ['그냥 쳐도 되나?', '수리지 안에서 그대로 쳐도 돼요(선택). 유리하면 <b>무벌타</b>로 구제.'],
+        ['금지구역(NPZ)', '초록 머리 말뚝 구역은 <b>반드시 구제</b> — 그냥 쳤다간 2벌타.'],
+        ['페널티구역 안 수리지', '물·해저드 안이면 무벌타 구제 X — 1벌타로 처리.']
+      ]);
+  }
+  function renderStakeE5(host) {
+    host.innerHTML =
+      courseMap('e5') +
+      '<p class="fine">로컬룰 E-5 — OB·분실구를 뒤로 안 돌아가고 <b>2벌타</b>로 앞에서 치기.</p>' +
+      tiles([
+        ['벌타', '2벌타', '티샷 OB면 → 4번째 샷'],
+        ['드롭 자리', 'A~B 사이', 'A(넘은 지점) ~ 가장 가까운 페어웨이 B']
+      ]) +
+      steps([
+        ['A — 공이 OB로 넘은 지점', '분실구면 공이 멈췄을 추정 지점'],
+        ['B — 가장 가까운 페어웨이 지점', 'A보다 홀에 가깝지 않은 곳'],
+        ['A~B 두 선 사이 + 각 선 바깥 2클럽', 'A보다 홀에 가깝지 않게, 일반 구역에 드롭']
+      ]) +
+      rules([
+        ['쓸 수 있는 곳', '골프장·경기가 <b>E-5를 채택</b>했을 때만. 대회 나가면 안내문 확인.'],
+        ['쓸 수 없을 때', '이미 잠정구를 쳤거나, 공이 페널티구역에 간 게 확실하거나, 언플레이어블일 때.'],
+        ['OB티와 차이', 'OB티는 골프장 재량, E-5는 공식 로컬룰 — 같은 2벌타라도 드롭 구역이 넓어요.']
+      ]);
+  }
+  addFolder({
+    id: 'stake', name: '말뚝 · 구역', short: '흰·빨강·노랑·파랑 말뚝 + E-5',
+    intro: '흰·빨강·노랑·파랑 말뚝만 골라서 — 벌타·드롭 한눈에',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.stake, [
+        { label: '흰말뚝 OB', render: renderStakeOb },
+        { label: '빨간말뚝 해저드', render: renderStakeRed },
+        { label: '노란말뚝 해저드', render: renderStakeYellow },
+        { label: '파란말뚝 수리지', render: renderStakeBlue },
+        { label: 'E-5 2벌타 드롭', render: renderStakeE5 }
+      ], '#15803D', 0);
+    }
+  });
+
+  /* ========== 6) 폴더 2 · 무벌타 구제 ========== */
+  function renderFreePath(host) {
+    host.innerHTML =
+      reliefDiag('path') +
+      '<p class="fine">카트도로·맨홀·매립 상자 같은 고정 장애물 — <b>무벌타</b>.</p>' +
+      tiles([
+        ['벌타', '무벌타', '0벌타'],
+        ['드롭', '1클럽', '니얼리스트 포인트에서']
+      ]) +
+      rules([
+        ['구제 조건', '공이 도로 위가 아니어도 <b>스탠스·스윙</b>이 걸리면 OK.'],
+        ['1클럽 기준', '퍼터를 뺀 <b>가장 긴 클럽</b>. 홀에 가깝지 않게.'],
+        ['한 줄 요약', '니얼리스트 포인트 → 1클럽 이내 → 무릎 높이 드롭.']
+      ]) +
+      callout('페널티구역 안의 카트도로·브리지는 무벌타 구제가 아니에요 — <b>1벌타</b> 구제.', 'warn');
+  }
+  function renderFreeEmbed(host) {
+    host.innerHTML =
+      reliefDiag('embed') +
+      '<p class="fine">일반 구역(페어웨이·러프)에서 내 공이 자기 자국에 박혔을 때 — <b>무벌타</b>.</p>' +
+      tiles([
+        ['벌타', '무벌타', '0벌타'],
+        ['드롭', '1클럽', '박힌 자리 바로 뒤 기준점']
+      ]) +
+      rules([
+        ['조건', '공 일부가 지면 아래 + <b>내 공 자국</b>일 것 (2023: 일반 구역이면 어디든).'],
+        ['방법', '박힌 자리 바로 뒤 기준점(일반 구역) → 1클럽 이내 드롭, 홀에 가깝지 않게.'],
+        ['안 되는 곳', '벙커·페널티구역, 페어웨이 높이 이하로 안 깎인 모래 위에 박힌 경우.'],
+        ['그린에 박혔으면', '자국 고치고 제자리에 놓기 (무벌타).']
+      ]);
+  }
+  function renderFreeWater(host) {
+    host.innerHTML =
+      reliefDiag('water') +
+      '<p class="fine">비 온 뒤 물웅덩이 = 임시 물(캐주얼워터) — <b>무벌타</b>.</p>' +
+      tiles([
+        ['벌타', '무벌타', '0벌타'],
+        ['드롭', '1클럽', '니얼리스트 포인트에서']
+      ]) +
+      rules([
+        ['구제 조건', '공·스탠스·스윙이 물에 걸리면 OK.'],
+        ['방법', '니얼리스트 포인트 → 1클럽 이내, 홀에 가깝지 않게, 무릎 높이 드롭.'],
+        ['주의', '페널티구역(말뚝으로 표시된 물) 안이면 무벌타 X — 그건 <b>1벌타</b> 구제.']
+      ]);
+  }
+  function renderFreeObst(host) {
+    host.innerHTML =
+      reliefDiag('obst') +
+      '<p class="fine">동물 구멍·빌딩·울타리·스프링클러 같은 고정 장애물 — <b>무벌타</b>.</p>' +
+      tiles([
+        ['벌타', '무벌타', '0벌타'],
+        ['드롭', '1클럽', '니얼리스트 포인트에서']
+      ]) +
+      rules([
+        ['대상', '동물 구멍(뱀·두더지 등), 고정 장애물, 표지판·스프링클러·벤치.'],
+        ['방법', '니얼리스트 포인트 → 1클럽 이내, 홀에 가깝지 않게 드롭.'],
+        ['구제 X', '공·스탠스·스윙에 닿지 않는 먼 곳은 구제 안 돼요. (그린 위 공은 퍼팅 라인에 걸쳐도 구제 OK)'],
+        ['벙커 안 장애물', '벙커 안 1클럽 무벌타, 또는 <b>1벌타</b>로 벙커 밖 후방선.'],
+        ['움직이는 장애물', '빈 병·라케는 치우면 됨 — 그때 공이 움직이면 벌타 없이 제자리.']
+      ]);
+  }
+  function renderFreeNozone(host) {
+    host.innerHTML =
+      reliefDiag('nozone') +
+      '<p class="fine">금지구역(NPZ) — 플레이하면 안 되는 구역. 공이 있으면 <b>반드시</b> 구제.</p>' +
+      tiles([
+        ['그냥 치면', '2벌타', '플레이 금지 구역'],
+        ['수리지 안 NPZ', '무벌타', '1클럽 드롭'],
+        ['페널티구역 안 NPZ', '1벌타', '페널티구역 규칙으로']
+      ]) +
+      rules([
+        ['공이 안에 있으면', '반드시 구제 — 쳤다간 2벌타.'],
+        ['스탠스·스윙 걸려도', '공이 밖이어도 금지구역이 스탠스·스윙을 방해하면 구제 가능.'],
+        ['표시', '초록 머리 말뚝 — 수리지 NPZ는 흰·파랑, 페널티구역 NPZ는 빨강·노랑 말뚝.']
+      ]);
+  }
+  addFolder({
+    id: 'free', name: '무벌타 구제', short: '카트도로·박힌 공·물웅덩이·금지구역',
+    intro: '무벌타 구제 — 니얼리스트 포인트에서 1클럽',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.free, [
+        { label: '카트도로', render: renderFreePath },
+        { label: '박힌 공', render: renderFreeEmbed },
+        { label: '캐주얼워터', render: renderFreeWater },
+        { label: '장애물', render: renderFreeObst },
+        { label: '금지구역', render: renderFreeNozone }
+      ], '#0D9488', 0);
+    }
+  });
+
+  /* ========== 7) 폴더 3 · 벌타 · 실수 ========== */
+  function renderPenWhiff(host) {
+    host.innerHTML =
+      ynNo([
+        ['헛스윙도 1타', '클럽이 공에 맞지 않아도 스윙했으면 <b>1타</b>. 공은 아직 티 위, 인플레이.']
+      ], '벌타 · 실수', '헛스윙 = 1타') +
+      ynYes([
+        ['티 위에 그대로 있으면', '다시 티업해도 되고, 그 자리에서 쳐도 돼요 — 추가 벌타 없음.'],
+        ['어드레스 중 티에서 공이 떨어지면', '아직 스트로크 전 — <b>벌타 없이</b> 다시 티업.'],
+        ['공에 맞히지 않은 빈 연습 스윙', '연습 스윙은 타수 아님. (공을 치려고 스윙했으면 헛스윙)']
+      ], '가능 · 무벌타', '이렇게 처리') +
+      callout('티샷 헛스윙 = <b>1번째 샷</b>. 다음 샷은 2번째예요.');
+  }
+  function renderPenProv(host) {
+    host.innerHTML =
+      ynNo([
+        ['"하나 더 칠게요"만 말하기', '잠정구가 아니에요 — 그냥 스트로크 & 거리 <b>1벌타</b> 새 공.'],
+        ['앞으로 걸어간 뒤 치기', '잠정구 불가 — 반드시 <b>앞으로 가기 전에</b>.'],
+        ['원래 공보다 홀에 가까운 곳에서 잠정구 한 번 더', '그 순간 잠정구가 <b>인플레이</b> — 원래 공은 못 써요.']
+      ], '벌타 · 실수', '이러면 잠정구 아님') +
+      ynYes([
+        ['"...잠정구 칩니다" 말하고 치기', '"프로비저널"이라고 분명히 — 동반자가 듣게.'],
+        ['원래 공을 3분 안에 OB 밖에서 찾으면', '그 공으로 계속, 잠정구는 집어요.'],
+        ['못 찾거나 OB면', '잠정구로 계속 — 1벌타 들어간 <b>3번째 샷</b>.'],
+        ['E-5 로컬룰과 양자택일', '잠정구를 쳤으면 E-5(2벌타 드롭)는 못 써요.']
+      ], '가능 · 무벌타', '이렇게 하면 OK');
+  }
+  function renderPenWrong(host) {
+    host.innerHTML =
+      ynNo([
+        ['남의 공·버려진 공을 침', '스트로크플레이 <b>2벌타</b> · 매치플레이 홀 패배.'],
+        ['오구로 친 타수 세기', '오구로 친 타수는 <b>세지 않아요</b> — 내 공으로 다시 쳐야 해요.'],
+        ['다음 홀 시작까지 방치', '바로잡지 않으면 <b>실격</b> (마지막 홀은 스코어카드 제출 전까지).']
+      ], '불가능 · 벌타', '오구 플레이') +
+      ynYes([
+        ['공에 내 표시(점·선)', '치기 전 동반자에게 보여 주고 확인.'],
+        ['알게 되면 바로 말하기', '"오구 쳤어요" → 내 공 자리로 가서 2벌타 추가 후 계속.'],
+        ['내 공을 남이 오구로 쳤으면', '원래 자리에 다시 놓기 (무벌타).']
+      ], '가능 · 무벌타', '이렇게 처리');
+  }
+  function renderPenMove(host) {
+    host.innerHTML =
+      ynNo([
+        ['내가 공을 건드려 움직임', '<b>1벌타</b> + 원래 자리에 다시 놓기.'],
+        ['어드레스 후 내가 원인으로 움직임', '<b>1벌타</b> + 제자리.'],
+        ['백스윙 시작 후 공이 움직여 그대로 스윙', '공은 <b>멈춘 자리에서</b> 계속 쳐요 — 벌타는 원인에 따라.']
+      ], '불가능 · 벌타', '공을 움직였어요') +
+      ynYes([
+        ['공 찾다가 실수로 건드림', '2019~ <b>벌타 없음</b> — 제자리에 다시 놓기.'],
+        ['바람·물 때문에 움직임', '벌타 없음 — <b>움직인 자리에서</b> 치기. (그린에서 마크 후 다시 놓은 공이면 제자리)'],
+        ['바람에 공이 다른 구역·OB로 굴러감', '드롭·놓기·리플레이스한 공이면 <b>제자리</b>에 다시 놓기 (2023).'],
+        ['그린에서 마커·공 만지다 움직임', '벌타 없음 — 제자리.'],
+        ['다른 사람·외부 영향으로 움직임', '벌타 없음 — 제자리. (매치플레이 상대가 원인 시 상대 1벌타)']
+      ], '가능 · 무벌타', '이건 벌타 없음');
+  }
+  function renderPenUnplay(host) {
+    host.innerHTML =
+      ynNo([
+        ['동반자·캐디가 대신 선언', '언플레이어블은 <b>본인만</b> 선언 — 1벌타.'],
+        ['페널티구역 안에서 선언', '금지 — 페널티구역 규칙(<b>1벌타</b> 구제)만.'],
+        ['공 위치 모른 채 후방선·측면 구제', '공 자리를 알아야 가능 — 모르면 스트로크 & 거리만.']
+      ], '불가능 · 벌타', '언플레이어블') +
+      steps([
+        ['스트로크 & 거리 — +1벌타', '직전 친 곳에서 다시'],
+        ['후방선 구제 — +1벌타', '홀과 공을 잇는 선 위, 공보다 뒤에 드롭. 떨어진 자리에서 <b>1클럽 안</b> (공보다 홀에 가깝지 않게)'],
+        ['측면 구제 — +1벌타', '공에서 2클럽 이내, 홀에 가깝지 않게 — 벙커 안이면 벙커 안에서만']
+      ]) +
+      callout('벙커 안이면? 벙커 안 <b>1벌타</b> vs 벙커 밖 후방선 <b>2벌타</b> — 「벙커 · 해저드」 폴더에서 비교.');
+  }
+  function renderPenLost(host) {
+    host.innerHTML =
+      ynNo([
+        ['3분 넘겨 찾기', '찾기 시작 <b>3분</b>이 지나면 분실 — 그 뒤에 찾아도 못 써요.'],
+        ['3분 지난 공을 찾아서 치기', '이미 분실구 — 쳐도 오구라 <b>2벌타</b> (스트로크플레이).']
+      ], '불가능 · 벌타', '분실구 3분 룰') +
+      ynYes([
+        ['1벌타 + 직전 친 곳에서 다시', '티샷이면 <b>3번째 샷</b> (스트로크 & 거리).'],
+        ['3분 안에 찾으면', '원래 공 그대로 계속.'],
+        ['잠정구 미리 쳐 두기', '앞으로 가기 전에 — 시간 아끼기 최고.'],
+        ['로컬룰 E-5 있으면', '2벌타 드롭 가능 (잠정구 안 쳤을 때).']
+      ], '가능 · 무벌타', '이렇게 처리');
+  }
+  function renderPenDrop(host) {
+    host.innerHTML =
+      ynNo([
+        ['어깨·가슴 높이에서 떨어뜨리기', '2019~ 드롭 높이는 <b>무릎</b> — 어깨 높이는 잘못.'],
+        ['구제 구역 밖에서 치기', '틀린 곳에서 플레이 — <b>2벌타</b>.'],
+        ['클럽 길이를 퍼터로 재기', '클럽 길이 = <b>퍼터 뺀 가장 긴 클럽</b>.']
+      ], '불가능 · 벌타', '드롭 방식') +
+      ynYes([
+        ['무릎 높이에서 그대로 떨어뜨리기', '선 자세 기준 무릎 높이에서 손을 놓기 (던지지 X).'],
+        ['구제 구역 안에 멈춰야 함', '스탠스는 구역 밖이어도 OK. 홀에 가깝지 않게.'],
+        ['두 번 드롭해도 구역 밖이면', '두 번째 공이 처음 떨어진 자리에 <b>놓기</b> — 그 자리가 인플레이.'],
+        ['1클럽 = 퍼터 뺀 가장 긴 클럽', '드라이버 길이로 생각하면 쉬워요.']
+      ], '가능 · 무벌타', '이렇게 하면 OK');
+  }
+  addFolder({
+    id: 'penalty', name: '벌타 · 실수', short: '헛스윙·잠정구·오구·언플레이어블',
+    intro: '빨간 벌타부터 먼저 보고, 올바른 처리를 확인해요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.penalty, [
+        { label: '티샷 헛스윙', render: renderPenWhiff },
+        { label: '잠정구', render: renderPenProv },
+        { label: '오구 플레이', render: renderPenWrong },
+        { label: '볼 움직임', render: renderPenMove },
+        { label: '언플레이어블', render: renderPenUnplay },
+        { label: '분실구 3분', render: renderPenLost },
+        { label: '무릎 드롭', render: renderPenDrop }
+      ], '#DC2626', 0);
+    }
+  });
+
+  /* ========== 8) 폴더 4 · 그린 · 퍼팅 ========== */
+  function renderGreenNo(host) {
+    host.innerHTML =
+      ynNo([
+        ['퍼팅 공이 그린 위 다른 공에 맞음 (스트로크플레이)', '<b>2벌타</b> — 내 공은 멈춘 자리, 맞은 공은 제자리. (매치플레이는 벌타 없음)'],
+        ['마커 없이 공 집어 들기', '<b>1벌타</b> — 반드시 볼마커.'],
+        ['퍼팅 라인을 눌러·두드려 개선', '<b>2벌타</b> — 볼마크·스파이크 자국 수리는 OK.'],
+        ['공이 굴러가는 중 깃대를 뽑거나 기울여 방향 바꾸기', '<b>2벌타</b>.'],
+        ['공이 홀에 걸쳐 있는데 10초 넘겨 떨어짐', '홀인 + <b>1벌타</b>.']
+      ], '불가능 · 벌타', '그린에서 이건 벌타');
+  }
+  function renderGreenYes(host) {
+    host.innerHTML =
+      ynYes([
+        ['깃대 꽂은 채 퍼트', '2019~ OK. 공이 깃대에 맞아도 <b>벌타 없음</b> — 치기 전에 정해야 해요.'],
+        ['깃대 뽑고 퍼트', '뽑아서 옆에 둬도 OK. 깃대·잡던 사람에 공이 맞아도 벌타 없음.'],
+        ['마커 바로 뒤에 놓고 공 집기', '그린에서 집은 공은 <b>닦기 OK</b>.'],
+        ['스파이크 마크·볼 자국·오래된 홀 수리', '2019~ OK. 2023: 공이 그린 위든 밖이든 OK.'],
+        ['퍼팅 라인 살짝 밟거나 손으로 만지기', '규칙상 벌타 없음 (2019~) — 개선하면 2벌타, 매너상 피하기.'],
+        ['그린 위 모래·흙 제거', 'OK.'],
+        ['마크 후 다시 놓은 공이 바람에 움직임', '그린 위면 <b>제자리에 다시 놓기</b> — 무벌타 (2023).']
+      ], '가능 · 무벌타', '그린에서 이건 OK');
+  }
+  function renderGreenFlag(host) {
+    host.innerHTML =
+      rules([
+        ['깃대는 치기 전에 결정', '뽑을지 꽂을지 스트로크 전에 정해요. 꽂은 채 쳐서 공이 맞아도 벌타 없음.'],
+        ['깃대를 고의로 기울이기', '방향을 바꾸려고 기울였다가 공이 맞으면 <b>2벌타</b>.'],
+        ['공이 깃대에 걸려 멈추면', '공 일부가 홀 아래(표면 아래)면 <b>홀인</b>. 아니면 깃대를 빼고 립에 제자리 — 무벌타.'],
+        ['마커 위치', '공 <b>바로 뒤·옆</b>에 볼마커 (클럽을 공 옆에 대고 표시해도 OK). 마커 없이 집으면 1벌타. 마커 놓다 공이 움직이면 벌타 없이 제자리.'],
+        ['수리 OK', '볼마크, 스파이크 자국, 기구·깃대 자국, 오래된 홀 흔적, 동물 발자국, 묻힌 물체.'],
+        ['수리 X', '에어레이션 구멍, 자연 불규칙(잡초·맨땅·융기), 자연 마모 — 과하게 고치면 2벌타.']
+      ]);
+  }
+  function renderGreenHit(host) {
+    host.innerHTML =
+      tiles([
+        ['스트로크플레이', '2벌타', '그린 위 정지 공에 맞음'],
+        ['매치플레이', '0벌타', '그린 위 정지 공에 맞음'],
+        ['그린 밖에서 친 공', '0벌타', '그린 위 정지 공에 맞음']
+      ]) +
+      rules([
+        ['스트로크플레이', '내 공은 <b>멈춘 자리</b>에서 계속, 맞은 공은 <b>제자리</b>에 다시 놓기.'],
+        ['매치플레이', '벌타 없음 — 내 공은 멈춘 자리, 맞은 공은 제자리.'],
+        ['굴러가던 두 공이 부딪힘', '둘 다 그린에서 쳤다면 <b>둘 다 스트로크 취소 · 다시 치기</b> — 무벌타.'],
+        ['그린 밖에서 친 공이 맞히면', '벌타 없음 — 내 공은 멈춘 자리, 맞은 공은 제자리.']
+      ]);
+  }
+  function concedeDiag() {
+    IL_SEQ++;
+    var inner =
+      '<ellipse class="il-green" cx="170" cy="96" rx="188" ry="108" style="stroke:none"/>' +
+      '<circle class="il-okring" cx="98" cy="80" r="72"/>' +
+      '<line x1="98" y1="78" x2="98" y2="24" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M98 24 L134 36 L98 48 Z" fill="#EF4444"/>' +
+      '<circle cx="98" cy="80" r="15" fill="#111827"/>' +
+      '<circle class="il-ball" cx="148" cy="76" r="13"/>' +
+      '<text class="il-otxt" x="148" y="76" dy=".36em" style="font-size:17px">O</text>' +
+      /* 홀컵에서 원 끝까지 눕혀 둔 퍼터 */
+      '<rect x="104" y="102" width="52" height="5.5" rx="2.75" fill="#1E293B"/>' +
+      '<rect x="100" y="101.2" width="16" height="7" rx="3.5" fill="#DC2626"/>' +
+      '<rect x="152" y="96" width="16" height="17" rx="4" fill="#64748B" stroke="#1E293B" stroke-width="2"/>' +
+      ilPill(134, 130, '퍼터 길이 안', 12.5) +
+      ilPill(98, 170, '원 안 = 오케이!', 13.5, 'il-t-green') +
+      ilBallX(268, 66, 14) +
+      ilPill(268, 108, '원 밖 = 직접 넣기!', 13.5, 'il-t-red') +
+      ilCap([['오케이! = 공 집고 +1타 더하기']]);
+    return ilSvg(inner, '컨시드 오케이 그림 — 홀컵에서 오케이 원 끝까지 퍼터를 대어 퍼터 길이 안의 공은 초록 O(원 안 = 오케이), 원 밖의 공은 빨간 X(원 밖 = 직접 넣기)');
+  }
+  function renderGreenConcede(host) {
+    host.innerHTML =
+      tldrHTML('홀컵에서 퍼터 길이 안이면 오케이(컨시드)!') +
+      concedeDiag() +
+      '<p class="lead">요즘 골프장은 그린에 <b>오케이 원</b>이 그려져 있거나, <b>홀컵에서 퍼터 길이 안</b>이면 <b>오케이(컨시드)</b>로 쳐 줘요!</p>' +
+      '<p class="fine">※ 공식 룰(대회·스트로크플레이)엔 없지만 친선·동네 필드 국룰 — 점수엔 꼭 <b>+1타</b> 포함!</p>' +
+      rules([
+        ['컨시드(OK)는 매치플레이', '상대가 "넣어" 하면 그 퍼트는 안 쳐도 홀아웃 — 점수엔 그 퍼트(1타)를 포함해 계산.'],
+        ['OK는 되돌릴 수 없음', '한 번 주면 번복 불가.'],
+        ['스트로크플레이', 'OK 없음 — 홀아웃까지 쳐야 해요. (친선 라운드는 OK 약식 OK)'],
+        ['OK 받으면', '공을 마크하고 집어도 돼요.'],
+        ['홀아웃', '공이 홀 안에 멈추면 홀인. 홀에 걸쳐 10초 안에 떨어지면 직전 스트로크로 홀인(무벌타), 10초 뒤 떨어지면 +1벌타.']
+      ]) +
+      callout('한 홀에서 <b>OK</b>는 "내가 넣을게" 대신 상대가 주는 매너 — 줄 땐 시원하게, 받으면 <b>"감사합니다"</b>.');
+  }
+  addFolder({
+    id: 'green', name: '그린 · 퍼팅', short: '깃대·마크·스파이크 마크·OK',
+    intro: '불가능/벌타 먼저 — 깃대·마크·수리·맞았을 때·OK',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.green, [
+        { label: '불가능 · 벌타', tone: 'red', render: renderGreenNo },
+        { label: '가능 · 무벌타', tone: 'green', render: renderGreenYes },
+        { label: '깃대 · 마크 · 수리', render: renderGreenFlag },
+        { label: '볼 맞았을 때', render: renderGreenHit },
+        { label: '컨시드 · OK', render: renderGreenConcede }
+      ], '#2563EB', 0);
+    }
+  });
+
+  /* ========== 9) 폴더 5 · 벙커 · 해저드 ========== */
+  function renderBunkerNo(host) {
+    host.innerHTML =
+      ynNo([
+        ['백스윙 때 클럽이 모래에 닿음', '<b>2벌타</b> — 그대로 이어 쳐요.'],
+        ['연습 스윙으로 모래에 닿음', '<b>2벌타</b> — 벙커에선 연습 스윙부터 조심.'],
+        ['공 바로 앞·뒤 모래에 클럽 대기(접지)', '<b>2벌타</b> — 공 뒤에 클럽을 살짝 대는 것도 X.'],
+        ['손·클럽·고무래로 모래 상태 확인', '<b>2벌타</b> — 테스트 목적이면 벌타.'],
+        ['모래를 만져 스트로크 조건 개선', '<b>2벌타</b>.']
+      ], '불가능 · 벌타', '벙커에서 이건 2벌타') +
+      callout('일반 페널티 = 스트로크플레이 <b>2벌타</b> · 매치플레이 <b>홀 패배</b>.');
+  }
+  function renderBunkerYes(host) {
+    host.innerHTML =
+      ynYes([
+        ['루스 임페디먼트 치우기', '돌·낙엽·잔가지 — 2019~ 벙커 안에서도 OK, 벌타 없음.'],
+        ['발로 모래 파고 서기', '스탠스 잡기 OK.'],
+        ['클럽을 모래에 내려놓기·기대기', '장비 두기, 균형 잡기 OK.'],
+        ['공을 친 뒤 벙커 정리', '공이 벙커 밖으로 나가면 고무래질 자유.'],
+        ['공 치기 전 벙커 정리(고무래)', '코스 관리 목적이면 OK — 단 내 공 주변·스탠스·스윙·라인을 좋게 고치면 2벌타.']
+      ], '가능 · 무벌타', '벙커에서 이건 OK');
+  }
+  function renderBunkerLoose(host) {
+    host.innerHTML =
+      rules([
+        ['2019~ 가능', '벙커 안에서도 <b>루스 임페디먼트</b>(돌·낙엽·풀잎)를 치워도 벌타 없어요.'],
+        ['치우다 공이 움직이면', '<b>1벌타</b> + 제자리에 다시 놓기.'],
+        ['모래는?', '치우는 과정에서 살짝 만져지는 건 OK — 클럽으로 일부러 파헤치면 X.'],
+        ['움직이는 장애물', '빈 병·라케·담배꽁초는 치우기 OK.']
+      ]) +
+      callout('치우기 전에 "공 안 움직이게" 조심 — 공이 움직이면 1벌타.');
+  }
+  function renderBunkerUnplay(host) {
+    host.innerHTML =
+      '<table class="tbl"><thead><tr><th>구제 방법</th><th class="ta-r">벌타</th></tr></thead><tbody>' +
+        '<tr><td><div class="t-main">스트로크 &amp; 거리</div><div class="t-sub">직전 친 곳에서 다시</div></td><td class="ta-r t-amt">1벌타</td></tr>' +
+        '<tr><td><div class="t-main">후방선 · 측면 — 벙커 안에 드롭</div><div class="t-sub">공은 벙커 안에 멈춰야 함 (후방선은 선 위 1클럽 · 측면 2클럽)</div></td><td class="ta-r t-amt">1벌타</td></tr>' +
+        '<tr><td><div class="t-main">후방선 — 벙커 밖으로</div><div class="t-sub">홀-공 선 위, 공보다 뒤에 드롭 → 1클럽 안 (2023~)</div></td><td class="ta-r t-amt">2벌타</td></tr>' +
+      '</tbody></table>' +
+      callout('벙커 탈출이 어려우면 <b>2벌타</b>로 벙커 밖 후방선이 답 — 1벌타로 벙커 안에서 계속보다 나을 때가 있어요.');
+  }
+  function renderBunkerHazard(host) {
+    host.innerHTML =
+      tiles([
+        ['그냥 치기', '0벌타', '페널티구역 안에서도 OK'],
+        ['노란 말뚝', '1벌타', '스트로크&거리 · 후방선'],
+        ['빨간 말뚝', '1벌타', '+ 측면 2클럽']
+      ]) +
+      rules([
+        ['이름', '2019~ "해저드"는 <b>페널티구역</b>으로 이름이 바뀌었어요.'],
+        ['그냥 쳐도 OK', '페널티구역 안에 공이 있어도 그대로 칠 수 있어요 — 클럽 대기·낙엽 치우기 OK (2019~).'],
+        ['언플레이어블 X', '페널티구역 안에서는 언플레이어블 선언 불가 — 1벌타 구제만.'],
+        ['드롭', '무릎 높이 · 구제 구역 안에 멈춰야 OK. 후방선은 선 위에 떨어뜨려 1클럽 안 (2023~).']
+      ]);
+  }
+  addFolder({
+    id: 'bunker', name: '벙커 · 해저드', short: '모래 닿음·루스 임페디먼트·1 vs 2벌타',
+    intro: '벙커에서 빨간 벌타부터 — 그리고 해저드(페널티구역)까지',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.bunker, [
+        { label: '불가능 · 벌타', tone: 'red', render: renderBunkerNo },
+        { label: '가능 · 무벌타', tone: 'green', render: renderBunkerYes },
+        { label: '루스 임페디먼트', render: renderBunkerLoose },
+        { label: '언플레이어블 1 vs 2', render: renderBunkerUnplay },
+        { label: '해저드(페널티구역)', render: renderBunkerHazard }
+      ], '#D97706', 0);
+    }
+  });
+
+  /* ========== 10) 폴더 6 · 티잉구역 · 장비 ========== */
+  function renderTeeArea(host) {
+    host.innerHTML =
+      teeMap() +
+      '<p class="fine">티잉구역 = 티마커 앞선에서 <b>2클럽 뒤</b>까지, 폭은 마커 바깥선까지.</p>' +
+      tiles([
+        ['앞선', '마커 앞끝', '이 선보다 앞이면 티 밖'],
+        ['깊이', '2클럽', '2023 정의 기준']
+      ]) +
+      rules([
+        ['공이 걸치면 OK', '공 일부라도 티잉구역에 닿거나 위에 있으면 OK. 발은 밖에 있어도 OK.'],
+        ['티 높이', '티는 4인치(약 10cm) 이하.'],
+        ['공이 티에서 떨어지면', '스트로크 전이면 <b>벌타 없이</b> 다시 티업.'],
+        ['티마커 옮기기', '치기 전 티마커를 옮기면 <b>2벌타</b>.']
+      ]);
+  }
+  function renderTeeOut(host) {
+    host.innerHTML =
+      ynNo([
+        ['티 밖에서 티샷', '스트로크플레이 <b>2벌타</b> + 티잉구역 안에서 <b>다시</b> 쳐야. 그 전 스트로크는 모두 무효.'],
+        ['안 고치고 다음 홀 가기', '<b>실격</b> (마지막 홀은 스코어카드 제출 전까지).']
+      ], '불가능 · 벌타', '티 밖에서 쳤어요') +
+      ynYes([
+        ['매치플레이', '벌타 없음 — 상대가 즉시 취소를 요구할 수 있고, 그러면 다시 티샷.'],
+        ['공 일부가 티잉구역에 걸침', 'OK — 공 전체가 티마커 앞끝 선보다 앞이면 티 밖.'],
+        ['올바른 처리', '티잉구역 안에 새 공을 놓고 쳐요 (2벌타는 이미 붙음).']
+      ], '가능 · 무벌타', '이렇게 처리');
+  }
+  function renderTeeClubs(host) {
+    host.innerHTML =
+      ynNo([
+        ['클럽 14개 초과', '위반 홀마다 <b>2벌타</b>, 라운드 최대 <b>4벌타</b> (매치: 홀 2개까지 감점).'],
+        ['남의 클럽 빌리기', '라운드 중 다른 사람 클럽 빌리기 X.'],
+        ['초과를 안고 계속 치기', '알게 되면 바로 초과 클럽을 <b>사용 중지</b>해야.']
+      ], '불가능 · 벌타', '클럽 14개 제한') +
+      ynYes([
+        ['알게 되면 바로 빼기', '다음 샷 전에 초과 클럽을 빼면 더 이상 <b>추가</b> 벌타 없음 (이미 지나간 홀의 벌타는 남음).'],
+        ['시작 때 14개 미만', '라운드 중 14개까지 추가 가능.'],
+        ['뺄 클럽 고르기', '본인이 고르면 돼요.']
+      ], '가능 · 무벌타', '이렇게 처리');
+  }
+  function renderTeeDmd(host) {
+    host.innerHTML =
+      ynNo([
+        ['경사(고저차)·바람·추천 클럽 기능', '<b>2벌타</b> — 2번째 위반은 실격.'],
+        ['금지한 골프장·경기에서 사용', '로컬룰로 금지 가능 — 안내 확인.']
+      ], '불가능 · 벌타', '거리측정기') +
+      ynYes([
+        ['거리만 재는 기능', '2019~ OK — 레이저·GPS 시계·폰 앱 모두 거리만 보면 OK.'],
+        ['이전 라운드 평균 클럽 거리', '미리 적어 둔 클럽별 평균 거리표 OK.'],
+        ['날씨·낙뢰 알림', 'OK.']
+      ], '가능 · 무벌타', '이건 OK');
+  }
+  function renderTeePractice(host) {
+    host.innerHTML =
+      ynNo([
+        ['홀 플레이 중 공을 향해 연습 스트로크', '공을 실제로 치는 연습 — <b>2벌타</b>.'],
+        ['벙커에서 연습 스윙이 모래에 닿음', '<b>2벌타</b>.'],
+        ['다음 홀 시작 전 벙커 연습', '<b>2벌타</b>.']
+      ], '불가능 · 벌타', '연습 스윙 · 연습 스트로크') +
+      ynYes([
+        ['공에 안 맞히는 빈 연습 스윙', 'OK — 타수 아님.'],
+        ['방금 친 홀 그린 근처·다음 티잉구역에서 퍼트·칩', '홀 사이엔 OK (벙커 제외, 지연 없게).'],
+        ['연습 그린·연습장', 'OK.']
+      ], '가능 · 무벌타', '이건 OK');
+  }
+  function renderTeeSlow(host) {
+    host.innerHTML =
+      ynNo([
+        ['지나친 지연', '1차 <b>1벌타</b> · 2차 <b>2벌타</b>(일반 벌타) · 3차 <b>실격</b> (규칙 5.6a).'],
+        ['앞팀이 비었는데 잡담·정리', '뒤팀이 밀려요.']
+      ], '불가능 · 벌타', '느린 플레이') +
+      ynYes([
+        ['차례 오면 40초 안에', '규칙 권장 시간 — 보통은 더 빨리.'],
+        ['준비된 사람 먼저 치기', '2023~ <b>레디 골프</b> OK.'],
+        ['뒤팀이 보이면', '분실구 찾기는 3분까지, "지나가세요" 양보.']
+      ], '가능 · 무벌타', '이렇게 하면 OK') +
+      callout('40초는 <b>권고</b> — 벌타는 지나친 지연(규칙 5.6a)이나 대회 <b>위원회 페이스 로컬룰</b>로 매겨요.');
+  }
+  addFolder({
+    id: 'tee', name: '티잉구역 · 장비', short: '2클럽 뒤·14개·거리측정기·느린 플레이',
+    intro: '티잉구역·클럽·거리측정기·연습 스윙·느린 플레이',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.tee, [
+        { label: '티잉구역', render: renderTeeArea },
+        { label: '티 밖 티샷', render: renderTeeOut },
+        { label: '클럽 14개', render: renderTeeClubs },
+        { label: '거리측정기', render: renderTeeDmd },
+        { label: '연습 스윙', render: renderTeePractice },
+        { label: '느린 플레이', render: renderTeeSlow }
+      ], '#7C3AED', 0);
+    }
+  });
+
+  /* ========== 11) 폴더 7 · 매너 · 에티켓 (로컬 실전 매너 — 꼴불견 X → 센스 O) ========== */
+  function renderMannerTee(host) {
+    host.innerHTML =
+      tldrHTML('"같이 공 봐 주고, 굿샷은 치고 난 뒤!"') +
+      ynNo([
+        ['백스윙 때 연습 스윙 · 잡담 · 바스락 소리', '치는 사람 집중이 흐트러져요'],
+        ['공 떨어지기도 전에 굿샷 남발', '결과 보고 칭찬은 그 뒤에'],
+        ['드라이버 치는 사람 정면·뒤 1m에서 쳐다보기', '정면은 공 맞을 위험도 있어요 — 시야 밖으로'],
+        ['멀리건 눈치 없이 남발', '꼭 필요할 때 한 번만 — 먼저 양해 구하기']
+      ], '꼴불견 (X)', '티박스에서 이건 X') +
+      ynYes([
+        ['동반자 공 방향 끝까지 같이 봐 주기', '어디 갔는지 같이 봐 주면 찾기·흐름이 빨라져요'],
+        ['정면·옆 시야 밖에서 조용히 대기', '스윙이 끝날 때까지 멈춰 서기'],
+        ['티오프 순서(오너) 자연스럽게 양보 · 호흡 맞추기', '"먼저 치세요" 한마디로 분위기 정리'],
+        ['티 꽂기 전 빈 스윙은 1~2번만', '길게 준비하면 뒤팀이 눈치를 봐요']
+      ], '센스 (O)', '티박스에서 이렇게');
+  }
+  function renderMannerFair(host) {
+    host.innerHTML =
+      tldrHTML('훈수 절대 금지 · 웨지+퍼터 같이 챙기기!') +
+      ynNo([
+        ['묻지도 않았는데 "레슨충" 훈수', '그립·스윙·클럽 추천은 요청받을 때만'],
+        ['내 공 치러 가는데 채 하나만 들고 가서 카트 왕복', '거리·클럽 미리 챙겨 한 번에'],
+        ['공 찾느라 3분 넘게 혼자 버티며 뒷팀 밀리게 하기', '3분 넘기면 포기 — 잠정구·구제로 진행'],
+        ['앞팀 안 빠졌는데 성급하게 샷', '사거리 확인 후 — 안 보이면 쳐도 위험']
+      ], '꼴불견 (X)', '페어웨이에서 이건 X') +
+      ynYes([
+        ['그린 주변 어프로치 갈 땐 <b>웨지 + 퍼터 + 마커</b> 같이 챙기기', '왕복 한 번 줄이면 흐름이 살아요'],
+        ['다른 사람 스윙할 땐 2초만 멈춰 주기', '걸음을 멈추고 조용히'],
+        ['"포어!"는 부끄러워 말고 크게!', '앞사람이 위험해요 — 크게 외치고 손으로 가리키기'],
+        ['공 못 찾으면 캐디 말 듣고 깔끔하게 포기 · 진행', '오래 찾을수록 팀 전체가 손해']
+      ], '센스 (O)', '페어웨이에서 이렇게');
+  }
+  function renderMannerGreen(host) {
+    host.innerHTML =
+      tldrHTML('라인 안 밟기 · 스코어는 카트 가서 적기!') +
+      ynNo([
+        ['남의 퍼팅 라인(공~홀 사이) 밟기', '규칙 벌타는 없지만 최고의 매너 위반'],
+        ['퍼팅하는 사람 홀컵 뒤 시선에 서 있기', '시야가 걸려요 — 옆으로 비켜서기'],
+        ['그린 위에서 스코어 적거나 잡담하느라 지연', '스코어는 카트 가서 기록'],
+        ['억지 오케이 요구 or 너무 깐깐하게 안 주기', '분위기 보고 시원하게']
+      ], '꼴불견 (X)', '그린에서 이건 X') +
+      ynYes([
+        ['홀컵 가까운 사람이 깃대 뽑고 · 챙겨 주기', '다 퍼트하면 제자리에 꽂아 두기'],
+        ['내 차례 끝났으면 조용히 시야 밖에서 대기', '그린 나가기 전 볼마크·자국 정리'],
+        ['<b>퍼팅 끝나면 바로 다음 홀로 이동하고 스코어는 카트에서!</b>', '그린 위 잡담은 짧게'],
+        ['분위기 보고 시원한 오케이(컨시드)', '"그거 오케이요, 잡으세요~"']
+      ], '센스 (O)', '그린에서 이렇게');
+  }
+  function renderMannerCart(host) {
+    host.innerHTML =
+      tldrHTML('캐디·동반자한테 말 한마디가 실력!') +
+      ynNo([
+        ['캐디에게 반말 · 짜증 · 미스샷 탓', '미스샷은 내 책임 — 말투가 라운딩 분위기를 바꿔요'],
+        ['카트 안에서 큰 소리 통화 · 폰만 보기', '통화는 그린 밖에서 잠깐, 나머진 무음'],
+        ['그늘집 · 정산할 때 슬그머니 빠지기', '먼저 움직이지 말고 함께'],
+        ['내기 졌을 때 표정 굳기', '내기는 밝게 끝내기 — "다음에 한 턱!"']
+      ], '꼴불견 (X)', '카트 · 사람에서 이건 X') +
+      ynYes([
+        ['<b>카트 자리 국룰</b> — 윗사람(상사·어른·손님)이 앞 조수석, 후배·동생이 뒷자리', '앞자리가 내리기 편하고 코스 시야도 좋아요 — 막내가 뒷자리에 앉고 앞자리를 자연스럽게 양보하면 센스 만점!'],
+        ['<b>캐디한테 존댓말 + 그늘집 음료/간식 하나 챙기기</b>', '분위기 10배 좋아짐!'],
+        ['뒷팀 밀리면 빠른 걸음으로 진행 맞추기', '걸음 하나로 페이스가 살아나요'],
+        ['채 두 개 가져갔으면 카트 돌아갈 때 꼭 둘 다 챙기기', '클럽 잃어버리면 찾기 어려워요'],
+        ['끝나고 동반자에게 "수고하셨습니다~" 한 마디', '카톡 "오늘 재밌게 쳤습니다~"도 좋아요']
+      ], '센스 (O)', '카트 · 사람에서 이렇게');
+  }
+  addFolder({
+    id: 'manner', name: '매너 · 에티켓', short: '꼴불견 X · 센스 O — 티박스·페어웨이·그린·카트·사람',
+    intro: '진짜 골프장 실전 매너 — 꼴불견(X) 먼저, 센스(O)는 이렇게',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.manner, [
+        { label: '티박스', render: renderMannerTee },
+        { label: '페어웨이', render: renderMannerFair },
+        { label: '그린', render: renderMannerGreen },
+        { label: '카트 · 사람', render: renderMannerCart }
+      ], '#DB2777', 0);
+    }
+  });
+
+  /* ========== 12) 폴더 8 · 용어 · 멘트 ========== */
+  var TERM_CATS = [
+    { label: '스코어', items: [
+      ['파 (Par)', '홀 기준 타수 (파3·파4·파5)'],
+      ['버디', '파보다 1타 적음 (-1)'],
+      ['이글', '파보다 2타 적음 (-2)'],
+      ['알바트로스', '파보다 3타 적음 (-3)'],
+      ['보기 (Bogey)', '파보다 1타 많음 (+1)'],
+      ['더블보기 / 트리플', '파보다 2타(+2) / 3타(+3) 많음'],
+      ['더블파 (양파)', '기준 타수의 2배 (예: 파4에서 8타)'],
+      ['핸디캡', '실력만큼 미리 깎아 주는 타수'],
+      ['신페리오', '숨은 12홀 합산 핸디캡 방식'],
+      ['스킨스', '홀별 승자 독식 내기'],
+      ['백돌이 / 싱글', '100타 이상 / 핸디캡 한 자리(0~9)']
+    ] },
+    { label: '진행 · 샷', items: [
+      ['티샷', '첫 번째로 티를 꽂고 치는 샷'],
+      ['스트로크', '공을 치는 것 (헛스윙도 1타)'],
+      ['오너 (Honor)', '앞 홀 최고 성적으로 먼저 티샷하는 사람'],
+      ['세컨샷', '티샷 다음 두 번째 샷'],
+      ['어프로치', '그린 주변에서 그린으로 보내는 짧은 샷'],
+      ['칩샷', '그린 앞에서 낮게 굴리는 샷'],
+      ['피치샷', '그린 앞에서 공을 띄우는 샷'],
+      ['온그린', '공이 그린 위에 올라감'],
+      ['슬라이스 / 훅', '오른쪽 / 왼쪽으로 크게 휘는 샷'],
+      ['뒤땅 / 탑핑', '공 뒤 땅을 침 / 공 윗부분을 침'],
+      ['포어!', '앞사람 공 조심하라는 외침'],
+      ['조인', '다른 팀과 합쳐 한 조로 치는 것'],
+      ['그린피 · 카트비 · 캐디피', '골프장 사용료 · 전동 카트 빌리는 돈 · 도우미 수고비 (1/N)']
+    ] },
+    { label: '구역 · 룰', items: [
+      ['페어웨이', '티~그린 사이 짧게 깎은 잔디'],
+      ['러프', '페어웨이 옆 긴 잔디 구역'],
+      ['OB (흰말뚝)', '코스 밖 — 1벌타 재티샷 또는 E-5 2벌타'],
+      ['페널티구역', '물·계곡 등 1벌타 구역 (옛 해저드)'],
+      ['수리지 (파란말뚝)', '잔디 공사·훼손 구역 (무벌타 구제)'],
+      ['디봇', '스윙으로 떼어낸 잔디 조각·파인 자국'],
+      ['루스 임페디먼트', '낙엽·돌·나뭇가지 등 떨어진 자연물'],
+      ['언플레이어블', '못 치겠다고 선언하고 1벌타 구제'],
+      ['잠정구', 'OB·분실 대비 미리 쳐 두는 공'],
+      ['오구', '남의 공을 내 공으로 알고 침 (2벌타)'],
+      ['벌타', '규칙 위반·구제로 더해지는 페널티 타수']
+    ] },
+    { label: '퍼팅 · 그린', items: [
+      ['퍼팅', '그린 위에서 홀로 굴리는 샷'],
+      ['홀아웃', '공을 홀 안에 넣어 홀 마무리'],
+      ['마크', '공을 집기 전 볼마커로 위치 표시'],
+      ['컨시드 (OK)', '상대가 "넣어 주세요" 인정해 주는 것'],
+      ['깃대 (핀)', '홀 위치를 알려 주는 깃발'],
+      ['브레이크 (라이)', '그린 경사·공이 휘어지는 방향'],
+      ['에이프런 (프린지)', '그린 바로 바깥 짧게 깎은 잔디 테두리'],
+      ['3퍼트 (쓰리퍼트)', '그린에서 퍼트를 3번이나 함']
+    ] }
+  ];
+  function renderCopyTerms(host) {
+    mountKawi(host, TERM_CATS.map(function (c) {
+      return {
+        label: c.label,
+        render: function (b) {
+          b.innerHTML =
+            '<div class="term-grid">' + c.items.map(function (t) {
+              return '<div class="term"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>';
+            }).join('') + '</div>' +
+            '<p class="fine">처음 들었을 때 한 줄로 이해되면 충분해요.</p>';
+        }
+      };
+    }), '#0891B2', 0);
+  }
+  var MENT_CATS = [
+    { label: '동반자에게', msgs: [
+      { tone: 0, tag: '편한 말', text: '굿샷~!' },
+      { tone: 1, tag: '존댓말', text: '나이스샷이에요!' },
+      { tone: 0, tag: '편한 말', text: '먼저 쳐~' },
+      { tone: 1, tag: '존댓말', text: '먼저 치시면 돼요~' },
+      { tone: 1, tag: '존댓말', text: '그거 오케이요, 잡으세요~' },
+      { tone: 0, tag: '편한 말', text: '내 공 어디 갔는지 봤어?' },
+      { tone: 0, tag: '편한 말', text: '포어! 조심하세요!' },
+      { tone: 1, tag: '존댓말', text: '살짝만 비켜 주실 수 있을까요? 라인이라서요.' },
+      { tone: 1, tag: '존댓말', text: '오늘 재밌었어요! 조심히 들어가세요~' },
+      { tone: 0, tag: '편한 말', text: '수고했어~ 다음에 또 치자!' }
+    ] },
+    { label: '캐디에게', msgs: [
+      { tone: 1, tag: '끝날 때', text: '수고하셨습니다~' },
+      { tone: 1, tag: '거리 물을 때', text: '몇 미터 남았어요?' },
+      { tone: 1, tag: '라인', text: '라인은 제가 볼게요~' },
+      { tone: 1, tag: '핀 위치', text: '핀 앞쪽이에요, 뒤쪽이에요?' },
+      { tone: 1, tag: '클럽', text: '채는 제가 챙길게요~' }
+    ] },
+    { label: '처음 조인했을 때', msgs: [
+      { tone: 2, tag: '첫 인사', text: '안녕하세요, 잘 부탁합니다~' },
+      { tone: 2, tag: '초보일 때', text: '저 아직 초보라 좀 서툴러요, 양해 부탁드립니다~' },
+      { tone: 1, tag: '편하게', text: '편하게 치세요~' },
+      { tone: 1, tag: '순서', text: '제가 먼저 칠까요?' },
+      { tone: 1, tag: '오케이', text: '오케이 어디까지 해요?' },
+      { tone: 1, tag: '끝날 때', text: '오늘 재밌게 쳤습니다~' }
+    ] }
+  ];
+  function renderMsgList(host, msgs) {
+    host.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = 'msg-list';
+    msgs.forEach(function (m) {
+      var card = document.createElement('div');
+      card.className = 'msg';
+      var top = document.createElement('div');
+      top.className = 'msg-top';
+      var tag = document.createElement('span');
+      tag.className = 'msg-tag tone-' + m.tone;
+      tag.textContent = m.tag;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '복사';
+      btn.setAttribute('aria-label', m.tag + ' 멘트 복사');
+      var txt = document.createElement('div');
+      txt.className = 'msg-text';
+      txt.textContent = m.text;
+      btn.addEventListener('click', function () { copyText(m.text, btn, txt); });
+      top.appendChild(tag);
+      top.appendChild(btn);
+      card.appendChild(top);
+      card.appendChild(txt);
+      wrap.appendChild(card);
+    });
+    host.appendChild(wrap);
+    var hint = document.createElement('p');
+    hint.className = 'fine';
+    hint.textContent = '복사 버튼을 누르고 카톡에 붙여넣으면 끝! 버튼이 안 되면 멘트를 길게 눌러 직접 복사해요.';
+    host.appendChild(hint);
+  }
+  function renderCopyMent(host) {
+    mountKawi(host, MENT_CATS.map(function (c) {
+      return { label: c.label, render: function (b) { renderMsgList(b, c.msgs); } };
+    }), '#0891B2', 0);
+  }
+  function renderCopyTips(host) {
+    host.innerHTML =
+      rules([
+        ['조인', '인원이 부족해 다른 팀과 합쳐 치는 것 — 보통 3~4인이 한 조.'],
+        ['첫 홀 전에 정할 것', '스코어 방식(스트로크·신페리오), 내기 여부·금액, OK(컨시드) 범위, 티샷 순서.'],
+        ['내기 기본', '보통 1타당 금액 또는 스킨스(홀 승자 독식) — 첫 홀에서 방식·금액을 모두에게 공개.'],
+        ['부담 줄이기', '"오늘은 재미로만" 미리 말하기 — 내기 하기 전에.'],
+        ['스코어', '서로 세어 주고 홀마다 확인 — 끝나고 크로스 체크.'],
+        ['지면', '"다음에 한턱낼게요" — 내기는 밝게 끝내기.'],
+        ['규칙이 헷갈리면', '"잠깐만요" 하고 확인 — 추측으로 치지 않기.']
+      ]) +
+      callout('내기는 <b>금액·방식 공개</b>가 기본 — 서로 OK한 룰만.');
+  }
+  addFolder({
+    id: 'copy', name: '용어 · 멘트', short: '용어 1줄 · 매너 멘트 · 조인·내기 팁',
+    intro: '용어 사전 · 1탭 복사 매너 멘트 · 조인/내기 기본 팁',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.copy, [
+        { label: '용어 사전', render: renderCopyTerms },
+        { label: '매너 멘트', render: renderCopyMent },
+        { label: '조인 · 내기 팁', render: renderCopyTips }
+      ], '#0891B2', 0);
+    }
+  });
+
+  /* ========== 13) 복사 · 토스트 ========== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1700);
+  }
+  function copyText(text, btn, textEl) {
+    function selectText() {
+      try {
+        if (!textEl) return;
+        var r = document.createRange();
+        r.selectNodeContents(textEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+    }
+    function done(ok) {
+      if (ok) {
+        showToast('복사됨! 카톡에 붙여넣기');
+        if (btn) {
+          btn.textContent = '복사됨!';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+        }
+      } else {
+        selectText();
+        if (btn) btn.textContent = '길게 눌러 복사';
+        showToast('멘트를 선택했어요 — 길게 눌러 복사해 주세요');
+      }
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    try {
+      fallback();
+    } catch (e) { done(false); }
+  }
+
+  /* ========== 14) 홈 타일 & 시작 ========== */
+  (function buildHome() {
+    var grid = document.getElementById('home-grid');
+    FOLDERS.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'folder-tile';
+      b.setAttribute('data-folder', f.id);
+      b.innerHTML = '<span class="ft-name">' + f.name + '</span><span class="ft-desc">' + f.short + '</span>';
+      b.addEventListener('click', function () { pushEntry(folderEntry(f)); });
+      grid.appendChild(b);
+    });
+  })();
+
+  navStack.push(homeEntry);
+  renderNav();
+})();
+</script>
+<script>
+/* 방문자 수 카운터 — Abacus(abacus.jasoncameron.dev) 무료 JSON 카운터. 가입·키·쿠키·개인정보 수집 없음.
+   같은 탭 새로고침은 sessionStorage로 중복 집계하지 않고, 오프라인·차단 등 실패 시 조용히 숨김. */
+(function () {
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  var NS = 'johiyoutrip.github.io', KEY = 'golf-visits';
+  var FLAG = 'johiyoutrip.golfVisitCounted';
+  var pill = document.getElementById('visitPill');
+  var out = document.getElementById('visitCount');
+  if (!pill || !out || !window.fetch) return;
+  var counted = false;
+  try { counted = sessionStorage.getItem(FLAG) === '1'; } catch (e) {}
+  var url = BASE + (counted ? 'get/' : 'hit/') + NS + '/' + KEY;
+  fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var n = data && Number(data.value);
+      if (typeof n !== 'number' || !isFinite(n)) throw new Error('bad value');
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      out.textContent = n.toLocaleString('ko-KR');
+      pill.hidden = false;
+    })
+    .catch(function () { pill.hidden = true; });
+})();
+</script>
+</body>
+</html>
