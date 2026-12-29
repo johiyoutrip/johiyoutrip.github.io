@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="월급받아요·월급줘요·프리랜서에요! 2026년 귀속·2027년 신고 기준, 유치원생도 이해하는 쉬운 예: 예시와 돈 받자! / 돈 뱉는다! 정리 (출처: 조하이유)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="조하이유">
+<meta property="og:title" content="자주 봐도 헷갈리는 연말정산 · 세금 | 조하이유">
+<meta property="og:description" content="월급받아요·월급줘요·프리랜서에요! 2026년 귀속·2027년 신고 기준, 유치원생도 이해하는 쉬운 예: 예시와 돈 받자! / 돈 뱉는다! 정리">
+<meta property="og:url" content="https://johiyoutrip.github.io/tax/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<title>자주 봐도 헷갈리는 연말정산 · 세금 | 조하이유</title>
+<style>
+  :root {
+    --ground: #F4F6F9;
+    --card: #FFFFFF;
+    --fill: #F3F5F8;
+    --line: rgba(17, 18, 20, 0.07);
+    --text: #111318;
+    --quiet: #5B6472;
+    --faint: #6E7683;
+    --warn-bg: #FEF2F2;
+    --warn-ink: #B91C1C;
+    --good-bg: #F0FDF4;
+    --good-ink: #15803D;
+    --point: #2563EB;
+    --point-bg: #EFF6FF;
+    --r-card: 18px;
+    --r-part: 12px;
+    --f-bg: #EFF6FF;
+    --f-bd: #BFDBFE;
+    --f-ink: #1D4ED8;
+    --ex-bg: #EFF6FF;
+    --ex-bd: #BFDBFE;
+    --ex-ink: #1F2937;
+    --ex-key: #1D4ED8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #9AA3AF;
+      --warn-bg: rgba(248, 113, 113, 0.14);
+      --warn-ink: #FCA5A5;
+      --good-bg: rgba(74, 222, 128, 0.14);
+      --good-ink: #86EFAC;
+      --point: #60A5FA;
+      --point-bg: rgba(96, 165, 250, 0.14);
+      --ex-bg: rgba(96, 165, 250, 0.16);
+      --ex-bd: rgba(96, 165, 250, 0.40);
+      --ex-ink: #F4F5F7;
+      --ex-key: #BFDBFE;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 상단 바 */
+  .topbar { position: sticky; top: 0; z-index: 60; margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; background: var(--ground); }
+  body:not(.home-mode) .topbar { border-bottom: 1px solid var(--line); }
+  .topbar-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tb-title { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; padding: 6px 2px; }
+  .back-main {
+    appearance: none; border: 0; flex: 0 0 auto;
+    min-height: 48px; padding: 0 16px 0 12px; border-radius: 14px;
+    background: #1D4ED8; color: #FFFFFF;
+    font: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer; box-shadow: 0 2px 0 #1E3A8A; white-space: nowrap;
+    transition: transform 120ms ease;
+  }
+  .back-main:active { transform: scale(0.95); }
+  @media (prefers-color-scheme: dark) {
+    .back-main { background: #60A5FA; color: #0B1220; box-shadow: 0 2px 0 #1E40AF; }
+  }
+  .crumb { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; overflow-wrap: anywhere; }
+  .home-btn {
+    appearance: none; flex: 0 0 auto;
+    min-height: 44px; padding: 0 11px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .home-btn:active { transform: scale(0.96); }
+
+  /* 홈 */
+  #homeScreen { display: none; flex-direction: column; gap: 14px; }
+  body.home-mode #homeScreen { display: flex; }
+  body.home-mode main { display: none; }
+  .home-head { padding: 4px 2px 0; }
+  .home-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+  .home-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+
+  /* 직업군 3버튼 — 월급받아요 · 월급줘요 · 프리랜서에요 */
+  .role-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .role-btn {
+    appearance: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    min-height: 60px; min-width: 0; padding: 8px 2px 7px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border-radius: 16px; border: 1.5px solid var(--line);
+    background: var(--card); color: var(--quiet);
+    transition: transform 110ms ease, background 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .role-btn:active { transform: scale(0.96); }
+  .role-btn .rb-ico { font-size: 20px; line-height: 1.15; }
+  .role-btn .rb-tx { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; white-space: nowrap; }
+  .role-btn[aria-pressed="true"] { color: #FFFFFF; border-color: transparent; }
+  .role-btn[aria-pressed="true"][data-role="employee"] { background: #2563EB; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.30); }
+  .role-btn[aria-pressed="true"][data-role="boss"] { background: #15803D; box-shadow: 0 3px 10px rgba(21, 128, 61, 0.30); }
+  .role-btn[aria-pressed="true"][data-role="freelancer"] { background: #6D28D9; box-shadow: 0 3px 10px rgba(109, 40, 217, 0.30); }
+  @media (prefers-color-scheme: dark) {
+    .role-btn[aria-pressed="true"] { color: #0B1220; }
+    .role-btn[aria-pressed="true"][data-role="employee"] { background: #60A5FA; box-shadow: none; }
+    .role-btn[aria-pressed="true"][data-role="boss"] { background: #4ADE80; box-shadow: none; }
+    .role-btn[aria-pressed="true"][data-role="freelancer"] { background: #A78BFA; box-shadow: none; }
+  }
+  .role-lead { display: flex; flex-direction: column; gap: 10px; }
+  .role-note { background: var(--card); border: 1.5px solid var(--f-bd); border-radius: 16px; padding: 13px 14px; }
+  .role-note .rn-k { display: block; font-size: 12px; font-weight: 800; color: var(--f-ink); letter-spacing: 0.01em; }
+  .role-note .rn-b { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.55; margin-top: 3px; }
+  .role-note .rn-b b { font-weight: 900; color: var(--f-ink); }
+
+  /* 직업군 홈 색 — 아래 폴더 색 규칙이 있으면 그게 덮어씀 */
+  body[data-active-role="boss"] { --f-bg: #ECFDF5; --f-bd: #6EE7B7; --f-ink: #15803D; }
+  body[data-active-role="freelancer"] { --f-bg: #F5F3FF; --f-bd: #C4B5FD; --f-ink: #6D28D9; }
+  @media (prefers-color-scheme: dark) {
+    body[data-active-role="boss"] { --f-bg: rgba(21, 128, 61, 0.30); --f-bd: rgba(110, 231, 183, 0.45); --f-ink: #6EE7B7; }
+    body[data-active-role="freelancer"] { --f-bg: rgba(109, 40, 217, 0.28); --f-bd: rgba(196, 181, 253, 0.45); --f-ink: #C4B5FD; }
+  }
+
+  .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .folder-tile {
+    appearance: none; font: inherit; text-align: left;
+    color: var(--text); border: 1px solid var(--line); border-radius: var(--r-card);
+    padding: 18px 16px; min-height: 104px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    cursor: pointer; min-width: 0;
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  .folder-tile:active { transform: scale(0.97); opacity: 0.9; }
+  .folder-tile .ft-name { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #FFFFFF; text-wrap: balance; }
+  .folder-tile .ft-desc { font-size: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .folder-tile .ft-steps { font-size: 11.5px; font-weight: 700; color: #FFFFFF; background: rgba(255, 255, 255, 0.16); border-radius: 8px; padding: 5px 8px; line-height: 1.45; }
+  .folder-tile { border: none; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10); }
+
+  .folder-tile[data-folder="schedule"] { background: #0D9488; }
+  .folder-tile[data-folder="card"]     { background: #2563EB; }
+  .folder-tile[data-folder="ox"]       { background: #7C3AED; }
+  .folder-tile[data-folder="family"]   { background: #D97706; }
+  .folder-tile[data-folder="rent"]     { background: #0891B2; }
+  .folder-tile[data-folder="pension"]  { background: #15803D; }
+  .folder-tile[data-folder="mededu"]   { background: #DB2777; }
+  .folder-tile[data-folder="terms"]    { background: #334155; }
+
+  /* 직업군 홈(사장님 · 프리랜서) 타일 */
+  .folder-tile.ft-wide { grid-column: 1 / -1; min-height: 98px; padding: 16px 18px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); }
+  .folder-tile.ft-wide .ft-name { font-size: 20px; letter-spacing: -0.03em; }
+  .folder-tile.ft-wide .ft-desc { font-size: 12.5px; }
+  .folder-tile[data-folder="boss-cal"],  .folder-tile[data-folder="free-cal"]  { background: #0F766E; }
+  .folder-tile[data-folder="boss-team"], .folder-tile[data-folder="free-prep"] { background: #334155; }
+  .folder-tile[data-folder="boss-get"],  .folder-tile[data-folder="free-get"]  { background: #15803D; min-height: 118px; padding: 18px 14px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(21, 128, 61, 0.30); }
+  .folder-tile[data-folder="boss-lose"], .folder-tile[data-folder="free-lose"] { background: #B91C1C; min-height: 118px; padding: 18px 14px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(185, 28, 28, 0.32); }
+  .folder-tile[data-folder="boss-get"] .ft-name,
+  .folder-tile[data-folder="free-get"] .ft-name,
+  .folder-tile[data-folder="boss-lose"] .ft-name,
+  .folder-tile[data-folder="free-lose"] .ft-name { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; text-align: center; }
+  .folder-tile[data-folder="boss-get"] .ft-desc,
+  .folder-tile[data-folder="free-get"] .ft-desc,
+  .folder-tile[data-folder="boss-lose"] .ft-desc,
+  .folder-tile[data-folder="free-lose"] .ft-desc { font-size: 12.5px; font-weight: 700; text-align: center; opacity: .95; }
+
+  /* 맨 위 시선 강탈 2칸 — 돈 받자! / 돈 뱉는다! */
+  .folder-tile[data-folder="getmoney"]  { background: #15803D; min-height: 118px; padding: 18px 14px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(21, 128, 61, 0.30); }
+  .folder-tile[data-folder="losemoney"] { background: #B91C1C; min-height: 118px; padding: 18px 14px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(185, 28, 28, 0.32); }
+  .folder-tile[data-folder="getmoney"] .ft-name,
+  .folder-tile[data-folder="losemoney"] .ft-name { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; text-align: center; }
+  .folder-tile[data-folder="getmoney"] .ft-desc,
+  .folder-tile[data-folder="losemoney"] .ft-desc { font-size: 12.5px; font-weight: 700; text-align: center; opacity: .95; }
+
+  /* 맨 위 풀폭 배너 — 간소화 오픈 전 꼭 체크!! */
+  .folder-tile[data-folder="banner"] { background: #991B1B; grid-column: 1 / -1; min-height: 98px; padding: 16px 18px; justify-content: center; gap: 5px; box-shadow: 0 4px 14px rgba(127, 29, 29, 0.24); }
+  .folder-tile[data-folder="banner"] .ft-name { font-size: 20px; letter-spacing: -0.03em; }
+  .folder-tile[data-folder="banner"] .ft-desc { font-size: 12.5px; }
+
+  body[data-active-folder="getmoney"]  { --f-bg: #ECFDF5; --f-bd: #6EE7B7; --f-ink: #15803D; }
+  body[data-active-folder="losemoney"] { --f-bg: #FEF2F2; --f-bd: #FCA5A5; --f-ink: #B91C1C; }
+  body[data-active-folder="banner"]    { --f-bg: #FEF2F2; --f-bd: #FECACA; --f-ink: #B91C1C; }
+  body[data-active-folder="schedule"]  { --f-bg: #F0FDFA; --f-bd: #99F6E4; --f-ink: #0F766E; }
+  body[data-active-folder="card"]      { --f-bg: #EFF6FF; --f-bd: #BFDBFE; --f-ink: #1D4ED8; }
+  body[data-active-folder="ox"]        { --f-bg: #F5F3FF; --f-bd: #DDD6FE; --f-ink: #6D28D9; }
+  body[data-active-folder="family"]    { --f-bg: #FFFBEB; --f-bd: #FDE68A; --f-ink: #B45309; }
+  body[data-active-folder="rent"]      { --f-bg: #ECFEFF; --f-bd: #A5F3FC; --f-ink: #0E7490; }
+  body[data-active-folder="pension"]   { --f-bg: #ECFDF5; --f-bd: #A7F3D0; --f-ink: #15803D; }
+  body[data-active-folder="mededu"]    { --f-bg: #FDF2F8; --f-bd: #FBCFE8; --f-ink: #BE185D; }
+  body[data-active-folder="terms"]     { --f-bg: #F1F5F9; --f-bd: #CBD5E1; --f-ink: #334155; }
+  @media (prefers-color-scheme: dark) {
+    body[data-active-folder="getmoney"]  { --f-bg: rgba(21, 128, 61, 0.30);    --f-bd: rgba(110, 231, 183, 0.45); --f-ink: #6EE7B7; }
+    body[data-active-folder="losemoney"] { --f-bg: rgba(185, 28, 28, 0.32);    --f-bd: rgba(252, 165, 165, 0.45); --f-ink: #FCA5A5; }
+    body[data-active-folder="banner"]    { --f-bg: rgba(153, 27, 27, 0.30);   --f-bd: rgba(248, 113, 113, 0.45); --f-ink: #FCA5A5; }
+    body[data-active-folder="schedule"]  { --f-bg: rgba(13, 148, 136, 0.24);  --f-bd: rgba(45, 212, 191, 0.45);  --f-ink: #5EEAD4; }
+    body[data-active-folder="card"]      { --f-bg: rgba(37, 99, 235, 0.22);   --f-bd: rgba(96, 165, 250, 0.45);  --f-ink: #93C5FD; }
+    body[data-active-folder="ox"]        { --f-bg: rgba(124, 58, 237, 0.22);  --f-bd: rgba(167, 139, 250, 0.45); --f-ink: #C4B5FD; }
+    body[data-active-folder="family"]    { --f-bg: rgba(217, 119, 6, 0.22);   --f-bd: rgba(251, 191, 36, 0.45);  --f-ink: #FCD34D; }
+    body[data-active-folder="rent"]      { --f-bg: rgba(8, 145, 178, 0.22);   --f-bd: rgba(34, 211, 238, 0.45);  --f-ink: #67E8F9; }
+    body[data-active-folder="pension"]   { --f-bg: rgba(21, 128, 61, 0.24);   --f-bd: rgba(74, 222, 128, 0.45);  --f-ink: #86EFAC; }
+    body[data-active-folder="mededu"]    { --f-bg: rgba(219, 39, 119, 0.22);  --f-bd: rgba(244, 114, 182, 0.45); --f-ink: #F9A8D4; }
+    body[data-active-folder="terms"]     { --f-bg: rgba(51, 65, 85, 0.45);    --f-bd: rgba(148, 163, 184, 0.50); --f-ink: #CBD5E1; }
+  }
+  body[data-active-folder="boss-get"],  body[data-active-folder="free-get"]  { --f-bg: #ECFDF5; --f-bd: #6EE7B7; --f-ink: #15803D; }
+  body[data-active-folder="boss-lose"], body[data-active-folder="free-lose"] { --f-bg: #FEF2F2; --f-bd: #FCA5A5; --f-ink: #B91C1C; }
+  body[data-active-folder="boss-cal"],  body[data-active-folder="free-cal"]  { --f-bg: #F0FDFA; --f-bd: #99F6E4; --f-ink: #0F766E; }
+  body[data-active-folder="boss-team"], body[data-active-folder="free-prep"] { --f-bg: #F1F5F9; --f-bd: #CBD5E1; --f-ink: #334155; }
+  @media (prefers-color-scheme: dark) {
+    body[data-active-folder="boss-get"],  body[data-active-folder="free-get"]  { --f-bg: rgba(21, 128, 61, 0.30);   --f-bd: rgba(110, 231, 183, 0.45); --f-ink: #6EE7B7; }
+    body[data-active-folder="boss-lose"], body[data-active-folder="free-lose"] { --f-bg: rgba(185, 28, 28, 0.32);   --f-bd: rgba(252, 165, 165, 0.45); --f-ink: #FCA5A5; }
+    body[data-active-folder="boss-cal"],  body[data-active-folder="free-cal"]  { --f-bg: rgba(13, 148, 136, 0.24);  --f-bd: rgba(45, 212, 191, 0.45);  --f-ink: #5EEAD4; }
+    body[data-active-folder="boss-team"], body[data-active-folder="free-prep"] { --f-bg: rgba(51, 65, 85, 0.45);    --f-bd: rgba(148, 163, 184, 0.50); --f-ink: #CBD5E1; }
+  }
+
+  /* 폴더 화면 */
+  .folder-head { padding: 2px 2px 0; }
+  .folder-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+  .folder-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card { background: var(--card); border-radius: var(--r-card); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card.kawi-card { padding: 14px 14px 16px; }
+  .card h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .lead { margin: 0; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .lead b { color: var(--text); font-weight: 800; }
+  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.55; }
+
+  /* 예: 한 줄 예시 — 유치원생도 바로 "아!!" 하는 돈 계산 */
+  .ex-line {
+    display: block;
+    margin-top: 5px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--ex-bg);
+    border: 1px solid var(--ex-bd);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ex-ink);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    text-align: left;
+  }
+  .ex-line .ex-k { font-weight: 900; color: var(--ex-key); margin-right: 2px; }
+  .ex-line b { font-weight: 900; color: var(--ex-ink); }
+
+  /* 한 줄 결론 배너 */
+  .tldr-bar {
+    display: block;
+    background: var(--f-ink);
+    color: #FFFFFF;
+    border: 2px solid var(--f-ink);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 16.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tldr-bar { color: #0B1220; }
+  }
+
+  /* 카위 칩 */
+  .kawi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kawi-chip {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700;
+    min-height: 44px; padding: 0 13px; border-radius: 12px;
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .kawi-chip:active { transform: scale(0.96); }
+  .kawi-chip.is-red { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; font-weight: 800; }
+  .kawi-chip.is-red.on { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .kawi-chip.is-green { background: #F0FDF4; border-color: #86EFAC; color: #15803D; font-weight: 800; }
+  .kawi-chip.is-green.on { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .kawi-body { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .kawi-body .kawi-body { margin-top: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .kawi-chip { background: #1E293B; border-color: #475569; color: #E2E8F0; }
+    .kawi-chip.is-red { background: rgba(220, 38, 38, 0.18); border-color: rgba(248, 113, 113, 0.55); color: #FCA5A5; }
+    .kawi-chip.is-red.on { background: #DC2626; border-color: #EF4444; color: #FFFFFF; }
+    .kawi-chip.is-green { background: rgba(22, 163, 74, 0.18); border-color: rgba(74, 222, 128, 0.55); color: #86EFAC; }
+    .kawi-chip.is-green.on { background: #16A34A; border-color: #22C55E; color: #FFFFFF; }
+  }
+
+  /* 3초 계산기 */
+  .calc { display: flex; flex-direction: column; gap: 14px; }
+  .calc-group { display: flex; flex-direction: column; gap: 6px; }
+  .calc-label { font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .opt-grid { display: grid; gap: 6px; }
+  .opt-grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt-grid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+    color: var(--text); background: var(--fill); border: 1.5px solid transparent;
+    border-radius: 12px; min-height: 48px; padding: 6px 8px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background 120ms ease, border-color 120ms ease;
+  }
+  .opt:active { transform: scale(0.97); }
+  .opt[aria-pressed="true"] { background: var(--f-bg); border-color: var(--f-ink); color: var(--f-ink); font-weight: 800; box-shadow: inset 0 0 0 1px var(--f-ink); }
+  .num-wrap { display: flex; align-items: center; gap: 8px; }
+  .num-in {
+    flex: 1 1 auto; min-width: 0; width: 100%; min-height: 52px;
+    border-radius: 12px; border: 1.5px solid var(--line); background: var(--fill);
+    color: var(--text); font: inherit; font-size: 21px; font-weight: 800;
+    padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .num-in:focus { outline: 2px solid var(--f-ink); outline-offset: 1px; }
+  .num-u { flex: 0 0 auto; font-size: 14px; font-weight: 800; color: var(--quiet); }
+  .calc-out { background: var(--f-bg); border: 1.5px solid var(--f-bd); border-radius: 16px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .calc-out-k { font-size: 12px; font-weight: 800; color: var(--f-ink); letter-spacing: 0.02em; }
+  .calc-out-v { font-size: 42px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.12; color: var(--f-ink); overflow-wrap: anywhere; }
+  .calc-out-v.sm { font-size: 32px; }
+  .calc-out-r { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.55; margin-top: 2px; }
+  .calc-out-r b { font-weight: 900; }
+  .calc-out-e { margin: 6px 0 0; padding: 8px 0 0 16px; border-top: 1px solid var(--f-bd); font-size: 12.5px; color: var(--quiet); line-height: 1.55; display: flex; flex-direction: column; gap: 2px; }
+  .calc-out-e b { color: var(--text); font-weight: 800; }
+
+  /* 규칙 리스트 */
+  .rules { display: flex; flex-direction: column; gap: 10px; }
+  .rule { display: flex; flex-direction: column; gap: 2px; }
+  .rule + .rule { border-top: 1px solid var(--line); padding-top: 10px; }
+  .rule .r-h { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; letter-spacing: -0.01em; }
+  .rule .r-b { font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .rule .r-b b { color: var(--text); font-weight: 800; }
+  .rule.accent { background: var(--fill); border-radius: var(--r-part); padding: 12px 14px; }
+  .rule.accent + .rule { border-top: 0; padding-top: 0; }
+
+  .callout { border-radius: var(--r-part); padding: 11px 13px; font-size: 13.5px; line-height: 1.55; font-weight: 700; }
+  .callout.point { background: var(--f-bg); color: var(--f-ink); }
+  .callout.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .callout.good { background: var(--good-bg); color: var(--good-ink); }
+  .callout b { font-weight: 900; }
+
+  /* 표 */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; font-size: 12px; font-weight: 800; color: var(--quiet); padding: 4px 4px 8px; border-bottom: 1px solid var(--line); }
+  .tbl th.ta-r, .tbl td.ta-r { text-align: right; }
+  .tbl td { padding: 10px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl .t-main { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .tbl .t-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.45; margin-top: 2px; }
+  .tbl .t-amt { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--f-ink); white-space: nowrap; }
+  .tbl td.ta-r { white-space: nowrap; font-weight: 700; color: var(--text); }
+  .tbl th.ta-r { white-space: nowrap; }
+
+  /* 불가능 / 가능 */
+  .yn { border-radius: 16px; padding: 14px 14px 10px; border: 1.5px solid; }
+  .yn-no { background: #FEF2F2; border-color: #EF4444; }
+  .yn-yes { background: #F0FDF4; border-color: #16A34A; }
+  .yn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .yn-badge { display: inline-flex; align-items: center; font-size: 14px; font-weight: 900; color: #FFFFFF; padding: 3px 11px; border-radius: 999px; letter-spacing: -0.01em; }
+  .yn-no .yn-badge { background: #DC2626; }
+  .yn-yes .yn-badge { background: #16A34A; }
+  .yn-sub { font-size: 12px; font-weight: 700; color: #B91C1C; }
+  .yn-yes .yn-sub { color: #15803D; }
+  .yn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .yn-list li { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-top: 1px solid rgba(220, 38, 38, 0.16); }
+  .yn-yes .yn-list li { border-top-color: rgba(22, 163, 74, 0.2); }
+  .yn-list li:first-child { border-top: 0; }
+  .yn-ic { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #FFFFFF; margin-top: 1px; }
+  .yn-no .yn-ic { background: #DC2626; }
+  .yn-yes .yn-ic { background: #16A34A; }
+  .yn-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .yn-d { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 1px; }
+  .yn-list li .yn-d b { color: var(--text); font-weight: 800; }
+  .yn-no .yn-list li .yn-d b { color: #991B1B; }
+  .yn-yes .yn-list li .yn-d b { color: #166534; }
+  @media (prefers-color-scheme: dark) {
+    .yn-no { background: rgba(220, 38, 38, 0.13); border-color: rgba(248, 113, 113, 0.55); }
+    .yn-yes { background: rgba(22, 163, 74, 0.13); border-color: rgba(74, 222, 128, 0.55); }
+    .yn-no .yn-sub { color: #FCA5A5; }
+    .yn-yes .yn-sub { color: #86EFAC; }
+    .yn-list li { border-top-color: rgba(248, 113, 113, 0.22); }
+    .yn-yes .yn-list li { border-top-color: rgba(74, 222, 128, 0.25); }
+    .yn-no .yn-list li .yn-d b { color: #FECACA; }
+    .yn-yes .yn-list li .yn-d b { color: #BBF7D0; }
+  }
+
+  /* 절차 스텝 */
+  .steps { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; background: var(--fill); border-radius: 14px; padding: 12px; }
+  .step-n { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-ink); color: var(--card); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .step-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .step-d { font-size: 13px; color: var(--quiet); line-height: 1.55; margin-top: 1px; }
+  .step-d b { color: var(--text); font-weight: 800; }
+
+  /* 금액 타일 */
+  .gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gift { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gift .g-k { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.35; }
+  .gift .g-v { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.3; }
+  .gift .g-s { font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.5; }
+
+  /* 체크리스트 */
+  .flow { display: flex; flex-direction: column; gap: 6px; }
+  .flow-item { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-height: 52px; cursor: pointer; position: relative; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .flow-item:active { transform: scale(0.99); }
+  .flow-cb { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .flow-num { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-bg); border: 1.5px solid var(--f-bd); color: var(--f-ink); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: background 120ms ease; }
+  .flow-tx { display: flex; flex-direction: column; min-width: 0; }
+  .flow-tx b { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .flow-tx span { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .flow-cb:checked ~ .flow-num { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .flow-cb:checked ~ .flow-tx { opacity: 0.55; }
+  .flow-cnt { font-weight: 700; }
+
+  /* 용어 1줄 */
+  .term-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .term { background: var(--fill); border-radius: 12px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .term b { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .term span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+
+  /* 공제 O / X 좌우 2칸 알약 카드 */
+  .ox2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .ox-col { border-radius: 16px; padding: 12px 9px 10px; border: 1.5px solid; min-width: 0; }
+  .ox-no { background: var(--warn-bg); border-color: #EF4444; }
+  .ox-yes { background: var(--good-bg); border-color: #16A34A; }
+  .ox-head { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-bottom: 8px; text-align: center; }
+  .ox-badge { display: inline-flex; align-items: center; font-size: 15px; font-weight: 900; color: #FFFFFF; padding: 3px 12px; border-radius: 999px; letter-spacing: -0.01em; white-space: nowrap; }
+  .ox-no .ox-badge { background: #DC2626; }
+  .ox-yes .ox-badge { background: #16A34A; }
+  .ox-sub { font-size: 11px; font-weight: 700; color: #B91C1C; line-height: 1.3; }
+  .ox-yes .ox-sub { color: #15803D; }
+  .ox-pills { display: flex; flex-direction: column; gap: 6px; }
+  .ox-pill { background: var(--card); border-radius: 12px; padding: 9px 5px; font-size: 13.5px; font-weight: 800; color: #7F1D1D; text-align: center; line-height: 1.25; word-break: keep-all; box-shadow: 0 1px 0 rgba(15, 23, 42, 0.05); }
+  .ox-yes .ox-pill { color: #14532D; }
+  @media (prefers-color-scheme: dark) {
+    .ox-no { background: rgba(220, 38, 38, 0.15); border-color: rgba(248, 113, 113, 0.55); }
+    .ox-yes { background: rgba(22, 163, 74, 0.15); border-color: rgba(74, 222, 128, 0.55); }
+    .ox-sub { color: #FCA5A5; }
+    .ox-yes .ox-sub { color: #86EFAC; }
+    .ox-pill { background: rgba(255, 255, 255, 0.08); color: #FECACA; }
+    .ox-yes .ox-pill { color: #BBF7D0; }
+  }
+
+  /* 타임라인 SVG */
+  .tl { width: 100%; height: auto; display: block; margin: 2px 0 0; }
+  .tl text { text-anchor: middle; }
+  .tl-line { stroke: #FCA5A5; }
+  .tl-dot { fill: #DC2626; }
+  .tl-num { font-size: 13px; font-weight: 900; fill: #FFFFFF; }
+  .tl-date { font-size: 11.5px; font-weight: 800; fill: #991B1B; }
+  .tl-t { font-size: 12.5px; font-weight: 900; fill: #111318; letter-spacing: -0.02em; }
+  .tl-s { font-size: 10.5px; font-weight: 700; fill: #5B6472; }
+  @media (prefers-color-scheme: dark) {
+    .tl-line { stroke: rgba(248, 113, 113, 0.45); }
+    .tl-dot { fill: #EF4444; }
+    .tl-date { fill: #FCA5A5; }
+    .tl-t { fill: #F4F5F7; }
+    .tl-s { fill: #B6BAC4; }
+  }
+
+  /* 4단계 흐름 SVG */
+  .fl { width: 100%; height: auto; display: block; margin: 2px 0 0; }
+  .fl text { text-anchor: middle; }
+  .fl-box { fill: var(--f-bg); stroke: var(--f-bd); stroke-width: 1.6; }
+  .fl-top { font-size: 10.5px; font-weight: 800; fill: var(--f-ink); }
+  .fl-bot { font-size: 11.5px; font-weight: 900; fill: var(--text); }
+  .fl-arrow { font-size: 13px; font-weight: 900; fill: var(--f-ink); }
+
+  /* 소득공제 vs 세액공제 SVG */
+  .dvs { width: 100%; height: auto; display: block; }
+  .dvs-b-sd { fill: #EFF6FF; stroke: #93C5FD; stroke-width: 1.6; }
+  .dvs-b-st { fill: #F0FDF4; stroke: #86EFAC; stroke-width: 1.6; }
+  .dvs-tag-sd { fill: #2563EB; }
+  .dvs-tag-st { fill: #16A34A; }
+  .dvs-tagt { font-size: 13px; font-weight: 900; fill: #FFFFFF; text-anchor: middle; }
+  .dvs-h { font-size: 14.5px; font-weight: 900; fill: #111318; letter-spacing: -0.02em; }
+  .dvs-d { font-size: 12px; font-weight: 700; fill: #334155; }
+  .dvs-s { font-size: 11px; font-weight: 800; }
+  .dvs-s-sd { fill: #1D4ED8; }
+  .dvs-s-st { fill: #15803D; }
+  @media (prefers-color-scheme: dark) {
+    .dvs-b-sd { fill: rgba(37, 99, 235, 0.18); stroke: rgba(96, 165, 250, 0.5); }
+    .dvs-b-st { fill: rgba(22, 163, 74, 0.16); stroke: rgba(74, 222, 128, 0.5); }
+    .dvs-h { fill: #F4F5F7; }
+    .dvs-d { fill: #CBD5E1; }
+    .dvs-s-sd { fill: #93C5FD; }
+    .dvs-s-st { fill: #86EFAC; }
+  }
+
+  .foot { margin-top: 2px; padding: 2px 4px 0; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .foot strong { color: var(--quiet); }
+  .foot-visit { margin: 0; }
+  .visit-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 8px; padding: 3px 10px 3px 9px; border-radius: 999px;
+    background: var(--point-bg); color: var(--point);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45;
+  }
+  .visit-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; flex: 0 0 auto; }
+  .visit-pill b { font-weight: 900; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .visit-pill { border-color: rgba(96, 165, 250, 0.24); }
+  }
+
+  @media (min-width: 720px) {
+    .wrap { padding: 0 24px; }
+    .topbar { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="home-mode" data-active-role="employee">
+<div class="wrap">
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-row" id="topbarTitle"><span class="tb-title">자주 봐도 헷갈리는 연말정산 · 세금</span></div>
+    <div class="topbar-row" id="topbarNav" hidden>
+      <button type="button" class="back-main" id="btnBack">← 뒤로</button>
+      <div class="crumb" id="crumb" aria-live="polite"></div>
+      <button type="button" class="home-btn" id="btnHome">⌂ 홈</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" aria-label="연말정산 · 세금 폴더">
+    <div class="home-head">
+      <h1>연말정산 · 세금, 뭐가 되고 뭐가 안 돼요?</h1>
+      <p id="homeSub">맨 위 <b>돈 받자! / 돈 뱉는다!</b>부터 눌러 보세요 — <b>2026년에 번 돈</b>을 2027년 1월에 정산하는 기준, 3초면 끝!</p>
+    </div>
+    <div class="role-switch" role="group" aria-label="직업군 선택 — 월급받아요 / 월급줘요 / 프리랜서에요">
+      <button type="button" class="role-btn" data-role="employee" aria-pressed="true"><span class="rb-ico" aria-hidden="true">💼</span><span class="rb-tx">월급받아요</span></button>
+      <button type="button" class="role-btn" data-role="boss" aria-pressed="false"><span class="rb-ico" aria-hidden="true">🏪</span><span class="rb-tx">월급줘요</span></button>
+      <button type="button" class="role-btn" data-role="freelancer" aria-pressed="false"><span class="rb-ico" aria-hidden="true">💻</span><span class="rb-tx">프리랜서에요</span></button>
+    </div>
+    <div class="role-lead" id="role-lead" hidden></div>
+    <div class="home-grid" id="home-grid"></div>
+  </section>
+
+  <main id="stage"></main>
+
+  <footer class="foot">
+    <div class="foot-visit">
+      <span class="visit-pill" id="visitPill" hidden>누적 방문 <b id="visitCount">0</b>회</span>
+    </div>
+    <strong>출처: 조하이유</strong> · 2026-12-29 기준 · 일반 참고용(세무 자문 아님)
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_PREFIX = 'yearendtax2026.';
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ========== 1) 내비게이션 (navStack · ← 뒤로 · ⌂ 홈) ========== */
+  var stage = document.getElementById('stage');
+  var crumbEl = document.getElementById('crumb');
+  var topbarTitle = document.getElementById('topbarTitle');
+  var topbarNav = document.getElementById('topbarNav');
+  var navStack = [];
+  var FOLDERS = [];
+  var FOLDER_BY_ID = {};
+  function addFolder(f) { FOLDERS.push(f); FOLDER_BY_ID[f.id] = f; return f; }
+
+  var APP_TITLE = '자주 봐도 헷갈리는 연말정산 · 세금';
+  var homeEntry = { kind: 'home', crumb: APP_TITLE, render: function () {} };
+
+  function pushEntry(entry) {
+    var cur = navStack[navStack.length - 1];
+    if (cur) cur.scrollY = window.scrollY || 0;
+    navStack.push(entry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function backEntry() {
+    if (navStack.length <= 1) return;
+    navStack.pop();
+    renderNav();
+    var cur = navStack[navStack.length - 1];
+    try { window.scrollTo(0, (cur && cur.scrollY) || 0); } catch (e) {}
+  }
+  function goHomeEntry() {
+    navStack.length = 0;
+    navStack.push(homeEntry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function folderEntry(f) {
+    return { kind: 'folder', folderId: f.id, crumb: f.name, render: function () { renderFolder(f); } };
+  }
+  function renderNav() {
+    var e = navStack[navStack.length - 1];
+    var home = e.kind === 'home';
+    document.body.classList.toggle('home-mode', home);
+    if (home) {
+      document.body.removeAttribute('data-active-folder');
+    } else {
+      var fid = null;
+      for (var i = navStack.length - 1; i >= 0; i--) {
+        if (navStack[i].folderId) { fid = navStack[i].folderId; break; }
+      }
+      if (fid) document.body.setAttribute('data-active-folder', fid);
+    }
+    topbarTitle.hidden = !home;
+    topbarNav.hidden = home;
+    if (!home) crumbEl.textContent = e.crumb || '';
+    stage.innerHTML = '';
+    if (!home) e.render();
+  }
+  document.getElementById('btnBack').addEventListener('click', backEntry);
+  document.getElementById('btnHome').addEventListener('click', goHomeEntry);
+
+  function renderFolder(f) {
+    if (f.customRender) { f.customRender(stage); return; }
+    stage.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+  }
+
+  /* ========== 2) 카위 공통 (칩 → 내용) ========== */
+  function mountKawi(host, items, accent, initial) {
+    var chips = document.createElement('div');
+    chips.className = 'kawi-chips';
+    var body = document.createElement('div');
+    body.className = 'kawi-body';
+    host.appendChild(chips);
+    host.appendChild(body);
+    var cur = initial || 0;
+    function draw() {
+      for (var i = 0; i < chips.children.length; i++) {
+        var it = items[i], b = chips.children[i];
+        b.className = 'kawi-chip' + (it.tone ? ' is-' + it.tone : '') + (i === cur ? ' on' : '');
+        b.style.background = ''; b.style.borderColor = ''; b.style.color = '';
+        if (!it.tone && i === cur) { b.style.background = accent; b.style.borderColor = accent; b.style.color = '#FFFFFF'; }
+        b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+      }
+      body.innerHTML = '';
+      items[cur].render(body);
+    }
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kawi-chip';
+      b.textContent = it.label;
+      b.addEventListener('click', function () { cur = i; draw(); });
+      chips.appendChild(b);
+    });
+    draw();
+  }
+
+  function renderFolderKawi(host, f, items, accent, initial) {
+    host.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+    var card = document.createElement('section');
+    card.className = 'card kawi-card';
+    host.appendChild(card);
+    mountKawi(card, items, accent, initial);
+  }
+
+  /* ========== 3) 공통 조각 ========== */
+  function exLine(text) {
+    if (!text) return '';
+    return '<span class="ex-line"><span class="ex-k">예:</span> ' + text + '</span>';
+  }
+  function ynBlock(tone, badge, sub, list) {
+    var ic = tone === 'no' ? '✕' : '✓';
+    return '<div class="yn yn-' + (tone === 'no' ? 'no' : 'yes') + '"><div class="yn-head"><span class="yn-badge">' + badge + '</span><span class="yn-sub">' + sub + '</span></div><ul class="yn-list">' +
+      list.map(function (it) {
+        return '<li><span class="yn-ic" aria-hidden="true">' + ic + '</span><div><div class="yn-t">' + it[0] + '</div>' + (it[1] ? '<div class="yn-d">' + it[1] + '</div>' : '') + exLine(it[2]) + '</div></li>';
+      }).join('') + '</ul></div>';
+  }
+  function ynNo(list, badge, sub) { return ynBlock('no', badge || '불가능 · 절대 X', sub || '이건 하지 마세요', list); }
+  function ynYes(list, badge, sub) { return ynBlock('yes', badge || '가능 · 꼭 체크 O', sub || '이렇게 하면 OK', list); }
+  function stepsHTML(list) {
+    return '<div class="steps">' + list.map(function (s, i) {
+      return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div><div class="step-t">' + s[0] + '</div><div class="step-d">' + s[1] + '</div>' + exLine(s[2]) + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function tiles(list) {
+    return '<div class="gift-grid">' + list.map(function (t) {
+      return '<div class="gift"><span class="g-k">' + t[0] + '</span><span class="g-v">' + t[1] + '</span>' + (t[2] ? '<span class="g-s">' + t[2] + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function rules(list) {
+    return '<div class="rules">' + list.map(function (r) {
+      return '<div class="rule"><span class="r-h">' + r[0] + '</span>' + (r[1] ? '<span class="r-b">' + r[1] + '</span>' : '') + exLine(r[2]) + '</div>';
+    }).join('') + '</div>';
+  }
+  function callout(html, tone) { return '<div class="callout ' + (tone || 'point') + '">' + html + '</div>'; }
+  function tldrHTML(text) { return '<div class="tldr-bar">' + text + '</div>'; }
+  function termGrid(list) {
+    return '<div class="term-grid">' + list.map(function (t) {
+      return '<div class="term"><b>' + t[0] + '</b><span>' + t[1] + '</span>' + exLine(t[2]) + '</div>';
+    }).join('') + '</div>';
+  }
+  function oxTwo(left, right) {
+    function col(c, cls) {
+      return '<div class="ox-col ' + cls + '">' +
+        '<div class="ox-head"><span class="ox-badge">' + c.title + '</span>' + (c.sub ? '<span class="ox-sub">' + c.sub + '</span>' : '') + '</div>' +
+        '<div class="ox-pills">' + c.items.map(function (t) { return '<div class="ox-pill">' + t + '</div>'; }).join('') + '</div>' +
+        '</div>';
+    }
+    return '<div class="ox2">' + col(left, 'ox-no') + col(right, 'ox-yes') + '</div>';
+  }
+
+  /* ========== 4) 체크리스트 (localStorage 개별 키) ========== */
+  function checkList(host, group, items, doneMsg) {
+    var wrap = document.createElement('div');
+    wrap.className = 'flow';
+    items.forEach(function (st, i) {
+      var key = STORE_PREFIX + 'chk.' + group + '.' + i;
+      var lab = document.createElement('label');
+      lab.className = 'flow-item';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'flow-cb';
+      try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+      var num = document.createElement('span');
+      num.className = 'flow-num';
+      num.textContent = String(i + 1);
+      var tx = document.createElement('span');
+      tx.className = 'flow-tx';
+      tx.innerHTML = '<b>' + st[0] + '</b>' + (st[1] ? '<span>' + st[1] + '</span>' : '') + exLine(st[2]);
+      cb.addEventListener('change', function () {
+        try { if (cb.checked) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch (e) {}
+        updateCnt();
+      });
+      lab.appendChild(cb);
+      lab.appendChild(num);
+      lab.appendChild(tx);
+      wrap.appendChild(lab);
+    });
+    host.appendChild(wrap);
+    var cnt = document.createElement('p');
+    cnt.className = 'fine flow-cnt';
+    host.appendChild(cnt);
+    function updateCnt() {
+      var n = 0, all = wrap.querySelectorAll('.flow-cb');
+      for (var i = 0; i < all.length; i++) if (all[i].checked) n++;
+      cnt.textContent = n === all.length ? (doneMsg || '완료!') : '체크 ' + n + '/' + all.length + ' — 누르면 체크돼요';
+    }
+    updateCnt();
+  }
+
+  /* ========== 5) 숫자 포맷 ========== */
+  function fmtComma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtWon(won) {
+    won = Math.round(won);
+    if (won <= 0) return '0원';
+    var man = Math.floor(won / 10000);
+    var rest = won - man * 10000;
+    if (man === 0) return fmtComma(rest) + '원';
+    if (rest === 0) return fmtComma(man) + '만원';
+    return fmtComma(man) + '만 ' + fmtComma(rest) + '원';
+  }
+  function fmtManDec(m) {
+    var rounded = Math.round(m * 10) / 10;
+    var whole = Math.floor(rounded);
+    var dec = Math.round((rounded - whole) * 10);
+    return fmtComma(whole) + (dec ? '.' + dec : '') + '만원';
+  }
+  function digitsOnly(s) { return String(s).replace(/[^0-9]/g, ''); }
+
+  /* ========== 6) 초단순 그림 — 타임라인 SVG ========== */
+  function timelineSvg() {
+    return '<svg class="tl" viewBox="0 0 360 116" role="img" aria-label="연말정산 순서: 12월 31일 챙길 것, 1월 15일 나라가 모아둔 영수증 열림, 1월 말에서 2월 회사 제출, 2~3월 급여날 정산">' +
+      '<line class="tl-line" x1="34" y1="34" x2="326" y2="34" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle class="tl-dot" cx="48" cy="34" r="15"/><text class="tl-num" x="48" y="39">1</text>' +
+      '<circle class="tl-dot" cx="136" cy="34" r="15"/><text class="tl-num" x="136" y="39">2</text>' +
+      '<circle class="tl-dot" cx="224" cy="34" r="15"/><text class="tl-num" x="224" y="39">3</text>' +
+      '<circle class="tl-dot" cx="312" cy="34" r="15"/><text class="tl-num" x="312" y="39">4</text>' +
+      '<text class="tl-date" x="48" y="14">12/31</text>' +
+      '<text class="tl-date" x="136" y="14">1/15(금)</text>' +
+      '<text class="tl-date" x="224" y="14">1월 말~2월</text>' +
+      '<text class="tl-date" x="312" y="14">2~3월</text>' +
+      '<text class="tl-t" x="48" y="71">챙길 것</text>' +
+      '<text class="tl-t" x="136" y="71">영수증 열림</text>' +
+      '<text class="tl-t" x="224" y="71">회사 제출</text>' +
+      '<text class="tl-t" x="312" y="71">급여날 정산</text>' +
+      '<text class="tl-s" x="48" y="89">연금·기부·카드</text>' +
+      '<text class="tl-s" x="136" y="89">홈택스·손택스</text>' +
+      '<text class="tl-s" x="224" y="89">신고서 내기</text>' +
+      '<text class="tl-s" x="312" y="89">환급 or</text>' +
+      '<text class="tl-s" x="48" y="104">오늘부터 2일!</text>' +
+      '<text class="tl-s" x="136" y="104">46종 자료</text>' +
+      '<text class="tl-s" x="224" y="104">회사 공지 확인</text>' +
+      '<text class="tl-s" x="312" y="104">추가납부</text>' +
+      '</svg>';
+  }
+
+  /* ========== 7) 초단순 그림 — 4칸 흐름 SVG ========== */
+  function flow4Svg(topArr, botArr) {
+    var xs = [4, 94, 184, 274];
+    var out = '<svg class="fl" viewBox="0 0 360 92" role="img" aria-label="' + topArr.join(' → ') + '">';
+    for (var i = 0; i < 4; i++) {
+      var x = xs[i];
+      out += '<rect class="fl-box" x="' + x + '" y="16" width="82" height="60" rx="12"/>' +
+        '<text class="fl-top" x="' + (x + 41) + '" y="36">' + topArr[i] + '</text>' +
+        '<text class="fl-bot" x="' + (x + 41) + '" y="58">' + botArr[i] + '</text>';
+      if (i < 3) out += '<text class="fl-arrow" x="' + (x + 86) + '" y="51">→</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ========== 8) 초단순 그림 — 세금 매길 돈 줄이기 vs 낼 세금 직접 깎기 ========== */
+  function dvsSvg() {
+    return '<svg class="dvs" viewBox="0 0 360 224" role="img" aria-label="세금 매길 돈 줄이기(소득공제)는 내 소득을 줄이고, 낼 세금 직접 깎기(세액공제)는 세금에서 바로 뺀다">' +
+      '<rect class="dvs-b-sd" x="4" y="4" width="352" height="102" rx="14"/>' +
+      '<rect class="dvs-tag-sd" x="16" y="14" width="140" height="26" rx="13"/>' +
+      '<text class="dvs-tagt" x="86" y="32">세금 매길 돈 줄이기</text>' +
+      '<text class="dvs-h" x="16" y="64">내 소득을 줄여요 (소득공제)</text>' +
+      '<text class="dvs-d" x="16" y="84">100만원 빼면 세금은 6~24만원만 줄어요</text>' +
+      '<text class="dvs-s dvs-s-sd" x="16" y="100">카드 · 청약 · 전세금 대출 · 집 대출</text>' +
+      '<rect class="dvs-b-st" x="4" y="118" width="352" height="102" rx="14"/>' +
+      '<rect class="dvs-tag-st" x="16" y="128" width="122" height="26" rx="13"/>' +
+      '<text class="dvs-tagt" x="77" y="146">낼 세금 직접 깎기</text>' +
+      '<text class="dvs-h" x="16" y="178">낼 세금에서 바로 빼요 (세액공제)</text>' +
+      '<text class="dvs-d" x="16" y="198">100만원 빼면 세금이 딱 100만원 줄어요</text>' +
+      '<text class="dvs-s dvs-s-st" x="16" y="214">병원비 · 학원비 · 기부금 · 월세 · 연금</text>' +
+      '</svg>';
+  }
+
+  /* ========== 8.5) 맨 위 시선 강탈 2칸 — 돈 받자! / 돈 뱉는다! ========== */
+  function coreList(items, tone) {
+    var bg = tone === 'good' ? 'var(--good-bg)' : 'var(--warn-bg)';
+    var bd = tone === 'good' ? 'var(--good-ink)' : 'var(--warn-ink)';
+    var ink = tone === 'good' ? 'var(--good-ink)' : 'var(--warn-ink)';
+    return items.map(function (it) {
+      return '<div style="background:' + bg + ';border:1.5px solid ' + bd + ';border-radius:13px;padding:11px 13px;margin-bottom:8px">' +
+        '<div style="font-size:15.5px;font-weight:900;color:' + ink + ';line-height:1.25;word-break:keep-all">' + it[0] + '</div>' +
+        '<div style="font-size:12.5px;font-weight:600;color:var(--text);opacity:.88;margin-top:3px;line-height:1.35;word-break:keep-all">' + it[1] + '</div>' +
+        exLine(it[2]) +
+      '</div>';
+    }).join('');
+  }
+
+  addFolder({
+    id: 'getmoney', name: '💰 돈 받자!', short: '챙기면 돌려받는 돈',
+    intro: '핵심만 딱 — 놓치면 내 돈 손해!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.getmoney, [
+        { label: '챙기면 환급!', render: function (h) {
+          h.innerHTML = tldrHTML('자동으로 안 잡히는 것도 챙기면 내 돈으로 돌아와요!') +
+            coreList([
+              ['🏠 월세 돌려받기', '등본·계약서·이체내역 내면 최대 170만원 (월세 세액공제)', '월세 50만원×12개월=600만원 → 총급여 5,500만 이하 17%면 102만원, 넘으면 15% 90만원!'],
+              ['👓 안경·콘택트렌즈', '1명당 1년 50만원 — 안경점 영수증 꼭 챙기기', '35만원짜리 안경 샀으면 영수증 내고 35만원 인정 (연 50만원 한도)'],
+              ['💝 고향사랑기부금', '10만원은 그대로, 10만~20만원 구간은 44% 돌려받아요!', '10만원 기부 → 10만원 전액 돌려받고 + 답례품 3만원! (20만원이면 14.4만원 + 답례품 6만원)'],
+              ['🏦 연금저축·IRP', '1년 900만원까지 넣으면 최대 148만 5,000원 돌려받아요', '1년 900만원 넣으면 총급여 5,500만 이하 16.5% = 148.5만원 환급! (5,500만 초과 13.2% = 118.8만원)'],
+              ['🎨 초2 이하 예능·체육 학원비', '2026년부터 새로! 학원에서 납입증명서 받아 내기', '아이 태권도 학원비 월 15만원(연 180만원) → 15% = 27만원 깎아줘요!'],
+              ['💳 체크카드·현금영수증 30%', '연봉의 25%를 넘긴 돈부터는 신용카드(15%) 대신 체크!', '연봉 4,000만원이면 1,000만원 쓴 뒤부터 체크카드 30%! (500만원 더 쓰면 150만원 소득공제)'],
+              ['💍 혼인신고하면 50만원', '2024~2026년 혼인신고했으면 받아요 (혼인세액공제) — 올해가 마지막!', '2026년에 혼인신고하면 신혼부부 1인당 50만원 (둘이 최대 100만원)!'],
+              ['🏥 안 뜨는 병원비', '1/15~17 홈택스에 내가 신고하면 챙길 수 있어요', '동네 치과에서 15만원 썼는데 1/15에 안 뜨면 1/15~17에 신고!']
+            ], 'good');
+        } }
+      ], '#15803D', 0);
+    }
+  });
+
+  addFolder({
+    id: 'losemoney', name: '💸 돈 뱉는다!', short: '실수하면 토해내는 돈',
+    intro: '이거 틀리면 돌려받은 돈 다시 토해내요!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.losemoney, [
+        { label: '실수 주의!', render: function (h) {
+          h.innerHTML = tldrHTML('모르고 올리면 나중에 이자까지 붙어서 토해내요!') +
+            coreList([
+              ['👨‍👩‍👧 부모님을 형제가 둘 다 올리면', '한 사람만 올릴 수 있어요 — 둘 다 올리면 둘 다 토해내요!', '형이 부모님 올렸는데 나도 올리면 둘 다 토해내고 가산세(벌금)!'],
+              ['📈 돈 버는 가족 올리기', '1년 소득 100만원(월급만 있으면 연봉 500만원) 넘으면 안 돼요', '배우자가 월급 800만원 벌었으면(연 500만 초과) 내 쪽에 못 올려요'],
+              ['🩺 보험금 받은 병원비', '보험금 받은 만큼 안 빼고 올리면 벌금(가산세)!', '병원비 10만원 내고 보험금 8만원 받았으면 2만원만 올려야 해요!'],
+              ['🔄 이직·투잡했으면', '전 회사에서 낸 세금 종이(원천징수영수증) 꼭 합치기', '6월까지 A회사, 7월부터 B회사 다녔으면 A회사 세금 종이 꼭 B회사에 제출!'],
+              ['🏠 조건 안 되는 월세', '집이 있거나 세대주가 아니면 돌려받은 돈 토해내요!', '부모님 명의로 집이 있거나 세대원 조건 안 맞으면 월세 환급 불가'],
+              ['💼 프리랜서·사업자라면', '1월 연말정산은 안 해요 — 5월에 1년 번 돈 한 번에 정산 (종소세)', '배달·유튜브·외주 3.3%로 번 돈은 1월 말고 5월에 정산!'],
+              ['✈️ 해외 결제·상품권', '해외 카드·선불 충전은 공제 0원!', '여행 가서 100만원 긁은 해외 카드는 공제 0원!'],
+              ['⏰ 1월에 제출 깜빡하면', '5월에 내가 직접 신고해야 해요', '회사 마감일 놓치면 5월에 홈택스에서 내가 직접 신고!']
+            ], 'bad');
+        } }
+      ], '#B91C1C', 0);
+    }
+  });
+
+  /* ========== 9) 폴더 0 · 영수증 열리기 전 꼭 체크!! (풀폭 배너) ========== */
+  var RECEIPT_CHK = [
+    ['월세 (집주인 계좌로 보낸 것)', '주민등록등본 + 계약서 사본 + 이체내역 — 낼 세금 직접 깎기 15~17%', '월세 50만원×12개월=600만원 → 5,500만 이하면 17% = 102만원!'],
+    ['안경·콘택트렌즈', '시력 보정용 영수증 — 1명당 1년 50만원 (선글라스 X)', '35만원짜리 안경 샀으면 35만원 인정 (연 50만원 한도)'],
+    ['기부금 (종이 영수증)', '교회·단체 기부금영수증 — 인터넷 발급(전자)만 자동으로 떠요', '교회에 1년 100만원 기부 → 15% = 15만원 환급!'],
+    ['취학 전·초2 이하 예능·체육 학원비', '학원에서 받은 납입증명서 — 9세 미만 또는 초2 이하', '태권도 월 15만원(연 180만원) → 15% = 27만원!'],
+    ['교복 구입비 (중·고)', '판매처 영수증 — 1명당 50만원 (300만원 한도 안)', '교복 40만원 샀으면 40만원 인정 (50만원 한도)'],
+    ['현장체험학습비 (초·중·고)', '학교 납입 증명 — 1명당 30만원 (300만원 한도 안)', '현장체험학습 20만원 → 20만원 인정 (30만원 한도)'],
+    ['해외 학비·보청기·처방 의료기기', '납입 증명 · 처방전 + 영수증', '보청기 100만원 샀으면 100만원 그대로 인정 (한도 없음)'],
+    ['안 뜨는 병원비', '1/15~17 홈택스 「조회되지 않는 의료비 신고센터」에서 신고', '동네 치과 15만원이 안 뜨면 1/15~17에 신고!']
+  ];
+  addFolder({
+    id: 'banner', name: '영수증 열리기 전 꼭 체크!!', short: '놓치면 5월에 내가 직접 신고해요',
+    steps: '12/31 챙길 것 → 1/15 영수증 → 회사 제출 → 2~3월 환급',
+    intro: '1/15에 나라가 모아둔 영수증(홈택스 간소화)이 열려요 — 그 전에 꼭 챙길 것!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.banner, [
+        { label: '타임라인', render: function (h) {
+          h.innerHTML = tldrHTML('12/31 챙길 것 → 1/15 영수증 → 회사 제출 → 2~3월 급여날 환급!') +
+            timelineSvg() +
+            rules([
+              ['12/31(목)까지 — 오늘부터 이틀!', '연금저축·IRP 넣기(900만원) · 고향사랑기부 · 기부금 · 보장성 보험료 · <b>혼인신고</b> · 카드 결제 정리', '연금 100만원을 12/31에 넣어도 2026년 — 1/2에 넣으면 2027년 몫!'],
+              ['1/15(금) — 나라가 모아둔 영수증(간소화) 열림 (46종)', '홈택스·손택스에서 보기·내려받기. 1/15~17엔 <b>「안 뜨는 병원비 신고센터」</b>도 열려요', '1/15에 홈택스에 들어가면 카드·병원·보험 내역이 자동으로 떠 있어요'],
+              ['1월 말~2월 초 — 회사에 내기', '공제신고서(신청서) + 영수증. 회사가 한꺼번에 받기 <b>동의는 1/19(화)</b>까지, <b>회사 명단 등록은 1/14(목)</b>까지', '공제신고서에 「월세 600만원」 적어 내면 102만원(5,500만 이하 17%) 돌려받아요!'],
+              ['2~3월 급여날 — 돌려받기 / 더 내기', '보통 2월 월급에서 정산해요. 회사는 3/10까지 월급 기록을 내고, 4/9이 환급 법정 기한', '환급 30만원이면 2월 월급날 30만원이 더 들어와요!']
+            ]) +
+            callout('<b>회사가 한꺼번에 받기</b>: 회사 명단 등록 1/14 → 나·가족 동의 1/19 → 국세청이 회사로 1/20~22 자료 전송 → 동의하면 PDF 안 내도 돼요');
+        } },
+        { label: '자동으로 안 잡히는 영수증', render: function (h) {
+          h.innerHTML = tldrHTML('나라가 모아준 영수증은 46종뿐 — 나머지는 내가 챙겨요!') +
+            '<p class="lead">나라가 <b>안 모아줄 수도 있는</b> 영수증만 모았어요. 누르면 체크돼요.</p>';
+          checkList(h, 'receipt', RECEIPT_CHK, '자동으로 안 잡히는 영수증 다 챙겼어요! 🧾');
+        } },
+        { label: '5월로 넘어가면', render: function (h) {
+          h.innerHTML = tldrHTML('1월에 놓치면 5월에 직접 신고해야 해요!') +
+            rules([
+              ['회사가 연말정산을 안 했으면', '중간에 그만뒀거나 이직해서 회사가 정산 안 했거나 회사가 없다면 — <b>2027년 5월 1일~31일 홈택스에서 직접 신고 (종합소득세)</b>', '중간에 그만둬서 회사가 정산 안 했으면 5월에 홈택스에서 내가 직접 신고!'],
+              ['5월에도 공제는 받을 수 있어요', '5월 신고 때도 홈택스에서 나라가 모아둔 영수증을 봐서 병원비·학원비·기부금·연금·카드 공제를 신청해요', '5월 신고 때도 월세 600만원·병원비 500만원 공제를 그대로 신청!'],
+              ['너무 많이 공제받았으면 5월에 정정', '5월 신고 기간에 고치면 벌금을 줄여요. 신고 뒤에 고치면 <b>본세 10% + 늦게 낸 벌금</b>', '10만원을 더 받았으면 5월에 고치면 벌금이 줄고, 신고 뒤엔 10%(1만원) + 늦게 낸 벌금!'],
+              ['물어볼 곳', '국세상담센터 <b>126</b> · 홈택스·손택스 「연말정산 간소화」(나라가 모아둔 영수증)']
+            ]) +
+            callout('연말정산 뒤에 받은 <b>보험금·병원비 환급금</b>도 빼야 해요 — 5월에 고쳐 신고하면 벌금 X', 'warn');
+        } }
+      ], '#991B1B', 0);
+    }
+  });
+
+  /* ========== 10) 폴더 1 · 일정 · 준비 ========== */
+  addFolder({
+    id: 'schedule', name: '일정 · 준비', short: '12/31 → 1/15 → 제출 → 환급',
+    intro: '12/31 마감 → 1/15 영수증 → 회사 제출 → 2~3월 정산 — 네 단계면 끝!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.schedule, [
+        { label: '4단계 흐름', render: function (h) {
+          h.innerHTML = tldrHTML('12/31 챙길 것 → 1/15 영수증 → 회사 제출 → 2~3월 급여 정산') +
+            flow4Svg(['12/31', '1/15(금)', '1월 말~2월', '2~3월'], ['챙길 것', '영수증 열림', '회사 제출', '급여 정산']) +
+            rules([
+              ['① 12/31(목)까지 — 오늘부터 이틀', '연금저축·IRP 넣기(900만원), 고향사랑기부, 기부, 보장성 보험료, <b>혼인신고</b>, 카드 결제 수단 정리', '12/31에 연금 900만원 넣으면 16.5% = 148.5만원 환급! (1/2에 넣으면 2027년 몫)'],
+              ['② 1/15(금) — 나라가 모아둔 영수증 열림', '홈택스·손택스에서 공제 영수증 <b>46종</b> 보기·내려받기. 첫날 자료는 최종이 아닐 수 있어요 (고친 자료는 1/20 이후 반영)', '1/15에 홈택스 열면 카드·병원비 46종이 자동으로 떠 있어요'],
+              ['③ 1월 말~2월 초 — 회사에 내기', '공제신고서 + 영수증. 회사가 한꺼번에 받기 동의(1/19까지)했으면 PDF는 안 내도 돼요', '1/19까지 동의하면 회사가 1/20~22에 자료를 몽땅 받아요'],
+              ['④ 2~3월 급여날 — 정산', '돌려받거나 더 내요. 회사는 3/10까지 월급 기록 제출, 4/9이 환급금 주는 법정 기한', '환급 50만원이면 2월 월급날 50만원이 더 들어와요!']
+            ]) +
+            callout('회사가 한꺼번에 받기: 회사 명단 등록 <b>1/14(목)</b> → 나·가족 동의 <b>1/19(화)</b> → 국세청이 회사로 <b>1/20~22</b> 자료 전송');
+        } },
+        { label: '회사 제출 서류', render: function (h) {
+          h.innerHTML = tldrHTML('신고서 + 안 잡히는 영수증만 챙겨 가면 끝!') +
+            rules([
+              ['공제신고서 — 기본', '회사 양식(홈택스 자동작성 가능). 내 정보·내가 먹여 살리는 가족·받을 공제 체크', '「배우자·자녀 올림」 체크하고 월세 600만원 적어 내면 끝!'],
+              ['나라가 모아둔 영수증 — 회사가 한꺼번에 받기 했다면 끝', '동의 안 했으면 홈택스에서 공제자료 PDF를 내려받아 내기', '동의 안 했으면 1/15에 받은 PDF를 회사에 내요'],
+              ['월세 — 주민등록등본 + 계약서 사본 + 계좌이체 내역', '계약서 주소와 주민등록 주소가 같아야 해요!', '계약서 주소와 주민등록 주소가 다르면 102만원 환급이 0원!'],
+              ['전세·집 대출 — 등본 + 계약서 + 증명서', '전세금 빌린 대출·집 살 때 빌린 대출 이자 증명서 (홈택스에서 조회 가능)', '전세대출 이자 500만원 갚았으면 40% = 200만원 소득공제!'],
+              ['안경·학원·교복·기부금 — 영수증', '안경: 쓰는 사람 이름 + 시력보정용 확인 / 학원·교복: 납입증명서 / 기부: 기부금영수증', '안경 35만원·교복 30만원·학원비 연 180만원 영수증 챙기기!'],
+              ['병원비 — 난임·미숙아 진단서', '난임시술비 30% · 미숙아 20%는 병원 진단서를 따로', '난임시술비 300만원이면 30% = 90만원 깎아줘요!'],
+              ['같이 사는 가족 — 자료 보기 동의', '가족이 홈택스에서 자료제공 동의해야 영수증에 떠요', '배우자가 동의 안 하면 배우자 병원비가 0원으로 떠요!']
+            ]) +
+            callout('회사마다 내는 날이 달라요 — <b>회사 공지 확인!</b>', 'warn');
+        } },
+        { label: '자동으로 뜨는 것 / 내가 챙길 것', render: function (h) {
+          h.innerHTML = tldrHTML('자동으로 뜨는 것 / 내가 챙겨야 하는 것 — 두 칸만 보면 돼요!') +
+            oxTwo(
+              { title: '❌ 자동으로 안 떠요', sub: '내가 챙겨서 내야 해요', items: [
+                '🏠 일반 월세', '👓 안경·렌즈', '🦻 보청기', '🧾 종이 기부금', '🎨 취학 전·예체능 학원', '👕 교복', '🚌 체험학습비', '🌏 해외 학원비', '🩺 처방 의료기기'
+              ] },
+              { title: '✅ 자동으로 떠요', sub: '1/15 홈택스에서 조회', items: [
+                '💳 카드·현금영수증', '🏥 병원·약국비', '🤱 산후조리원', '🛡️ 보장성 보험료', '💰 연금저축·IRP', '🏦 주택청약', '🏠 전세·집 대출 이자', '🏢 공공임대 월세', '🎁 전자기부금·고향사랑'
+              ] }
+            ) +
+            callout('자동으로 떠도 <b>받을 조건은 내가 확인</b> — 선글라스·미용시술·돈 버는 가족은 빼야 해요', 'warn');
+        } },
+        { label: '날짜 총정리', render: function (h) {
+          h.innerHTML = tldrHTML('2026년에 번 돈 기준 — 날짜만 딱 정리!') +
+            rules([
+              ['12/31(목) — 올해 마감', '연금저축·IRP(900만) · 고향사랑기부 · 기부금 · 보장성 보험료 · <b>혼인신고</b>(50만 공제 마지막 해) · 2026년 출산·입양 신고 · 카드 결제 정리', '연금은 12/31까지 넣어야 2026년 — 1/2에 넣으면 2027년 몫!'],
+              ['1/14(목) — 회사 명단 등록 마감', '회사가 한꺼번에 받기를 쓰면 이날까지 내 명단을 등록해요', '회사가 1/14에 등록해야 직원이 1/19에 동의할 수 있어요'],
+              ['1/15(금) — 나라가 모아둔 영수증 열림', '공제 영수증 <b>46종</b> 보기·내려받기 (국민성장펀드 납입액 포함)', '1/15 첫날 자료는 최종이 아니라 1/20에 고쳐져요'],
+              ['1/15~17 — 안 뜨는 병원비 신고', '홈택스 → 연말정산간소화(나라가 모아둔 영수증) → 영수증발급처 자료제출 → 신고', '동네 치과 15만원이 안 뜨면 1/17까지 신고!'],
+              ['1/19(화) — 회사가 한꺼번에 받기 동의 마감', '나와 가족 동의. 동의하면 회사가 자료를 한 번에 받아요', '1/19에 동의해야 회사가 1/20~22에 자료를 받아요'],
+              ['1/20~22 — 국세청 → 회사 자료 전송', '고치거나 추가된 자료도 1/20 이후에 보여요', '고친 영수증도 1/20 이후에 떠요!'],
+              ['1월 말~2월 초 — 회사에 내기', '공제신고서 + 영수증 (회사 공지 확인)', '회사마다 내는 날이 달라요 — 공지 확인!'],
+              ['3/10 — 회사가 월급 준 기록 제출', '회사가 근로소득 지급명세서를 국세청에 내요', '회사가 늦게 내면 1% 벌금 — 월급 3,000만원이면 30만원!'],
+              ['4/9 — 환급금 주는 법정 기한', '보통은 2~3월 급여날 받아요', '환급 30만원은 늦어도 4/9까지는 받아요!'],
+              ['5/1~31 — 1년 번 돈 한 번에 정산 (종합소득세)', '회사 연말정산을 놓쳤거나 고칠 사람', '5월에 직접 신고하면 환급 30만원도 받아요!']
+            ]);
+        } }
+      ], '#0F766E', 0);
+    }
+  });
+
+  /* ========== 11) 폴더 2 · 카드 황금비율 ========== */
+  function renderCardCalc(h) {
+    h.innerHTML = tldrHTML('문턱까지 신용카드 → 남은 건 체크카드!') +
+      '<div class="calc">' +
+        '<div class="calc-group">' +
+          '<label class="calc-label" for="cardSalary">내 연봉 (총급여)</label>' +
+          '<div class="num-wrap"><input class="num-in" id="cardSalary" type="text" inputmode="numeric" autocomplete="off" value="5,000" aria-label="총급여 만원"><span class="num-u">만원</span></div>' +
+        '</div>' +
+        '<div class="calc-group">' +
+          '<div class="calc-label">자녀 수 (2026년부터 자녀만큼 한도 ↑)</div>' +
+          '<div class="opt-grid n3" id="cardKids">' +
+            '<button type="button" class="opt" data-k="0" aria-pressed="true">없음</button>' +
+            '<button type="button" class="opt" data-k="1" aria-pressed="false">1명</button>' +
+            '<button type="button" class="opt" data-k="2" aria-pressed="false">2명 이상</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="calc-out" id="cardOut" aria-live="polite"></div>' +
+      '</div>' +
+      '<p class="fine">총급여 = 연봉에서 세금 안 떼는 돈(식대 등, 비과세)을 뺀 돈. 7,000만원이 넘으면 기본한도 250만원 · 추가한도 200만원</p>';
+    var salaryIn = $('#cardSalary', h);
+    var kidsWrap = $('#cardKids', h);
+    var out = $('#cardOut', h);
+    var kids = 0;
+    function draw() {
+      var val = Number(digitsOnly(salaryIn.value)) || 0;
+      if (!val) {
+        out.innerHTML = '<span class="calc-out-k">25% 문턱</span><span class="calc-out-v sm">—</span><span class="calc-out-r">연봉을 입력하면 3초에 계산해요</span>';
+        return;
+      }
+      var th = val * 0.25;
+      var over70 = val > 7000;
+      var base = over70 ? [250, 275, 300][kids] : [300, 350, 400][kids];
+      var add = over70 ? 200 : 300;
+      var addTxt = over70 ? '전통시장 + 대중교통' : '전통시장 + 대중교통 + 문화체육';
+      out.innerHTML =
+        '<span class="calc-out-k">25% 문턱 — 여기까지는 공제 0원</span>' +
+        '<span class="calc-out-v">' + fmtManDec(th) + '</span>' +
+        '<span class="calc-out-r">총급여 ' + fmtComma(val) + '만원 → 이 금액을 <b>넘게</b> 써야 세금 매길 돈 줄이기(소득공제) 시작!</span>' +
+        '<ul class="calc-out-e">' +
+          '<li>① 문턱까지: <b>신용카드 15%</b> — 할인·포인트 먼저</li>' +
+          '<li>② 문턱 넘는 돈: <b>체크카드·현금영수증 30%</b></li>' +
+          '<li>③ 전통시장·대중교통: <b>40%</b>' + (over70 ? '' : ' · 문화체육 <b>30%</b>') + '</li>' +
+          '<li>내 기본한도: <b>' + base + '만원</b> (' + (kids ? '자녀 ' + (kids === 1 ? '1명' : '2명 이상') : '자녀 없음') + ')</li>' +
+          '<li>추가한도: <b>' + add + '만원</b> (' + addTxt + ')</li>' +
+        '</ul>';
+    }
+    salaryIn.addEventListener('input', function () {
+      var d = digitsOnly(salaryIn.value).slice(0, 6);
+      if (d) salaryIn.value = fmtComma(Number(d));
+      draw();
+    });
+    kidsWrap.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.opt') : null;
+      if (!b) return;
+      kids = Number(b.getAttribute('data-k')) || 0;
+      $all('.opt', kidsWrap).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      draw();
+    });
+    draw();
+  }
+  addFolder({
+    id: 'card', name: '카드 황금비율', short: '25% 넘긴 뒤 체크카드!',
+    intro: '연봉 25% 문턱 → 신용카드로 채우고 → 넘는 돈은 체크카드·현금영수증!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.card, [
+        { label: '3초 계산기', render: function (h) {
+          renderCardCalc(h);
+        } },
+        { label: '비율 비교', render: function (h) {
+          var rows = [
+            ['💳 신용카드', '15%', '국내 결제 · 문턱 25%까지는 여기서 채우기'],
+            ['🏧 체크·현금영수증', '30%', '체크·선불카드·지역화폐 포함 · 문턱 넘는 돈은 여기서'],
+            ['🏪 전통시장', '40%', '결제 수단 상관없이'],
+            ['🚌 대중교통', '40%', '버스·지하철·KTX·SRT (택시·비행기 X)'],
+            ['🎬 문화체육', '30%', '책·공연·영화·박물관·미술관·수영장·헬스장 — 총급여 7,000만원 이하만']
+          ];
+          h.innerHTML = tldrHTML('신용 15% · 체크 30% · 전통시장·대중교통 40%!') +
+            '<table class="tbl"><thead><tr><th>결제 · 쓰는 곳</th><th class="ta-r">돌려받는 비율</th></tr></thead><tbody>' +
+              rows.map(function (r) {
+                return '<tr><td><div class="t-main">' + r[0] + '</div><div class="t-sub">' + r[2] + '</div></td><td class="ta-r"><span class="t-amt">' + r[1] + '</span></td></tr>';
+              }).join('') +
+            '</tbody></table>' +
+            callout('문화체육은 <b>등록 가게</b>만 — 헬스장·수영장 강습비를 섞어 결제하면 <b>50%만</b> 시설이용료로 인정') +
+            exLine('문턱(총급여 25%)을 넘긴 돈 100만원을 신용으로 쓰면 15만원, 체크로 쓰면 30만원 소득공제!') +
+            callout('같은 돈이라도 <b>해외 결제·면세점·상품권</b>은 사용액에서 빠져요 → 「되는 것 / 안 되는 것」 폴더에서 확인', 'warn');
+        } },
+        { label: '한도', render: function (h) {
+          h.innerHTML = tldrHTML('2026년부터 자녀 수만큼 기본한도가 커져요!') +
+            tiles([
+              ['기본한도 · 7,000만 이하', '300만원', '자녀 1명 350 · 2명 이상 400만원'],
+              ['기본한도 · 7,000만 초과', '250만원', '자녀 1명 275 · 2명 이상 300만원'],
+              ['추가한도 · 7,000만 이하', '300만원', '전통시장 + 대중교통 + 문화체육'],
+              ['추가한도 · 7,000만 초과', '200만원', '전통시장 + 대중교통만 (문화체육 X)']
+            ]) +
+            rules([
+              ['얼마 돌려받나', '(<b>총급여 25%를 넘겨 쓴 돈</b> × 비율) — 한도까지만. 추가한도는 기본한도를 다 채운 뒤 남는 돈에서', '총급여 5,000만원이면 문턱 1,250만원 — 1,800만원 쓰면 (1,800−1,250)×15% = 82.5만원!'],
+              ['자녀 요건', '20세 이하 자녀·손주 — 1년 소득 100만원(월급만 있으면 총급여 500만원) 이하, 다른 사람이 이미 올리면 X', '자녀가 알바(월급)로 1년 400만원 벌면 OK, 600만원 벌면 X!'],
+              ['쓰는 날 기준', '2028년 12월 31일까지 쓴 돈', '2026년 12월 31일에 긁은 카드값까지 2026년 공제!']
+            ]) +
+            callout('2027년에 쓴 돈부터는 <b>대중교통 40%가 없어지고</b> 추가한도도 200/100만원으로 줄어요 — 2026년에 쓴 돈은 지금 그대로!', 'warn');
+        } },
+        { label: '황금비율 예시', render: function (h) {
+          h.innerHTML = tldrHTML('같은 1,800만원, 쓰는 순서만 바꿔도 공제 2배!') +
+            tiles([
+              ['전액 신용카드', '82.5만원', '총급여 5,000만 · (1,800 − 1,250) × 15%'],
+              ['1,250만 신용 + 550만 체크', '165만원', '문턱 채우고 초과분 550만 × 30%']
+            ]) +
+            rules([
+              ['① 연초~문턱까지 = 신용카드', '문턱(총급여 25%) 이하는 비율이 0% — 할인·포인트가 큰 신용카드로', '총급여 5,000만원이면 1,250만원까지는 신용카드로 채워요'],
+              ['② 문턱을 넘는 순간부터 = 체크카드·현금영수증', '비율이 2배(30%) — 총급여 5,000만원이면 1년 1,250만원 넘는 돈부터', '1,250만원을 넘는 550만원을 체크로 쓰면 165만원 소득공제!'],
+              ['③ 전통시장·대중교통 = 40%', '결제 수단 상관없이 40% — 문화체육은 30% (7,000만원 이하)', '문턱을 넘긴 대중교통 100만원이면 40만원 소득공제 — 체크카드 30만원보다 10만원 더!']
+            ]) +
+            callout('내 문턱 금액은 위 <b>3초 계산기</b>에 연봉만 넣으면 바로 나와요');
+        } }
+      ], '#1D4ED8', 0);
+    }
+  });
+
+  /* ========== 12) 폴더 3 · 되는 것 / 안 되는 것 ========== */
+  addFolder({
+    id: 'ox', name: '되는 것 / 안 되는 것', short: '세금에서 빼주는 돈 / 안 빼주는 돈',
+    intro: '빨강 ❌는 공제 안 되는 돈, 초록 ✅는 공제되는 돈!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.ox, [
+        { label: '카드로 쓴 돈', render: function (h) {
+          h.innerHTML = tldrHTML('카드로 써도 공제 안 되는 돈 vs 되는 돈!') +
+            oxTwo(
+              { title: '❌ 안 되는 돈', sub: '카드로 써도 세금에서 안 빠져요', items: [
+                '🧾 세금 (국세·지방세)', '💡 전기·수도·가스', '📱 통신·인터넷', '🏢 아파트 관리비', '🏥 4대 보험료', '🛡️ 보험료 (생명·손해·자차)', '✈️ 해외결제', '🚗 신차 구입', '🎫 상품권 구입', '🏫 학교 공납금·보육료', '🚙 렌터카·리스', '🛣️ 도로통행료', '🛍️ 면세점'
+              ] },
+              { title: '✅ 되는 돈', sub: '총급여 25% 넘는 순간부터 세금에서 빠져요', items: [
+                '🛒 마트·편의점', '🍚 외식·카페', '⛽ 주유', '🚌 대중교통', '🏪 전통시장', '💊 병원·약국', '🎨 학원 (취학전·초1·2 예능)', '📚 도서·공연·영화', '🖼️ 박물관·미술관', '💪 헬스장·수영장', '🏨 여행·숙박', '💇 미용실', '🚗 중고차 10%'
+              ] }
+            ) +
+            callout('같은 돈이라도 카드 공제(❌) 대신 <b>낼 세금 직접 깎기(✅)</b>로 받는 게 나아요 — 보험료·학원비·월세·기부금') +
+            exLine('휴대폰 요금 월 7만원(연 84만원)은 카드로 내도 공제 0원!');
+        } },
+        { label: '낸 돈 (병원비·학원비 등)', render: function (h) {
+          h.innerHTML = tldrHTML('낸 돈 중 세금에서 바로 빼주는 것!') +
+            oxTwo(
+              { title: '❌ 안 되는 돈', sub: '내도 세금에서 안 빠져요', items: [
+                '💉 미용·성형', '🌿 보약·건강기능식품', '🌏 해외 병원', '🛏️ 간병비', '🕶️ 선글라스', '👓 도수 없는 렌즈', '🎒 초3~ 학원비', '🏫 초등 교과 학원', '📄 방문 학습지', '🏢 문화센터', '🎓 자녀 대학원비', '👵 부모님 학원비', '🤰 산후도우미'
+              ] },
+              { title: '✅ 되는 돈', sub: '세금에서 바로 빼줘요', items: [
+                '🏥 병원·약국비', '👓 안경·렌즈 (50만)', '🤱 산후조리원 (200만)', '💝 기부금', '🎓 교육비 (등록금)', '🏠 월세', '💰 연금저축·IRP', '🛡️ 보장성 보험료', '👕 교복 (50만)', '🚌 현장체험학습 (30만)', '🦻 보청기', '🧾 난임시술비 (30%)', '🦷 임플란트·틀니'
+              ] }
+            ) +
+            callout('단, <b>총급여 3% 넘는 만큼</b>만(병원비) · <b>보험금 받은 만큼 빼기</b> · 한도는 따로 확인!', 'warn') +
+            exLine('병원비 100만원 중 보험금 80만원 받았으면 20만원만 인정!');
+        } },
+        { label: '헷갈리는 5쌍', render: function (h) {
+          h.innerHTML = tldrHTML('비슷해 보여도 O/X가 갈리는 5쌍!') +
+            rules([
+              ['신차 🚗 X / 중고차 🚗 O (10%)', '중고차를 카드로 사면 산 금액의 <b>10%</b>만 사용액에 포함 (2,000만원 → 200만원)', '중고차 2,000만원을 카드로 사면 사용액엔 10% = 200만원만 잡혀요!'],
+              ['상품권 🎫 X / 상품권 쓰고 현금영수증 O', '상품권 사는 건 X — 상품권으로 결제하고 <b>현금영수증</b>을 받으면 그 돈은 O', '10만원 상품권을 사면 X — 그 상품권으로 사고 현금영수증 받으면 O!'],
+              ['책·공연·영화 — 등록된 가게만 O', '도서·공연·영화·박물관·미술관·헬스장·수영장은 <b>문화비 등록 가게</b>인지 결제 전에 확인', '문턱을 넘긴 영화 2만원 두 장(4만원)이면 30% = 1만 2,000원 소득공제!'],
+              ['월세 — 세액공제 받으면 카드 사용액 X', '월세 세액공제 받은 금액은 카드 사용액에서 빠져요 — 현금영수증 소득공제와 중복 X', '월세 600만원으로 102만원(17%) 받으면 그 600만원은 카드 공제에서 빠져요'],
+              ['해외 결제·면세점 X', '해외 가게·직구·면세점·기내 판매는 사용액에서 빠져요', '100만원어치 면세점 쇼핑은 카드 공제 0원!']
+            ]);
+        } }
+      ], '#6D28D9', 0);
+    }
+  });
+
+  /* ========== 13) 폴더 4 · 내가 먹여 살리는 가족 ========== */
+  addFolder({
+    id: 'family', name: '내가 먹여 살리는 가족', short: '부모님·배우자·자녀 올리기',
+    intro: '나이 · 소득 둘 다 맞아야 해요 — 한 사람을 둘이 올리면 안 돼요!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.family, [
+        { label: '부모님', render: function (h) {
+          h.innerHTML = tldrHTML('만 60세 이상(1966.12.31 이전 출생) + 1년 소득 100만원 이하!') +
+            rules([
+              ['나이 — 60세 이상', '1966.12.31 이전 출생. 배우자의 부모님(시아버지·장인어른 등)도 OK', '1966년생 아버지면 올해 60세 → 공제 OK!'],
+              ['소득 — 1년 소득 100만원 이하', '월급만 있으면 <b>1년 500만원</b> 이하. 연금·사업소득·집 팔아 번 돈도 다 합쳐서', '아버지 연금이 1년 80만원이면 OK, 150만원이면 X!'],
+              ['장애인은 나이 제한 없음', '장애인 등록이면 60세가 안 됐어도 O', '50세 장애인 부모님도 등록증이 있으면 나이 제한 없이 OK!'],
+              ['70세 이상이면 +100만원 더', '1명당 150만원에 70세 이상 100만원 더', '75세 어머니는 150만원 + 100만원 = 250만원!'],
+              ['따로 살아도 생계를 같이하면 O', '집이 좁아 따로 살아도 실제로 부양하면 받을 수 있어요', '주소가 달라도 용돈·병원비를 대 주면 부모님 공제 OK!'],
+              ['아버지가 배우자로 올리면 X', '어머니는 아버지의 배우자 — 형제·자녀가 또 올리면 중복!', '아버지가 어머니를 올리면 나는 어머니를 또 못 올려요!']
+            ]) +
+            callout('1년 소득 100만원이 넘는 부모님 — 기본공제·보험료·학원비·기부금·카드 X (<b>병원비만 O</b>)', 'warn');
+        } },
+        { label: '배우자', render: function (h) {
+          h.innerHTML = tldrHTML('1년 소득 100만원 이하(월급만 있으면 500만원 이하)면 O!') +
+            rules([
+              ['소득 — 1년 소득 100만원 이하', '월급만 있으면 1년 500만원 이하. 연금·사업·집 팔아 번 돈 다 합쳐서', '배우자가 월급 300만원 벌면(500만 이하) 합쳐서 OK!'],
+              ['맞벌이 — 소득 있으면 X', '배우자 소득이 기준을 넘으면 X. 단, 자녀는 한 명만 올려요(중복 X)', '배우자 연봉 4,000만원이면 못 올려요 — 자녀만 한 명!'],
+              ['1명당 150만원', '나·배우자·내가 먹여 살리는 가족 1명당 1년 150만원', '배우자 1명 올리면 150만원을 소득에서 빼줘요!'],
+              ['2027년에 번 돈부터 소득 기준 완화', '1년 소득 <b>300만원</b>(월급만 있으면 750만원) — 2026년에 번 돈은 아직 100만원/500만원!', '2027년엔 배우자 월급 600만원(750만 이하)까지 OK!']
+            ]) +
+            callout('배우자 이름·주민번호로 나라가 모아둔 영수증을 보려면 <b>자료 보기 동의</b>가 필요해요');
+        } },
+        { label: '자녀', render: function (h) {
+          h.innerHTML = tldrHTML('만 20세 이하(2006.1.1 이후 출생) + 1년 소득 100만원 이하!') +
+            rules([
+              ['나이 — 20세 이하', '20세가 되는 날과 그 전까지. 장애인은 나이 제한 없음', '2005년생은 20세가 넘어 2026년엔 못 올려요 (2006년생부터 OK!)'],
+              ['소득 — 1년 소득 100만원 이하', '월급만 있으면 1년 500만원 이하', '아들 알바 1년 300만원이면 월급만 있어서 OK!'],
+              ['자녀 있으면 세금 깎아줘요 — 2026년은 9세 이상', '1명 25만 · 2명 55만 · 3명 이상 95만원 (55만 + 40만×1). <b>2017년생은 제외</b>', '9세 이상 자녀 1명이면 25만원, 2명이면 55만원 세금에서 빼줘요!'],
+              ['출산·입양 세액공제 — 올해가 마지막', '첫째 30만 · 둘째 50만 · 셋째 70만원 — 2026년 출산·입양 신고분까지 (2027년 폐지)', '2026년에 첫째를 낳으면 30만원 세금에서 빼줘요!'],
+              ['혼인 세액공제 50만원 — 12/31까지', '2024~2026년 혼인신고, 생애 1번, 각자 50만원(부부 최대 100만원) — 올해가 마지막!', '2026년에 혼인신고한 부부는 각 50만원 = 둘이 100만원!'],
+              ['학원비·등록금은 소득요건 없음 (2026년~)', '자녀가 알바로 100만원 넘게 벌어도 부모가 <b>학원비·등록금 세액공제</b> O (기본공제는 소득요건 그대로)', '자녀가 알바 300만원 벌어도 부모가 학원비 15% 공제 OK!']
+            ]) +
+            callout('<b>2026년에 번 돈 기준</b>: 자녀세액공제 9세 이상(2017년생 제외) · 출산·입양 세액공제 마지막 해 · 혼인신고는 12/31까지!', 'warn');
+        } },
+        { label: '형제자매', render: function (h) {
+          h.innerHTML = tldrHTML('20세 이하 또는 60세 이상 + 1년 소득 100만원 이하!') +
+            rules([
+              ['나이 — 20세 이하 또는 60세 이상', '어린 동생 또는 60세 넘은 형제자매', '19살 동생, 65세 형님 둘 다 올릴 수 있어요!'],
+              ['소득 — 1년 소득 100만원 이하', '월급만 있으면 1년 500만원 이하', '동생이 알바로 1년 200만원 벌면(월급만 500만 이하) OK!'],
+              ['같이 살면서 먹여 살려야 O', '주민등록상 같이 사는 가족이고 실제로 생계를 같이해야', '같이 살고 동생 밥·옷값을 내가 대면 올릴 수 있어요!'],
+              ['형제자매의 배우자(형수·제수)는 X', '기본공제 대상에 들어가지 않아요', '형수는 내 형제가 아니라 기본공제 X!'],
+              ['장애인은 나이 제한 없음', '장애인 등록이면 나이와 상관없이 O', '40세 장애인 동생도 나이 제한 없이 OK!']
+            ]);
+        } },
+        { label: '소득 · 나이 기준', render: function (h) {
+          h.innerHTML = tldrHTML('소득 100만원 · 월급만 있으면 500만원 · 나이 OK!') +
+            tiles([
+              ['1명당 빼주는 돈 (기본공제)', '150만원', '나 포함 · 12/31 기준'],
+              ['소득 기준', '100만원', '월급만 있으면 1년 500만원'],
+              ['부모님 나이', '60세 이상', '1966.12.31 이전 출생'],
+              ['자녀 나이', '20세 이하', '2006.1.1 이후 출생']
+            ]) +
+            rules([
+              ['판정 기준일 — 12월 31일', '12월 31일 그날 기준. 올해 안에 기준 나이가 되는 날이 있으면 OK', '12월 31일에 올린 가족이 기준 — 1월 1일 아님!'],
+              ['소득 100만원은 어떻게?', '월급에서 공제를 뺀 돈 + 사업·기타·집 팔아 번 돈·퇴직·연금소득 다 합쳐서. 하루 일당(일용근로)만 있으면 O', '월급 400만원만 있으면 OK, 연금 80만원이 따로 있으면 합이 480만원이라 X!'],
+              ['소득이 넘는 가족은', '기본공제·보험료·학원비·기부금·카드 사용액 모두 X — <b>병원비만</b> 세액공제 가능', '부모님이 연금 500만원 받으면 병원비만 공제받아요!'],
+              ['명단에선 Y로 표시', '나라가 모아둔 영수증 명단에 소득이 넘는 가족은 <b>Y</b> — 체크할 때 한 번 더 확인', '명단에 Y가 뜬 사람은 올리지 마세요 — 나중에 토해내요!'],
+              ['추가로 더 빼주는 것', '70세 이상 +100만원 · 장애인 +200만원 · 한부모 +100만원 · 부녀자 +50만원 (총급여 3,000만원 이하)', '70세 어머니 150만 + 100만 = 250만원, 장애인은 +200만원!']
+            ]) +
+            callout('2027년에 번 돈부터 소득 기준 <b>300만원(월급만 있으면 750만원)</b> — 2026년에 번 돈은 아직 <b>100만원(500만원)</b>!', 'warn');
+        } },
+        { label: '둘 다 올리기 X', render: function (h) {
+          h.innerHTML = tldrHTML('한 사람은 한 명만 — 둘 다 올리면 벌금!') +
+            ynNo([
+              ['맞벌이 부부가 자녀를 각자 올리기', '한 명만! 1순위 배우자 → 2순위 작년에 올린 사람 → 3순위 소득이 많은 사람', '남편이 올린 자녀를 아내도 올리면 아내 몫 150만원 공제가 취소돼요!'],
+              ['형제가 부모님을 각자 올리기', '부모님은 한 사람만 — 아버지가 어머니를 아내로 올리고 있으면 자녀는 X', '형이 올린 아버지를 나도 올리면 150만원 + 가산세를 토해내요!'],
+              ['소득 100만원 넘는 가족 올리기', '기본공제·보험료·학원비·기부금·카드 사용액 모두 X (병원비만 O)', '월급 800만원 버는 배우자의 기본공제 150만원은 0원!'],
+              ['작년 자료 그대로 불러오기', '사망·이혼·취업·20세 넘음 확인 — 명단에 Y로 표시된 사람 보기', '작년에 올린 자녀가 올해 21세가 됐으면 빼야 해요!'],
+              ['너무 많이 받았는데 그냥 두기', '5월 종합소득세 신고 기간에 정정 — 신고 뒤 고치면 벌금', '10만원 과다 공제는 5월에 고치면 벌금이 줄어요 (그냥 두면 나중에 더!)']
+            ], '절대 금지 · 둘 다 X', '너무 많이 받으면 5월에 토해내요') +
+            callout('중복으로 너무 많이 받은 걸 5월에 고쳐도 <b>본세 10% + 늦게 낸 벌금</b>이 붙을 수 있어요', 'warn');
+        } }
+      ], '#B45309', 0);
+    }
+  });
+
+  /* ========== 14) 폴더 5 · 월세 · 주거 ========== */
+  addFolder({
+    id: 'rent', name: '월세 · 주거', short: '월세 15% · 전세·집 대출 · 청약',
+    intro: '월세는 세금에서 15~17% 빼주고, 전세·집 대출·청약은 소득에서 40% 빼줘요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.rent, [
+        { label: '월세 돌려받기', render: function (h) {
+          h.innerHTML = tldrHTML('2026년에 낸 월세 — 15%, 총급여 5,500만 이하면 17%!') +
+            tiles([
+              ['돌려받는 비율', '15%', '총급여 5,500만원 이하 17%'],
+              ['1년 한도 (2026년 낸 월세)', '1,000만원', '2027년 낸 월세부터 1,400만원'],
+              ['최대 돌려받는 돈', '150만원', '5,500만원 이하 170만원'],
+              ['대상 연봉', '8,000만원 이하', '1년 소득 7,000만원 넘으면 제외']
+            ]) +
+            rules([
+              ['누가 — 집 없는 세대주', '세대원도 가능(세대주가 청약·집 대출 공제를 안 받을 때). 세대에 집이 한 채라도 있으면 X', '세대에 집이 한 채라도 있으면 월세 102만원 환급이 0원!'],
+              ['어떤 집 — 85㎡ 이하 또는 기준시가 4억원 이하', '국민주택규모 전용면적. 자녀 3명 이상은 100㎡까지. 오피스텔·고시원도 O', '전용 84㎡ 아파트 OK — 90㎡에 기준시가 5억이면 X!'],
+              ['전입신고 필수', '계약서 주소 = 주민등록 주소. 실제로 살아야 O', '계약서 주소와 주민등록 주소가 다르면 환급 0원!'],
+              ['2026년 새로 — 주소 다른 맞벌이 부부 각자', '주말부부처럼 주소가 다른 무주택 맞벌이 — 각자 받기, 부부 합쳐 1,000만원 한도', '주말부부가 각 500만원 월세면 합쳐 1,000만원까지 공제!'],
+              ['내년부터 — 한도 1,400만원·청년 17%', '2027년 1월 1일 이후 내는 월세부터 (2026년에 낸 월세는 아직 1,000만원!)', '2027년에 월세 1,400만원 내면 최대 17% = 238만원!']
+            ]) +
+            callout('월세 세액공제 받으면 그 월세는 <b>카드로 쓴 돈 공제에서 빠져요</b> (중복 X)');
+        } },
+        { label: '월세 vs 현금영수증', render: function (h) {
+          h.innerHTML = tldrHTML('세금에서 빼주는 공제가 되면 그게 먼저!') +
+            tiles([
+              ['월세 세액공제', '15~17%', '세금에서 바로 뺌 — 최대 170만원. 집 없는 세대주·85㎡/4억 이하'],
+              ['현금영수증 공제', '30%', '총급여 25% 넘는 만큼만 소득에서 뺌']
+            ]) +
+            rules([
+              ['세액공제 못 받는 월세라면', '계약서 + 낸 증빙으로 홈택스에서 <b>월세 현금영수증</b> 발급 신청 → 카드 공제(30%)로', '월세 600만원을 현금영수증으로 받으면 문턱 넘는 돈에 30% = 최대 180만원 소득공제!'],
+              ['중복 X', '월세 세액공제 받은 금액은 카드 사용액에서 빠져요', '월세 600만원으로 세액공제 받으면 카드 공제에서 600만원 빠져요!'],
+              ['월세를 카드로 냈다면', '카드사가 국세청에 자료를 내서 나라가 모아둔 영수증에 뜰 수 있어요', '월세를 카드로 내면 카드 사용액으로 잡힐 수 있어요!'],
+              ['세액공제 못 받는 경우', '총급여 8,000만원 초과 · 세대에 집 있음 · 전입신고 주소 다름 · 실제로 안 살면', '총급여 9,000만원이면 월세 세액공제 X (8,000만 초과)!']
+            ]) +
+            callout('월세 세액공제는 <b>세금을 직접 깎아서</b> 보통 더 유리 — 단, 낼 세금이 적으면 한도까지 못 받아요', 'warn');
+        } },
+        { label: '주택청약', render: function (h) {
+          h.innerHTML = tldrHTML('1년 300만원 × 40% = 최대 120만원 세금 매길 돈 줄이기!') +
+            rules([
+              ['누가 — 총급여 7,000만원 이하 집 없는 세대주·배우자', '1년 동안 집이 없는 세대. 12/31 기준 세대주 또는 그 배우자', '총급여 6,000만원 무주택 세대주면 OK!'],
+              ['얼마 — 1년 납입 300만원의 40%', '최대 <b>120만원</b>. 12월에 몰아 넣어도 OK (12/31까지 입금)', '매달 25만원씩 12개월 = 300만원 → 40% = 120만원 소득공제!'],
+              ['서류 — 무주택확인서', '다음 해 2월 말까지 은행에 내기 + 납입증명서', '2월 말까지 무주택확인서를 은행에 안 내면 120만원 날아가요!'],
+              ['전세대출과 합쳐 한도 400만원', '청약 + 전세대출 합쳐 1년 400만원', '청약 120만원 + 전세대출 280만원 = 400만원 꽉 채우기!']
+            ]);
+        } },
+        { label: '전세·집 대출', render: function (h) {
+          h.innerHTML = tldrHTML('전세금 빌린 대출 40%(합쳐 400만원) · 집 살 때 빌린 대출 이자 600~2,000만원!') +
+            rules([
+              ['전세대출 — 집 없는 세대주, 85㎡ 이하', '갚은 원금+이자의 40%, 청약과 합쳐 1년 400만원. 입주·전입 3개월 안에 받은 대출, 집주인 계좌로 바로 입금', '전세대출 이자 500만원 갚았으면 40% = 200만원 소득공제!'],
+              ['집 살 때 빌린 대출 — 집 없거나 1주택 세대주', '살 때 기준시가 6억원 이하 (오피스텔 X). 세대에 2채 이상이면 X', '기준시가 5억 아파트 매수 대출 이자 2,000만원 → 최대 2,000만원 공제!'],
+              ['집 대출 한도 — 조건에 따라 4가지', '15년+ 고정금리 & 원금 나중 <b>2,000만원</b> / 하나만 <b>1,800만원</b> / 그 밖 15년+ 800만원 / 10년+ 고정 or 원금 나중 600만원', '15년 고정금리 대출 이자 1,500만원이면 1,800만원 한도 안이라 전액 공제!'],
+              ['세대주가 안 받으면 세대원도', '대출 받은 사람 = 집 주인 이름이어야 해요', '대출 명의가 남편이면 남편이 공제받아야 해요!']
+            ]) +
+            tiles([
+              ['15년+ 고정 & 원금 나중', '2,000만원', '이자상환액 한도'],
+              ['15년+ 고정 or 원금만', '1,800만원', '이자상환액 한도'],
+              ['15년+ 그 밖', '800만원', '이자상환액 한도'],
+              ['10년+ 고정 or 원금만', '600만원', '이자상환액 한도']
+            ]);
+        } },
+        { label: '필요 서류', render: function (h) {
+          h.innerHTML = tldrHTML('서류 3장이면 끝 — 미리 모아 두기!') +
+            rules([
+              ['월세 세액공제', '주민등록등본 · 계약서 사본 · 계좌이체 내역(무통장입금증) — 일반 집주인이면 나라가 모아둔 영수증에 안 떠요', '등본·계약서·이체내역 3장이면 102만원 돌려받아요!'],
+              ['주택청약', '무주택확인서(은행 제출) · 납입증명서', '무주택확인서 + 납입증명서 2장으로 120만원!'],
+              ['전세대출', '주택자금상환증명서 · 주민등록등본 · 계약서 사본 · 원금+이자 갚은 증빙', '이 증빙으로 이자 500만원의 40% = 200만원!'],
+              ['집 살 때 빌린 대출', '장기주택저당차입금 이자상환증명서 · 주민등록등본 · 등기부등본 등 집값 확인 서류', '이자상환증명서 + 등본 + 등기부등본 챙기기!'],
+              ['모두 공통', '영수증에 떠도 세대주·무주택·기준시가 등 조건은 내가 확인', '영수증에 떠도 조건이 안 맞으면 0원!']
+            ]);
+        } }
+      ], '#0E7490', 0);
+    }
+  });
+
+  /* ========== 15) 폴더 6 · 연금 · 기부 ========== */
+  function renderPensionCalc(h) {
+    h.innerHTML = tldrHTML('연금저축+IRP 900만원 → 최대 148만 5,000원!') +
+      '<div class="calc">' +
+        '<div class="calc-group">' +
+          '<label class="calc-label" for="penAmt">2026년에 넣은 연금저축 + IRP</label>' +
+          '<div class="num-wrap"><input class="num-in" id="penAmt" type="text" inputmode="numeric" autocomplete="off" value="900" aria-label="연금 납입액 만원"><span class="num-u">만원</span></div>' +
+        '</div>' +
+        '<div class="calc-group">' +
+          '<div class="calc-label">내 연봉 구간 (총급여)</div>' +
+          '<div class="opt-grid n2" id="penRate">' +
+            '<button type="button" class="opt" data-r="16.5" aria-pressed="true">5,500만원 이하 · 16.5%</button>' +
+            '<button type="button" class="opt" data-r="13.2" aria-pressed="false">5,500만원 초과 · 13.2%</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="calc-out" aria-live="polite">' +
+          '<span class="calc-out-k">낼 세금에서 깎아주는 돈 (지방세 포함)</span>' +
+          '<span class="calc-out-v sm" id="penOutV">148만 5,000원</span>' +
+          '<span class="calc-out-r" id="penOutR"></span>' +
+          '<ul class="calc-out-e" id="penOutE"></ul>' +
+        '</div>' +
+      '</div>' +
+      '<p class="fine">연금저축만 넣을 때 600만원 · IRP 합쳐 900만원 · 연봉 5,500만원 이하 16.5% / 초과 13.2%</p>';
+    var amtIn = $('#penAmt', h);
+    var rateWrap = $('#penRate', h);
+    var outV = $('#penOutV', h);
+    var outR = $('#penOutR', h);
+    var outE = $('#penOutE', h);
+    var rate = 16.5;
+    function draw() {
+      var val = Number(digitsOnly(amtIn.value)) || 0;
+      var cap = Math.min(val, 900);
+      var over = Math.max(0, val - cap);
+      var won = cap * 10000 * rate / 100;
+      outV.textContent = fmtWon(won);
+      if (val <= 0) {
+        outR.innerHTML = '납입액을 입력하면 3초에 계산해요';
+      } else {
+        outR.innerHTML = '납입 <b>' + fmtComma(cap) + '만원</b> × <b>' + rate + '%</b>' +
+          (over > 0 ? ' <span style="color:var(--warn-ink)">(900만원 초과 ' + fmtComma(over) + '만원은 공제 X)</span>' : '') +
+          (cap >= 900 ? ' — 한도 꽉 채움!' : '');
+      }
+      outE.innerHTML =
+        '<li>' + (rate === 16.5 ? '5,500만원 초과는 13.2% — 최대 118만 8,000원' : '5,500만원 이하는 16.5% — 최대 148만 5,000원') + '</li>' +
+        '<li>연금저축만 600만원 · IRP 합쳐 900만원 (납입은 합쳐 1,800만원까지)</li>' +
+        '<li>12/31까지 입금해야 2026년 몫!</li>';
+    }
+    amtIn.addEventListener('input', function () {
+      var d = digitsOnly(amtIn.value).slice(0, 5);
+      if (d) amtIn.value = fmtComma(Number(d));
+      draw();
+    });
+    rateWrap.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.opt') : null;
+      if (!b) return;
+      rate = Number(b.getAttribute('data-r')) || 16.5;
+      $all('.opt', rateWrap).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      draw();
+    });
+    draw();
+  }
+  addFolder({
+    id: 'pension', name: '연금 · 기부', short: '12/31까지 넣으면 세금 ↓',
+    intro: '12/31까지 넣으면 세금이 바로 줄어요 — 연금 900만원 + 고향사랑 20만원',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.pension, [
+        { label: '연금 3초 계산', render: function (h) {
+          renderPensionCalc(h);
+        } },
+        { label: '연금 한도', render: function (h) {
+          h.innerHTML = tldrHTML('연금저축 600 + IRP 300 = 900만원!') +
+            tiles([
+              ['깎아주는 비율', '16.5%', '총급여 5,500만원 이하 (지방세 포함)'],
+              ['깎아주는 비율', '13.2%', '총급여 5,500만원 초과'],
+              ['최대 공제', '148.5만원', '5,500만원 초과는 118.8만원'],
+              ['마감', '12/31', '오늘부터 2일!']
+            ]) +
+            rules([
+              ['연금저축 600 + IRP 300 = 900만원', '낼 세금 직접 깎기 한도. 납입은 합쳐 1년 1,800만원까지 (900만원 넘는 돈은 공제 X)', '연금저축 600 + IRP 300 = 900만원 넣으면 148.5만원 환급!'],
+              ['연금저축 다 채웠으면 IRP에 300만원', '연금저축 600만원 넣었다면 IRP 300만원 더 — 900만원 꽉 채우기', '연금저축 600만원 + IRP 300만원 = 16.5% × 900만원 = 148.5만원!'],
+              ['중간에 찾으면 16.5% 세금', '중간에 해지하면 16.5% 세금 — 연금으로 받으면 연금소득세 3.3~5.5% (55세 이후 10년 이상 나눠 받을 때)', '중간에 찾으면 받은 돈의 16.5% — 100만원이면 16.5만원 세금!'],
+              ['ISA 만기 전환은 +10% 추가한도', '전환금액의 10%, 최대 300만원 추가 세액공제', 'ISA 3,000만원을 IRP로 옮기면 300만원 추가 세액공제!']
+            ]) +
+            callout('2027년부터 <b>청년 IRP</b> 추가 세액공제(15%)가 생겨요 — 2026년에 번 돈은 지금 규정 그대로!');
+        } },
+        { label: '고향사랑기부금', render: function (h) {
+          h.innerHTML = tldrHTML('10만원은 전액 공제 + 답례품 30% — 20만원까지가 최고!') +
+            tiles([
+              ['10만원 이하', '100%', '10만원 그대로 세액공제'],
+              ['10만~20만원', '40%', '지방세 포함 44% (2026년 새로 ↑)'],
+              ['20만원 초과', '15%', '특별재난 30% (지방세 포함 16.5% / 33%)'],
+              ['한도', '2,000만원', '1년 · 사는 곳 빼고 다른 지자체']
+            ]) +
+            rules([
+              ['20만원 → 세액공제 14만 4,000원 + 답례품 6만원', '지방세 포함 — 내는 돈보다 받는 게 커요 (20만 4,000원)', '20만원 기부 → 14.4만원 돌려받고 + 답례품 6만원!'],
+              ['100만원 → 세액공제 27만 6,000원', '10만원(100%) + 10만원×44% + 80만원×16.5%', '100만원 기부 → 10만 + 4.4만 + 13.2만 = 27.6만원 돌려받아요!'],
+              ['맞벌이는 각자 10만원씩', '한 사람이 20만원보다 각자 10만원씩 — 세액공제 20만원 + 답례품 6만원', '부부가 각 10만원 = 20만원 전액 환급 + 답례품 6만원!'],
+              ['12/31까지 · 이월 X', '다음 해로 넘길 수 없어요 — 고향사랑e음·위기브·농협 창구', '1월 2일에 기부하면 2027년 몫 — 12/31까지 넣어야 해요!'],
+              ['2027년부터 지역마다 다름', '인구감소지역 등은 10만원 넘는 돈 40~50% — 2026년에 낸 돈은 40% 그대로', '2027년부터 인구감소지역이면 10만원 넘는 돈을 50%까지 돌려받아요!']
+            ]) +
+            callout('10만원 이하는 <b>전액 세액공제</b> — 낼 세금이 있어야 효과가 있어요', 'warn');
+        } },
+        { label: '일반 · 지정 기부금', render: function (h) {
+          h.innerHTML = tldrHTML('1,000만원 이하 15% · 넘는 돈 30% — 10년 이월!') +
+            rules([
+              ['일반·특례·우리사주 기부금', '1,000만원 이하 <b>15%</b> (지방세 포함 16.5%) · 1,000만원 넘는 돈 <b>30%</b> (33%) · 10년간 넘겨서 공제', '교회 100만원 기부 → 15% = 15만원 (지방세 포함 16.5만원)!'],
+              ['정치자금', '10만원 이하 100% · 10만원 넘어 3,000만원까지 15% · 3,000만원 넘으면 25%', '10만원 기부 → 10만원 전액, 100만원이면 10만 + 90만×15% = 23.5만원!'],
+              ['영수증 — 인터넷 기부금영수증만 자동', '교회·복지관 종이 영수증은 직접 받아 회사에 내기', '종이 영수증만 있는 교회 100만원은 내가 회사에 내야 15만원!'],
+              ['고향사랑·정치자금은 이월 X', '올해 안에 다 공제 — 12/31까지 기부', '1월 2일에 낸 500만원은 2026년 공제 0원 — 2027년 기부금 몫!'],
+              ['기부금은 일한 기간 제한 없음', '중간에 회사를 그만둬도 그 해 1년 기부금 공제 가능 (기부만 예외)', '6월에 퇴사해도 1년 기부금 100만원은 15% 공제!']
+            ]);
+        } },
+        { label: '보장성 보험료', render: function (h) {
+          h.innerHTML = tldrHTML('1년 100만원 × 12% = 최대 12만원 (장애인 전용 15%)') +
+            rules([
+              ['일반 보장성 보험료 — 12%', '1년 100만원 한도 → 최대 12만원 (지방세 포함 13.2만원). 생명·상해·가계 손해보험 등', '1년 보험료 100만원 내면 12% = 12만원 환급 (지방세 포함 13.2만원)!'],
+              ['장애인 전용 보장성보험 — 15%', '따로 1년 100만원 한도 → 최대 15만원. 납입증명서에 장애인 전용 표시가 있어야', '장애인 전용 보험료 100만원이면 15% = 15만원!'],
+              ['보험 받는 사람이 내가 올린 가족이어야 O', '만기에 돌려받는 돈이 낸 보험료보다 많은 저축성 보험 X · 태아 X', '자녀 보험료 50만원이면 12% = 6만원!'],
+              ['12/31까지 실제로 낸 것만', '2027년 1월에 낸 보험료는 2027년 몫 (자동이체 마지막 달 확인!)', '1월에 낸 보험료는 2027년 몫 — 12/31까지 낸 것만!']
+            ]);
+        } }
+      ], '#15803D', 0);
+    }
+  });
+
+  /* ========== 16) 폴더 7 · 의료 · 교육 ========== */
+  addFolder({
+    id: 'mededu', name: '의료 · 교육', short: '병원비 3% 문턱 · 보험금 빼기 · 학원비',
+    intro: '병원비는 총급여 3% 넘는 부분만 · 학원비는 15%',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.mededu, [
+        { label: '병원비 3% 문턱', render: function (h) {
+          h.innerHTML = tldrHTML('총급여 3% 넘는 금액 × 15% — 보험금은 먼저 빼기!') +
+            '<p class="fine">예시: 총급여 5,000만원 · 병원비 500만원 · 받은 보험금 100만원</p>' +
+            flow4Svg(['병원비', '보험금 빼기', '3% 빼기', '× 15%'], ['500만원', '-100만', '-150만', '37.5만원']) +
+            rules([
+              ['계산 순서 4단계', '① 병원비에서 <b>보험금·병원비 환급금</b> 빼기 → ② <b>총급여 3%</b> 빼기 → ③ 15% 곱하기 → ④ 일반 가족은 700만원 한도', '병원비 500만−보험 100만−문턱 150만 = 250만 × 15% = 37.5만원!'],
+              ['예시 — 총급여 5,000만원', '문턱 150만원. 병원비 500만 − 보험금 100만 = 400만 → 400만 − 150만 = 250만 × 15% = <b>37만 5,000원</b>', '총급여 5,000만원이면 병원비 150만원 넘는 부분부터 공제!'],
+              ['3% 문턱은 일반 가족부터 먼저 빼요', '일반 가족 병원비에서 먼저 깎고, 모자라면 나·65세 이상·장애인 병원비에서', '부모님 병원비 200만원이면 150만원 문턱 빼고 50만원 × 15% = 7.5만원!'],
+              ['일반 가족 700만원은 합쳐서 한 번', '사람마다가 아니라 일반 가족 병원비를 다 더한 금액에 한 번 · 3% 뺀 뒤에 적용', '3% 뺀 가족 병원비가 800만원이면 700만원까지만 공제!']
+            ]) +
+            tiles([
+              ['일반 가족 한도', '700만원', '최대 105만원'],
+              ['나·6세↓·65세↑·장애인', '한도 없음', '3% 문턱은 그대로'],
+              ['난임시술비', '30%', '한도 없음'],
+              ['미숙아·선천성이상아', '20%', '한도 없음']
+            ]);
+        } },
+        { label: '안경 · 산후조리원', render: function (h) {
+          h.innerHTML = tldrHTML('안경 50만원 · 산후조리원 200만원도 병원비!') +
+            tiles([
+              ['안경·콘택트렌즈', '50만원', '1명당 1년 · 시력보정용만'],
+              ['산후조리원', '200만원', '출산 1번당'],
+              ['보청기', '한도 없음', '산 돈 전액 병원비'],
+              ['의료기기', '처방 필수', '처방전 + 의료기기 이름 영수증']
+            ]) +
+            rules([
+              ['안경 — 시력보정용만', '쓰는 사람 이름 + 시력보정용 확인이 있는 안경점 영수증. 선글라스·도수 없는 렌즈 X', '35만원 안경 OK, 25만원 선글라스 X!'],
+              ['나라가 모아둔 영수증에 안 뜨면', '홈택스 의료비 → <b>안경구매정보</b>에서 산 사람 고르기 → 병원비로 반영. 없으면 안경점 영수증', '안경 35만원이 안 뜨면 안경점 영수증을 회사에 내요!'],
+              ['산후조리원 — 200만원', '모자보건법에 신고한 조리원만. 3% 문턱은 그대로, 총급여 조건은 없어요 (2024년 폐지)', '산후조리원 300만원 내도 200만원까지만 인정!'],
+              ['치과·기타', '임플란트·틀니·교정(씹는 데 문제 있다는 진단서)·라식·라섹·스케일링·건강검진 O / 미용·성형·간병비·보약 X', '임플란트 120만원 OK, 미용 성형 120만원 X!'],
+              ['65세 이상', '2026.12.31 기준 1961.12.31 이전 출생 — 한도 없음', '1961년생 어머니는 2026년 65세 → 병원비 한도 없음!']
+            ]);
+        } },
+        { label: '보험금 빼기 · 안 되는 것', render: function (h) {
+          h.innerHTML = tldrHTML('보험금·병원비 환급금은 꼭 빼야 해요!') +
+            oxTwo(
+              { title: '❌ 안 돼요', sub: '내도 세금에서 안 빠져요', items: [
+                '💉 미용·성형', '🌿 보약·건강기능식품', '🌏 해외 병원', '🛏️ 간병비', '🕶️ 선글라스', '👓 도수 없는 렌즈', '🤰 산후도우미', '💆 조리원 마사지', '🎟️ 첫만남이용권', '🦷 치열교정 (진단서 X)'
+              ] },
+              { title: '✅ 돼요', sub: '3% 문턱·보험금 빼기 후', items: [
+                '🏥 병원·약국비', '🦷 임플란트·틀니', '🩺 건강검진', '👓 라식·라섹', '🦻 보청기', '🧾 난임시술비', '🤱 산후조리원', '👶 미숙아', '🧑‍🦽 보장구', '💊 처방 의료기기', '🦯 장기요양 본인부담', '🧴 한약 (치료 목적)'
+              ] }
+            ) +
+            callout('보험금을 안 빼면 <b>너무 많이 받게 돼요</b> — 병원비 100만 − 보험금 70만 = 30만원만 공제!', 'warn') +
+            exLine('병원비 100만원 내고 실손보험금 80만원 받았으면 20만원만 올려야 해요!') +
+            callout('연말정산 뒤에 받은 보험금·환급금도 빼야 해요 — 5월에 고쳐 신고하면 벌금 X');
+        } },
+        { label: '교육비 15%', render: function (h) {
+          h.innerHTML = tldrHTML('취학 전~초중고 300만 · 대학생 900만 · 나는 한도 없음!') +
+            tiles([
+              ['취학 전·초중고', '300만원', '최대 공제 45만원'],
+              ['대학생', '900만원', '최대 공제 135만원'],
+              ['나 (본인)', '한도 없음', '대학원·학자금 대출 갚기 O'],
+              ['깎아주는 비율', '15%', '문턱 없음']
+            ]) +
+            rules([
+              ['취학 전·초중고 — 1명당 300만원', '수업료·입학금·급식비·교과서·방과후·어린이집 보육료', '어린이집 보육료 300만원 → 15% = 45만원!'],
+              ['대학생 — 1명당 900만원', '등록금·입학금. 자녀 대학원은 X (내가 다니는 대학원만 O)', '대학 등록금 800만원 → 15% = 120만원!'],
+              ['교복 50만 · 체험학습 30만 — 300만원 안에서', '교복은 중·고만, 체험학습은 학교 수업으로 나간 것만', '교복 40만원 + 체험학습 20만원 = 60만원 → 15% = 9만원!'],
+              ['2026년 새로 — 자녀 소득요건 폐지', '알바로 100만원 넘게 벌어도 부모가 등록금 공제 O (기본공제는 여전히 소득요건)', '알바로 300만원 번 자녀의 등록금 800만원도 공제 OK!'],
+              ['2026년 새로 — 초1·2 예능·체육 학원 O', '9세 미만 또는 초등 2학년 이하 — 예능 학원(음악·미술·무용), 체육시설', '초2 태권도 월 15만원 × 12 = 180만원 → 15% = 27만원!'],
+              ['부모님 학원비는 X', '장애인 특수교육비만 예외 · 맞벌이는 자녀를 올린 사람이 학원비도 공제', '어머니 교양 강좌 100만원은 공제 X!']
+            ]);
+        } },
+        { label: '학원비 O/X', render: function (h) {
+          h.innerHTML = tldrHTML('학원비 — 취학 전·초1·2 예능·체육만 O!') +
+            oxTwo(
+              { title: '❌ 안 돼요', sub: '학원비여도 세금에서 안 빠져요', items: [
+                '🎒 초3~ 학원비', '🏫 초등 교과 학원', '📄 방문 학습지', '🏢 문화센터', '🏕️ 학원 캠프·수학여행', '🚌 어린이집 차량·입소료', '🎓 자녀 대학원', '👵 부모님 학원비', '🌐 외국 학원?', '🎨 초3 예능 학원'
+              ] },
+              { title: '✅ 돼요', sub: '낸 금액 15% 세금에서 빼줘요', items: [
+                '🎨 취학 전 학원·체육', '🎹 초1·2 예능·체육', '🏫 유치원·어린이집', '📚 초중고 수업료·급식비', '📖 교과서·방과후 수업', '👕 교복 (중·고 50만)', '🚌 현장체험학습 (30만)', '🎓 대학 등록금', '💳 본인 학자금대출', '🧩 장애인 특수교육비', '📝 수능 응시료·전형료', '🏫 평생교육 학위과정'
+              ] }
+            ) +
+            callout('취학 전 학원·체육시설은 <b>한 달 기준·주 1번 이상</b> 다니는 과정만 — 초등 영어·수학 학원은 X', 'warn') +
+            exLine('초2 피아노 학원 월 15만원 → 1년 180만원, 15% = 27만원 환급!');
+        } },
+        { label: '안 뜨면 이렇게', render: function (h) {
+          h.innerHTML = tldrHTML('안 뜨면 직접 — 딱 3곳만 기억!') +
+            rules([
+              ['안 뜨는 병원비', '1/15~17 「조회되지 않는 의료비 신고센터」 → 1/18까지 내기 → 1/20부터 조회. 그 뒤엔 병원 영수증을 직접 받아 회사에 내기', '치과 15만원이 안 뜨면 1/17까지 신고!'],
+              ['안경', '홈택스 의료비 → 안경구매정보에서 쓴 사람 고르기. 안 뜨면 안경점 영수증 (쓰는 사람 이름 + 시력보정용)', '안경 35만원이 안 뜨면 안경점 영수증을 회사에 내요!'],
+              ['학원비·교복', '납입증명서 — 학원·가게에서 직접 발급', '학원비 180만원 납입증명서는 학원에서 직접!'],
+              ['보험금', '홈택스 의료비 항목에 같이 표시 — 가족 것은 자료 보기 동의 필요', '병원비 100만원 − 보험금 70만원 = 30만원만 공제!'],
+              ['난임·미숙아', '병원 진단서를 따로 받아야 30%·20% 적용', '난임시술비 300만원 → 30% = 90만원!']
+            ]);
+        } }
+      ], '#BE185D', 0);
+    }
+  });
+
+  /* ========== 17) 폴더 8 · 쉬운 말 · 실수 ========== */
+  addFolder({
+    id: 'terms', name: '쉬운 말 · 실수', short: '쉬운 말 사전 · 실수 TOP 6',
+    intro: '세금 매길 돈 줄이기 vs 낼 세금 직접 깎기 — 이 그림 하나면 끝!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.terms, [
+        { label: '줄이기 vs 깎기', render: function (h) {
+          h.innerHTML = tldrHTML('세금 매길 돈 줄이기 = 소득공제 · 낼 세금 직접 깎기 = 세액공제!') +
+            dvsSvg() +
+            rules([
+              ['세금 매길 돈 줄이기 (소득공제) — 세율만큼만', '세금 매기는 기준 돈(과세표준)이 줄어서 세금이 줄어요. 100만원 빼도 세율 구간(6~24%)에 따라 <b>6~24만원</b>만 세금이 줄어요', '카드 공제 100만원이어도 세금은 6만~24만원만 줄어요!'],
+              ['낼 세금 직접 깎기 (세액공제) — 100만원이면 100만원', '내야 할 세금(산출세액)에서 바로 빼요. 대신 <b>낼 세금 한도</b> 안에서만 (세금이 적으면 그만큼만)', '세액공제로 15만원 받으면 낼 세금이 딱 15만원 줄어요!'],
+              ['어디에 쓰나', '카드·주택청약·전세금 빌린 대출·집 대출·기부금(넘긴 것) = 세금 매길 돈 줄이기 / 병원비·학원비·기부금·월세·연금·보험료·자녀 = 낼 세금 직접 깎기', '카드·청약은 소득공제 / 월세·연금·병원비는 세액공제!'],
+              ['지방소득세도 함께', '세액공제가 1원 줄면 지방소득세도 10% 함께 줄어요 — 표의 “지방세 포함”이 그 뜻', '세액공제 100만원이면 지방소득세 10만원도 함께 줄어요!']
+            ]);
+        } },
+        { label: '13월의 월급', render: function (h) {
+          h.innerHTML = tldrHTML('돌려받을지 더 낼지 — 공제에서 갈려요!') +
+            rules([
+              ['환급 — 더 많이 뗀 세금을 돌려받음', '자녀·병원비·연금 등 공제가 크면 → <b>2~3월 급여날</b> 입금 (회사 법정 기한 4/9)', '연금 900만원 넣었으면 148.5만원 환급 → 2월 월급날 입금!'],
+              ['세금 폭탄 — 추가납부', '공제가 적거나 소득이 올랐을 때 (보너스·이직 합산 등) — 월급에서 뗌. 너무 많이 받은 걸 고치면 더 나와요', '이직해서 두 회사 월급을 합치면 2월에 세금을 더 낼 수 있어요!'],
+              ['“13월의 월급”은 공제에서 나온다', '회사가 알아서 다 챙겨주지 않아요 — 나라가 모아둔 영수증에 없는 것(월세·안경·학원·교복·기부)은 내가 챙겨야', '월세 600만원만 챙겨 내도 102만원(5,500만 이하 17%)을 돌려받아요!'],
+              ['줄이기는 세율만큼만 (소득공제)', '카드·청약 공제 100만원이어도 세금은 6~24만원만 줄어요 — “100만원 환급”이 아니에요', '카드 공제 100만원 = 환급 100만원이 아니라 6~24만원!'],
+              ['깎기는 낼 세금 한도 (세액공제)', '세금이 10만원인데 세액공제가 50만원이면 10만원만 줄고 나머지는 사라져요', '낼 세금 10만원인데 세액공제 50만원이면 10만원만 깎이고 끝!']
+            ]);
+        } },
+        { label: '실수 TOP 6', render: function (h) {
+          h.innerHTML = tldrHTML('이 6개만 피하면 벌금 0원!') +
+            ynNo([
+              ['① 가족을 둘이 올리기', '맞벌이 자녀·형제가 부모님 — 한 명만! 1순위 배우자 → 작년에 올린 사람 → 소득 많은 사람', '형제가 부모님을 둘 다 올리면 한 명 몫 150만원을 토해내요!'],
+              ['② 소득 100만원 넘는 가족 올리기', '1년 소득 100만원(월급만 있으면 500만원) 초과 — 명단에 Y로 떠요', '배우자 월급 800만원이면 기본공제 150만원이 0원!'],
+              ['③ 보험금 빼먹기', '병원비 100만원 − 보험금 70만원 = 30만원만 공제', '병원비 100만원 내고 보험금 70만원 받았으면 30만원만 올려요!'],
+              ['④ 자동으로 안 뜨는 영수증 누락', '월세·안경·학원비·교복·기부금 — 직접 챙겨 내기', '안경 35만원·교복 50만원을 안 내면 그만큼 덜 받아요!'],
+              ['⑤ 월세 — 전입신고 주소 다름 / 세대에 집 있음', '계약서 주소 = 주민등록 주소 · 집 없는 세대주 확인', '주민등록 주소가 다르면 월세 102만원 환급은 0원!'],
+              ['⑥ 과다공제 방치', '5월 종합소득세 신고 기간에 정정 — 신고 뒤 고치면 벌금', '5월에 고치면 벌금이 줄어요 — 신고 뒤엔 10만원 + 10%(1만원) + 늦게 낸 벌금!']
+            ], '자주 하는 실수 TOP 6', '하나라도 걸리면 5월에 토해내요') +
+            callout('국세청은 매년 공제를 너무 받은 사람을 살펴봐요 — 영수증에 떠도 조건은 내가 확인!', 'warn');
+        } },
+        { label: '쉬운 말 사전', render: function (h) {
+          h.innerHTML = tldrHTML('헷갈리는 말 — 한 줄로 끝!') +
+            termGrid([
+              ['연봉 기준 돈', '총급여 — 연봉에서 세금 안 떼는 돈(비과세, 식대 등)을 뺀 돈, 문턱·한도의 기준!', '연봉 5,000만원에서 식대 240만원을 빼면 총급여 4,760만원!'],
+              ['총급여에서 한 번 더 빼기', '근로소득금액 — 총급여에서 일한 만큼 빼주는 돈(근로소득공제)을 또 뺀 돈', '총급여 5,000만원이면 1,225만원을 빼서 3,775만원!'],
+              ['세금 매기는 기준 돈', '과세표준 — 소득에서 공제를 뺀 것, 여기에 세율을 곱해요', '총급여 5,000만원 − 공제 1,000만원 = 과세표준 4,000만원!'],
+              ['내야 할 세금 1차', '산출세액 — 과세표준 × 세율', '과세표준 1,000만원 × 6% = 60만원!'],
+              ['최종 낼 세금', '결정세액 — 산출세액에서 세액공제·감면을 뺀 돈', '산출세액 100만원 − 세액공제 30만원 = 70만원!'],
+              ['미리 낸 세금', '기납부세액 — 회사가 매달 월급에서 뗀 세금', '매달 10만원 × 12개월 = 120만원을 미리 냈어요!'],
+              ['정산 결과', '차감징수세액 — 결정세액에서 미리 낸 세금을 뺀 것 (+면 더 내고 −면 환급)', '결정세액 70만원 − 미리 낸 120만원 = 50만원 환급!'],
+              ['세금 매길 돈 줄이기', '소득공제 — 소득에서 빼요, 세율만큼만 세금이 줄어요', '100만원 빼면 세금은 6~24만원만 줄어요!'],
+              ['낼 세금 직접 깎기', '세액공제 — 세금에서 바로 빼요', '15만원 깎으면 낼 세금이 딱 15만원 줄어요!'],
+              ['공짜로 깎아주는 13만원', '표준세액공제 — 각종 공제 합이 13만원보다 적으면 자동으로 깎아줘요', '병원비·기부금 공제가 5만원뿐이면 자동으로 13만원!'],
+              ['사람 수만큼 빼주기', '인적공제 — 기본공제 + 추가공제', '나 150만원 + 배우자 150만원 = 300만원!'],
+              ['병원비·학원비·기부금 깎기', '특별세액공제 — 보험료·병원비·학원비·기부금 공제', '학원비 200만원 × 15% = 30만원!']
+            ]) +
+            callout('표준세액공제 13만원은 <b>자동</b> — 병원비·학원비·기부금 등 합계가 13만원을 넘을 때만 직접 챙겨요');
+        } }
+      ], '#334155', 0);
+    }
+  });
+
+  /* ========== 17.1) 사장님(월급줘요) · 프리랜서(프리랜서에요) 폴더 ========== */
+  addFolder({
+    id: 'boss-get', role: 'boss', name: '💰 돈 받자!', short: '세금 줄이는 8가지',
+    intro: '사장님 세금 줄이기 — 노란우산·경비·직원 뽑으면 깎아주는 세금만 챙겨도 확 줄어요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['boss-get'], [
+        { label: '세금 줄이는 8가지', render: function (h) {
+          h.innerHTML = tldrHTML('세금은 <b>영수증</b>에서 나와요 — 챙길수록 덜 내요!') +
+            coreList([
+              ['🛡️ 사장님 퇴직금 통장 (노란우산)', '1년 최대 600만원 세금 매길 돈 줄이기 — 소득 구간별 600·500·400·200만원, 12/31까지 넣기', '1년에 300만원 부으면 세금 매길 내 소득에서 300만원 빼줘요!'],
+              ['🧾 진짜 영수증 받기 (적격증빙)', '카드·현금영수증(3만원↑)·세금계산서 — 있어야 비용(경비)으로 인정', '가게 재료비 50만원 현금 주고 현금영수증 안 받으면 비용 인정 X'],
+              ['💳 사업용 카드 등록', '홈택스에 등록해야 물건값에 붙는 10% 세금(부가세) 돌려받기 — 안 하면 공제 X', '물건값 110만원(부가세 10만원 포함)을 사업용 아닌 카드로 사면 10만원 못 돌려받아요!'],
+              ['👥 직원 월급·보험료', '월급·4대보험료·퇴직금 쌓은 돈은 전부 비용 (대표 월급은 X)', '직원 월급 250만원은 가게 비용! 내(대표) 생활비는 비용 X'],
+              ['📈 직원 뽑으면 깎아주는 세금', '직원 뽑으면 깎아주는 세금(통합고용세액공제) — 청년 1명당 700~2,000만원 (2026년 개편)', '청년(15~34세) 1명을 새로 뽑으면 1년차 700~1,000만원, 3년차엔 최대 2,000만원 깎아요!'],
+              ['🚀 새로 창업했으면', '새로 창업하면 깎아주는 세금(창업중소기업 세액감면) — 2026년 이후 창업, 청년 최대 100%', '청년이 2026년에 새로 창업하면 낼 세금을 최대 100%까지 깎아줘요!'],
+              ['🏠 가게 임대료·통신비', '임대차계약서·이체내역, 대표 휴대폰은 사업 관련분만', '가게 월세 100만원×12개월=1,200만원은 가게 비용! (대표 폰은 업무 쓴 만큼만)'],
+              ['💰 연금저축·IRP', '사업소득도 낼 세금 직접 깎기 900만원 — 1년 소득 4,500만 이하 16.5%', '1년에 900만원 넣으면 16.5% = 148.5만원 돌려받아요! (4,500만 초과 13.2%)']
+            ], 'good') +
+            callout('대표(개인사업자)가 가져가는 돈은 비용 X — <b>노란우산 · 연금저축 · IRP</b>로 빼세요');
+        } }
+      ], '#15803D', 0);
+    }
+  });
+
+  addFolder({
+    id: 'boss-lose', role: 'boss', name: '💸 돈 뱉는다!', short: '벌금 맞는 8가지 실수',
+    intro: '직원 세금·물건값 10% 세금·월급 기록 — 날짜 놓치면 벌금!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['boss-lose'], [
+        { label: '벌금 맞는 8가지 실수', render: function (h) {
+          h.innerHTML = tldrHTML('날짜 놓치면 벌금이 이자처럼 불어나요!') +
+            coreList([
+              ['⏰ 매달 10일 — 직원 세금 내는 날 (원천세)', '직원 월급·프리랜서 용역비에서 뗀 세금 — 늦으면 3% + 하루 0.022% 벌금', '12월 직원 월급 줄 때 떼어둔 세금은 1월 11일(월)까지 납부!'],
+              ['📄 3/10 — 월급 준 기록 신고 (지급명세서)', '안 내면 준 금액의 1% 벌금', '1년 동안 직원에게 3,000만원 줬는데 신고 안 하면 1% = 30만원 벌금!'],
+              ['🧾 1/25 · 7/26 — 물건값에 붙는 10% 세금 (부가세)', '늦으면 무신고 20% + 늦게 낸 벌금 (7/25가 일요일 → 7/26)', '5,500원짜리 커피 팔면 500원은 물건값 10% 세금(부가세) — 모아뒀다 1·7월에 내요'],
+              ['🏷️ 매출 작은 가게(간이) vs 일반 가게 착각', '작년 매출 1억 400만원 미만이면 매출 작은 가게(간이과세) — 신고 방식이 달라요', '작년 매출 5,000만원이면 매출 작은 가게(간이) → 부가세는 1월에 1년 치 한 번!'],
+              ['💳 개인카드·사업카드 섞기', '사업과 상관없는 돈은 비용 X — 사업용 카드부터 등록', '마트 장본 내 밥값과 가게 재료비를 한 카드로 섞으면 헷갈려요'],
+              ['🏦 직원 4대보험 누락', '뽑으면 건강·연금·고용·산재 가입·취득신고 — 늦으면 벌금', '직원 한 명 뽑아도 4대보험 신고 대상 — 빠뜨리면 벌금!'],
+              ['📊 매출 크면 장부 꼭 쓰기 (복식부기)', '업종별 수입 기준을 넘으면 복식부기 — 장부 없이 신고하면 벌금', '수입이 기준을 넘는데 장부 없이 신고하면 산출세액의 20% 벌금!'],
+              ['🗓️ 5/31 1년 번 돈 한 번에 정산(종소세) 깜빡', '무신고 20% + 늦게 낸 벌금 — 5월에 꼭 신고', '낼 세금 100만원을 5월에 안 내면 무신고 벌금 20만원 + 늦게 낸 벌금!']
+            ], 'bad') +
+            callout('직원 세금·물건값 10% 세금은 <b>늦게 신고하면 벌금이 불어나요</b> — 날짜만 지키면 0원!', 'warn');
+        } }
+      ], '#B91C1C', 0);
+    }
+  });
+
+  addFolder({
+    id: 'boss-cal', role: 'boss', name: '📅 1년 세금 달력', short: '매달·1·5·7월 꼭 챙길 날',
+    steps: '매달 10일 → 1/25 → 2월 → 3/10 → 5/31 → 7/26',
+    intro: '2026년에 번 돈 · 2027년에 신고 — 이 6개 날짜만 달력에 표시!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['boss-cal'], [
+        { label: '1년 달력', render: function (h) {
+          h.innerHTML = tldrHTML('이 6개 날짜만 달력에 표시! (2026년에 번 돈 · 2027년)') +
+            stepsHTML([
+              ['매달 10일 — 직원 세금 내는 날 (원천세)', '직원 월급에서 뗀 소득세·지방세, 다음 달 10일까지. 2027년은 1/11(월) · 4·7월은 12일(월) · 10월은 12일(화)', '12월 직원 월급에서 뗀 세금은 1월 11일(월)까지 납부!'],
+              ['1/25(월) — 물건값에 붙는 10% 세금 (부가세, 2026년 2기)', '개인 7~12월분 · 매출 작은 가게(간이과세)는 1~12월 1년분. 늦으면 무신고 20% + 늦게 낸 벌금', '5,500원짜리 커피 팔면 500원은 물건값 10% 세금(부가세) — 모아뒀다 1/25에 내요!'],
+              ['2월 — 직원 연말정산', '2월 월급 줄 때 정산. 직원 공제신고서·영수증 받고, 회사가 한꺼번에 받기 동의는 1/19(화)까지', '직원 환급 30만원이면 2월 월급날 직원에게 30만원을 더 줘요!'],
+              ['3/10(수) — 월급 준 기록 신고 (지급명세서)', '안 내면 준 금액의 1% 벌금. 2027년 1월 지급분부터 직원 월급 기록(간이지급명세서)도 매달 말일 (알바·외주는 전부터 매달)', '직원에게 1년 3,000만원 줬으면 신고 — 안 하면 1% = 30만원 벌금!'],
+              ['5/1~31(월) — 1년 번 돈 한 번에 정산 (종합소득세)', '사장님 본인 소득 신고·납부. 장부를 더 꼼꼼히 내야 하는 대상(성실신고확인)은 6/30(수)까지', '낼 세금 100만원이면 5월에 100만원 — 늦으면 20만원 벌금!'],
+              ['7/26(월) — 물건값에 붙는 10% 세금 (부가세, 2027년 1기)', '1~6월분. 7/25가 일요일이라 하루 밀려 7/26(월)이 기한', '1~6월에 판 5,500원짜리 커피 1잔의 500원씩 모아 7/26에 내요!']
+            ]) +
+            callout('개인 일반 가게는 <b>4월·10월 미리 내라는 고지서(예정고지) · 11/30 중간예납</b>도 나와요 — 고지서 금액만 내면 돼요');
+        } },
+        { label: '2027년 달라지는 것', render: function (h) {
+          h.innerHTML = tldrHTML('2027년 1월부터 사장님 세금 일정이 바뀌어요!') +
+            rules([
+              ['프리랜서 뗀 세금 3.3% → 2.2%', '2027년 1월 1일 지급분부터 소득세 2% + 지방소득세 0.2% — <b>직원 월급에서 떼는 세금은 그대로</b>', '2027년 1월에 100만원 받으면 2.2만원만 떼요 — 97.8만원 입금!'],
+              ['직원 월급 기록(간이지급명세서) — 매월 내기', '상용근로소득 간이지급명세서가 2027년 1월 지급분부터 반기 → 매달 말일까지 (알바·외주·일용은 전부터 매달 말일). 2026년 하반기 지급분은 2027년 2월 1일(월)까지', '2027년 1월에 직원 월급 250만원 줬으면 다음 달 말일까지 신고!'],
+              ['2026년 하반기 직원 세금(원천세)', '2027년 1월 10일이 일요일 — <b>1월 11일(월)</b>까지 내면 돼요', '12월에 뗀 직원 세금 20만원 → 1월 11일(월)까지 내면 돼요!'],
+              ['반기납부 승인 사업장', '2027년 상반기분은 <b>7월 12일(월)</b>까지 (7/10이 토요일)', '2027년 상반기분 세금은 7월 12일(월)까지!']
+            ]) +
+            callout('기한이 주말·공휴일이면 다음 날로 미뤄져요 (국세기본법 제5조) — 국세청 2027년 세무일정 기준', 'warn');
+        } }
+      ], '#0F766E', 0);
+    }
+  });
+
+  addFolder({
+    id: 'boss-team', role: 'boss', name: '👥 직원 있을 때 vs 혼자', short: '나한테 맞는 것만 체크',
+    steps: '직원 있으면 4가지 더 · 혼자면 세금 2가지',
+    intro: '직원이 있으면 챙길 게 4가지 더 있어요 — 없으면 물건값 10% 세금·1년 정산만!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['boss-team'], [
+        { label: '한눈에 비교', render: function (h) {
+          h.innerHTML = tldrHTML('직원 있으면 4가지 더! 혼자면 물건값 10% 세금·5월 정산만!') +
+            rules([
+              ['👥 직원이 있을 때 — 4가지 더', '① 매달 10일 직원 세금(원천세) ② 2월 직원 연말정산 ③ 3/10 월급 준 기록(지급명세서) ④ 4대보험 가입·취득신고', '직원 1명 월급 250만원 → 매달 10일 직원 세금 신고부터!'],
+              ['🙋 나 혼자 사장님 — 이것만', '① 1/25·7/26 물건값 10% 세금(부가세) ② 5/31 1년 번 돈 정산(종소세) ③ 노란우산 ④ 연금저축·IRP', '혼자면 부가세 1/25·7/26 + 5월 종소세만!'],
+              ['💡 혼자여도 낼 수 있어요', '알바·프리랜서(3.3%)·일용직에게 돈 주면 다음 달 10일까지 직원 세금(원천세) 신고', '알바에게 50만원 주면 다음 달 10일까지 신고!'],
+              ['🏪 직원 한 명이라도 있으면', '근로계약서·급여대장·4대보험·직원 세금 — 네 가지 세트로 챙기기', '직원 1명이어도 근로계약서·4대보험·원천세 세트로!']
+            ]) +
+            tiles([
+              ['직원 있을 때', '4가지 더', '직원 세금 · 연말정산 · 월급 기록 · 4대보험'],
+              ['혼자 사장님', '세금 2가지', '물건값 10% 세금 + 1년 정산']
+            ]);
+        } },
+        { label: '직원 챙기기 체크', render: function (h) {
+          h.innerHTML = tldrHTML('직원 챙기기 — 누르면 체크돼요!');
+          checkList(h, 'boss-team', [
+            ['근로계약서 종이로 쓰고 주기', '월급·근무시간·쉬는 날 적기', '월급 250만원·주 5일 근무를 적어 서명!'],
+            ['4대보험 취득신고', '건강·연금·고용·산재 — 뽑으면 바로', '직원 뽑은 달에 4대보험 취득신고!'],
+            ['급여대장·출근부 정리', '직원 세금·연말정산의 기본 자료', '1월 급여 250만원·근무 20일을 장부에!'],
+            ['매달 10일 직원 세금 신고·내기 (원천세)', '직원 월급에서 뗀 소득세 + 지방소득세', '직원 월급에서 뗀 세금 10만원 → 10일까지!'],
+            ['2027년 2월 — 직원 연말정산', '공제신고서·나라가 모아둔 영수증 받아 정산', '직원 환급 30만원이면 2월 월급날!'],
+            ['2027년 3/10 — 월급 준 기록 내기 (지급명세서)', '안 내면 준 금액의 1% 벌금', '1년 3,000만원 줬으면 안 내면 30만원 벌금!'],
+            ['2027년 1월 지급분부터 직원 월급 기록도 매달', '간이지급명세서 — 매달 말일까지 홈택스에 내기', '직원 월급 250만원 → 다음 달 말일까지!'],
+            ['최저임금·주휴수당 확인', '급여명세서 주는 것도 의무', '급여명세서에 월급·수당 내역을 적어 주기!']
+          ], '직원 챙기기 8가지 완료! 4대보험 · 직원 세금은 계속 챙기세요');
+        } }
+      ], '#334155', 0);
+    }
+  });
+
+  addFolder({
+    id: 'free-get', role: 'freelancer', name: '💰 돈 받자!', short: '3.3% 돌려받는 8가지',
+    intro: '미리 뗀 3.3% 돌려받기 — 경비·연금·노란우산까지',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['free-get'], [
+        { label: '3.3% 돌려받는 8가지', render: function (h) {
+          h.innerHTML = tldrHTML('미리 뗀 3.3%는 <b>먼저 낸 세금</b> — 경비·공제 챙기면 5월에 돌려받아요!') +
+            coreList([
+              ['💸 미리 뗀 3.3% 돌려받기', '100만원 받으면 3.3만원 먼저 냄 — 5월 정산 후 많이 냈으면 돌려받아요', '100만원 벌고 3.3만원 먼저 뗐는데 실제 세금이 1만원이면 2.3만원 돌려받음!'],
+              ['💻 일하는 장비·프로그램', '노트북·모니터·편집 프로그램 — 일하는 데 쓰면 비용', '영상 편집자면 노트북 150만원·편집 프로그램 구독료는 일하는 비용!'],
+              ['📱 통신비·인터넷·교통비', '일하는 휴대폰·인터넷·출장 교통비 — 영수증 달아서 비용으로', '한 달 폰 요금 7만원 중 업무용으로 쓴 만큼 비용 처리'],
+              ['🏠 작업실 월세·관리비', '사무실·공유오피스 월세·관리비·전기료', '작업실 월세 50만원×12개월=600만원 → 600만원 전부 비용! (계약서·영수증 챙기기)'],
+              ['🛡️ 사장님 퇴직금 통장 (노란우산)', '1년 최대 600만원 세금 매길 돈 줄이기 — 12/31까지 넣기, 소득 구간별 한도', '1년에 300만원 부으면 내 소득에서 300만원 빼줘요! (한도 600·500·400·200만원)'],
+              ['💰 연금저축 + IRP', '900만원까지 낼 세금 직접 깎기 — 1년 소득 4,500만 이하 16.5%', '1년에 900만원 넣으면 16.5% = 148.5만원 돌려받아요!'],
+              ['📊 나라가 알아서 비용 쳐줌 vs 영수증 챙긴 만큼만', '2025년 수입 3,600만원 미만이면 나라가 알아서 비용 쳐줌(단순경비율) — 영수증 덜 모아도 돼요', '작년 수입 2,000만원이면 나라가 알아서 비용 처리 — 영수증 덜 모아도 돼요!'],
+              ['📄 홈택스에서 3.3% 내역 확인', '거래처가 뗀 세금·내 수입 빠진 게 없는지 보기', '거래처가 3.3% 떼고 입금한 96.7만원이 홈택스에 그대로 떠 있는지 확인!']
+            ], 'good') +
+            callout('나라가 알아서 비용 쳐주는 대상이면 비용이 <b>자동 반영</b> — 영수증 챙긴 만큼만(기준경비율)·장부 신고면 영수증 필수!') +
+            callout('2027년 1월 지급분부터 미리 떼는 세금 <b>3.3% → 2.2%</b> — 2026년에 번 돈(2027년 5월 신고)은 3.3% 그대로!', 'warn');
+        } }
+      ], '#15803D', 0);
+    }
+  });
+
+  addFolder({
+    id: 'free-lose', role: 'freelancer', name: '💸 돈 뱉는다!', short: '놓치면 손해 8가지',
+    intro: '5월 신고 놓치면 벌금 — 돌려받을 돈도 못 받아요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['free-lose'], [
+        { label: '놓치면 손해 8가지', render: function (h) {
+          h.innerHTML = tldrHTML('5월 31일을 놓치면 벌금 — 돌려받을 돈도 못 받아요!') +
+            coreList([
+              ['⏰ 5/31(월) 신고 깜빡', '무신고 20% 벌금 + 하루 0.022% 늦게 낸 벌금 — 돌려받을 돈도 신고해야 받아요', '돌려받을 30만원이 있어도 5월 신고 안 하면 0원 + 벌금까지!'],
+              ['📆 1월에 연말정산 기다리기', '프리랜서는 연말정산 X — 5월에 1년 번 돈 한 번에 정산(종합소득세)', '1월에 회사 연말정산 안내문이 와도 프리랜서는 5월에 직접 신고!'],
+              ['🧾 영수증·카드 안 모으기', '영수증 챙긴 만큼만(기준경비율)·장부 신고인데 증빙 없으면 세금 폭탄', '작업용 장비 500만원어치 샀는데 영수증을 다 잃어버리면 비용 0원!'],
+              ['📝 알바·외주 돈 준 기록 신고 (간이지급명세서)', '사람 써서 알바·외주비 줬으면 매달 말일까지 — 0.25% 벌금', '다른 프리랜서한테 100만원 줬으면 다음 달 말일까지 꼭 신고! (안 하면 0.25% = 2,500원 벌금)'],
+              ['💳 진짜 영수증이 아닌 지출', '세금계산서·현금영수증·카드 없는 지출은 비용 X', '재료비 30만원을 계좌이체만 하고 세금계산서를 안 받으면 비용 X!'],
+              ['🏥 건강보험료 오르는 것', '지역가입자 — 소득이 늘면 건강보험료·연금보험료도 올라요', '작년보다 소득이 1,000만원 늘면 내년 건강보험료 고지서도 커져요!'],
+              ['🏷️ 물건값 10% 세금(부가세) 붙는지 확인', '매출 1억 400만원 미만은 매출 작은 가게(간이과세) · 4,800만원 미만은 낼 세금 없음(납부면제, 신고는 필수)', '1년 매출 4,000만원이면 부가세 낼 돈은 없지만(4,800만 미만) 신고는 꼭!'],
+              ['📚 매출 크면 장부 꼭 쓰기 (복식부기)', '2026년 수입 7,500만원 이상이면 복식부기 — 장부 없이 신고하면 벌금', '수입이 업종 기준(7,500만·1.5억·3억)을 넘으면 장부 필수 — 없이 신고하면 벌금!']
+            ], 'bad') +
+            callout('5월에 신고하지 않으면 <b>돌려받을 돈이 안 들어와요</b> — 많이 냈어도 신고해야 받아요', 'warn') +
+            callout('3.3%는 <b>미리 낸 세금</b> — 비용·공제가 클수록 돌려받고, 적으면 더 내요');
+        } }
+      ], '#B91C1C', 0);
+    }
+  });
+
+  addFolder({
+    id: 'free-cal', role: 'freelancer', name: '📅 1년 세금 달력', short: '5/1~31 1년 정산 · 6~7월 환급',
+    steps: '1~4월 모으기 → 5/1~31 신고 → 6~7월 환급',
+    intro: '2026년에 번 돈 — 2027년 5월 31일(월)까지 신고하고 6~7월 돌려받기!',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['free-cal'], [
+        { label: '1년 달력', render: function (h) {
+          h.innerHTML = tldrHTML('2026년에 번 돈 — 2027년 5/1~31에 신고하고 6~7월 돌려받기!') +
+            stepsHTML([
+              ['1~4월 — 영수증·거래처 내역 모으기', '홈택스 「지급명세서 등 조회」(거래처가 뗀 내역 보기)로 거래처별 3.3% 확인 · 비용 영수증 모으기', '거래처 3곳이 뗀 3.3%를 홈택스에서 한 번에 확인!'],
+              ['5/1(토)~31(월) — 1년 번 돈 한 번에 정산 (종합소득세)', '홈택스 → 종합소득세 신고 → 나라가 알아서 비용 쳐줌 · 영수증 챙긴 만큼만 · 장부. 3.3%는 미리 낸 세금으로 빼요', '1,000만원 버는 데 33만원 냈는데 세금이 10만원이면 23만원 돌려받아요!'],
+              ['6~7월 — 돌려받을 돈 입금', '결정일부터 30일 안에 입금. 소득세는 세무서, 지방소득세는 지자체에서 따로', '환급 23만원이면 결정일부터 30일 안에 통장에 입금!'],
+              ['2027년 1월 지급분부터 — 미리 떼는 세금 2.2%', '3.3% → 2.2% 인하. 2028년 5월 신고부터 영향 (2026년에 번 돈은 3.3%)', '2027년 1월에 100만원 받으면 2.2만원만 먼저 떼요!']
+            ]) +
+            tiles([
+              ['신고 기간', '5/1~31', '2027년 5월 31일은 월요일'],
+              ['환급 입금', '6~7월', '결정일부터 30일 안'],
+              ['장부 더 내는 대상', '6/30(수)', '업종별 수입 기준 이상 (성실신고)'],
+              ['2027년 미리 낼 세금', '2.2%', '2027년 1월 지급분부터']
+            ]) +
+            callout('1월에 회사가 주는 연말정산 안내문은 프리랜서와 상관없어요 — <b>5월 종합소득세가 내 연말정산!</b>');
+        } }
+      ], '#0F766E', 0);
+    }
+  });
+
+  addFolder({
+    id: 'free-prep', role: 'freelancer', name: '🧾 5월 신고 준비', short: '영수증 · 3.3% 내역 · 비용 종류 체크',
+    steps: '영수증 → 3.3% 내역 확인 → 공제 → 환급 계좌',
+    intro: '영수증·거래처 내역·비용 — 체크하면서 모으기',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID['free-prep'], [
+        { label: '5월 신고 준비 체크', render: function (h) {
+          h.innerHTML = tldrHTML('하나씩 누르면 체크돼요 — 5월 신고 전에 다 챙기기!');
+          checkList(h, 'free-prep', [
+            ['거래처별 3.3% 뗀 내역 확인', '홈택스 「지급명세서 등 조회」(거래처가 뗀 내역 보기)', '거래처 3곳이 뗀 3.3%를 홈택스에서 확인!'],
+            ['빠진 수입 없는지 통장과 대조', '입금일·금액 하나씩 맞춰 보기', '100만원 입금됐는데 3.3만원이 안 떼졌으면 확인!'],
+            ['비용 영수증·세금계산서 모으기', '영수증 챙긴 만큼만(기준경비율)·장부 신고라면 필수', '노트북 150만원·편집 프로그램 24만원 영수증!'],
+            ['노란우산·연금저축·IRP 납입증명서', '낸 세금 깎기 확인서 발급', '300만원 낸 납입증명서 챙기기!'],
+            ['가족·병원비·월세·기부금', '나이·소득 조건 확인', '월세 600만원이면 102만원 환급!'],
+            ['건강보험료·국민연금 낸 내역', '납부 확인서 챙기기', '1년에 낸 국민연금 보험료 120만원 납부 확인서!'],
+            ['환급 계좌 입력', '홈택스에 돌려받을 계좌 등록', '환급 23만원을 받을 내 통장 입력!']
+          ], '5월 신고 준비 7가지 완료! 이제 홈택스에서 신고하세요');
+        } },
+        { label: '비용 종류', render: function (h) {
+          h.innerHTML = tldrHTML('영수증 챙긴 만큼만(기준경비율)·장부 신고면 이 영수증을 모아요!') +
+            rules([
+              ['💻 장비·프로그램', '노트북·모니터·카메라·편집 프로그램 구독', '노트북 150만원 · 편집 프로그램 월 2만원×12=24만원!'],
+              ['📱 통신·인터넷', '일하는 휴대폰·인터넷·문자 발송비', '한 달 폰 7만원×12=84만원 중 업무용 50%면 42만원!'],
+              ['🚌 교통·출장', '현장 가는 교통비·주차비·숙박비', '현장 왕복 교통비 2만원×월 4번×12=96만원!'],
+              ['🏠 작업실', '사무실·공유오피스 월세·관리비·전기료', '공유오피스 월 30만원×12개월=360만원 비용!'],
+              ['📚 교육·책', '일과 관련된 강의·책·자격증 응시료', '자격증 응시료 10만원 + 강의 30만원 = 40만원 비용!'],
+              ['🤝 외주비', '같이 일한 프리랜서·알바 인건비 (지급명세서 필수)', '외주비 100만원 주면 다음 달 말일까지 지급명세서!'],
+              ['📣 홍보·광고', '포트폴리오 사이트·광고비·명함', '포트폴리오 사이트 1년 20만원 + 명함 5만원!'],
+              ['🎁 접대비', '거래처 접대 — 영수증 필수, 한도 있음', '거래처 식사 20만원 — 영수증 챙기면 비용!']
+            ]) +
+            callout('나라가 알아서 비용 쳐주는 대상이면 이 비용이 <b>자동 반영</b> — 영수증을 다 모을 필요 없어요!');
+        } }
+      ], '#334155', 0);
+    }
+  });
+
+  /* ========== 18) 직업군 3버튼(월급받아요 · 월급줘요 · 프리랜서에요) & 홈 타일 ========== */
+  var ROLE_KEY = STORE_PREFIX + 'role';
+  var ROLES = ['employee', 'boss', 'freelancer'];
+  var ROLE_HEAD = {
+    employee: '맨 위 <b>돈 받자! / 돈 뱉는다!</b>부터 눌러 보세요 — <b>2026년에 번 돈</b>을 2027년 1월에 정산하는 기준, 3초면 끝!',
+    boss: '사장님은 <b>연말정산 안 해요</b> — <b>매달 10일 직원 세금</b> · <b>1/25·7/26 물건값 10% 세금</b> · <b>5월 1년 정산</b>만 챙기면 돼요!',
+    freelancer: '프리랜서는 1월 연말정산 대신 <b>5월에 1년 번 돈 한 번에 정산</b> — 미리 뗀 <b>3.3%</b> 돌려받기!'
+  };
+  var ROLE_LEAD = {
+    employee: '',
+    boss: tldrHTML('사장님은 <b>연말정산 안 해요!</b> 직원 챙기고 <b>1·7월 물건값 10% 세금(부가세) + 5월 1년 정산(종소세)</b>만!'),
+    freelancer: tldrHTML('프리랜서는 <b>1월 연말정산 안 해요!</b> <b>5월에 1년 번 돈 한 번에 정산</b> — 3.3% 많이 냈으면 돌려받아요!') +
+      '<div class="role-note"><span class="rn-k">🧾 3.3% 떼고 받는 돈이 뭐예요?</span>' +
+      '<div class="rn-b"><b>100만원</b> 받으면 <b>3.3만원</b>을 세금으로 먼저 떼고 <b>96.7만원</b> 입금 → 5월에 정산해서 많이 냈으면 <b>돌려받아요!</b></div></div>'
+  };
+  var ROLE_TILE_IDS = {
+    employee: null,
+    boss: ['boss-get', 'boss-lose', 'boss-cal', 'boss-team'],
+    freelancer: ['free-get', 'free-lose', 'free-cal', 'free-prep']
+  };
+  var WIDE_TILES = { 'boss-cal': 1, 'boss-team': 1, 'free-cal': 1, 'free-prep': 1 };
+  var curRole = 'employee';
+
+  function tileButton(f) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'folder-tile' + (WIDE_TILES[f.id] ? ' ft-wide' : '');
+    b.setAttribute('data-folder', f.id);
+    b.innerHTML = '<span class="ft-name">' + f.name + '</span>' +
+      (f.steps ? '<span class="ft-steps">' + f.steps + '</span>' : '') +
+      '<span class="ft-desc">' + f.short + '</span>';
+    b.addEventListener('click', function () { pushEntry(folderEntry(f)); });
+    return b;
+  }
+
+  function renderRoleHome() {
+    var grid = document.getElementById('home-grid');
+    var lead = document.getElementById('role-lead');
+    var sub = document.getElementById('homeSub');
+    grid.innerHTML = '';
+    if (sub) sub.innerHTML = ROLE_HEAD[curRole] || ROLE_HEAD.employee;
+    if (curRole === 'employee') {
+      lead.hidden = true; lead.innerHTML = '';
+      FOLDERS.forEach(function (f) { if (!f.role) grid.appendChild(tileButton(f)); });
+      return;
+    }
+    lead.hidden = false;
+    lead.innerHTML = ROLE_LEAD[curRole] || '';
+    (ROLE_TILE_IDS[curRole] || []).forEach(function (id) {
+      var f = FOLDER_BY_ID[id];
+      if (f) grid.appendChild(tileButton(f));
+    });
+  }
+
+  function setRole(role, persist) {
+    if (ROLES.indexOf(role) < 0) role = 'employee';
+    curRole = role;
+    document.body.setAttribute('data-active-role', role);
+    $all('.role-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-role') === role ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(ROLE_KEY, role); } catch (e) {} }
+    renderRoleHome();
+  }
+
+  $all('.role-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setRole(b.getAttribute('data-role'), true); });
+  });
+
+  var initialRole = 'employee';
+  try {
+    var savedRole = localStorage.getItem(ROLE_KEY);
+    if (savedRole && ROLES.indexOf(savedRole) >= 0) initialRole = savedRole;
+  } catch (e) {}
+  setRole(initialRole, false);
+
+  navStack.push(homeEntry);
+  renderNav();
+})();
+</script>
+<script>
+/* 방문자 수 카운터 — Abacus(abacus.jasoncameron.dev) 무료 JSON 카운터. 가입·키·쿠키·개인정보 수집 없음.
+   같은 탭 새로고침은 sessionStorage로 중복 집계하지 않고, 오프라인·차단 등 실패 시 조용히 숨김. */
+(function () {
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  var NS = 'johiyoutrip.github.io', KEY = 'tax-visits';
+  var FLAG = 'johiyoutrip.taxVisitCounted';
+  var pill = document.getElementById('visitPill');
+  var out = document.getElementById('visitCount');
+  if (!pill || !out || !window.fetch) return;
+  var counted = false;
+  try { counted = sessionStorage.getItem(FLAG) === '1'; } catch (e) {}
+  var url = BASE + (counted ? 'get/' : 'hit/') + NS + '/' + KEY;
+  fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var n = data && Number(data.value);
+      if (typeof n !== 'number' || !isFinite(n)) throw new Error('bad value');
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      out.textContent = n.toLocaleString('ko-KR');
+      pill.hidden = false;
+    })
+    .catch(function () { pill.hidden = true; });
+})();
+</script>
+</body>
+</html>
