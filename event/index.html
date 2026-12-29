@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="축의금·부의금 금액, 봉투 쓰는 법, 결혼식·장례식 매너, 카톡 복사 멘트까지 3초 만에 확인하는 경조사 치트시트 (출처: 조하이유)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="조하이유">
+<meta property="og:title" content="가끔 해서 헷갈리는 경조사">
+<meta property="og:description" content="축의금·부의금 금액, 봉투 쓰는 법, 결혼식·장례식 매너, 카톡 복사 멘트까지 3초 만에 확인하는 경조사 치트시트 (출처: 조하이유)">
+<meta property="og:url" content="https://johiyoutrip.github.io/event/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<title>가끔 해서 헷갈리는 경조사 | 조하이유</title>
+<style>
+  :root {
+    --ground: #F4F6F9;
+    --card: #FFFFFF;
+    --fill: #F3F5F8;
+    --line: rgba(17, 18, 20, 0.07);
+    --text: #111318;
+    --quiet: #5B6472;
+    --faint: #6E7683;
+    --warn-bg: #FEF2F2;
+    --warn-ink: #B91C1C;
+    --good-bg: #F0FDF4;
+    --good-ink: #15803D;
+    --point: #2563EB;
+    --point-bg: #EFF6FF;
+    --r-card: 18px;
+    --r-part: 12px;
+    --f-bg: #EFF6FF;
+    --f-bd: #BFDBFE;
+    --f-ink: #1D4ED8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #9AA3AF;
+      --warn-bg: rgba(248, 113, 113, 0.14);
+      --warn-ink: #FCA5A5;
+      --good-bg: rgba(74, 222, 128, 0.14);
+      --good-ink: #86EFAC;
+      --point: #60A5FA;
+      --point-bg: rgba(96, 165, 250, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 상단 바 */
+  .topbar { position: sticky; top: 0; z-index: 60; margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; background: var(--ground); }
+  body:not(.home-mode) .topbar { border-bottom: 1px solid var(--line); }
+  .topbar-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tb-title { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; padding: 6px 2px; }
+  .back-main {
+    appearance: none; border: 0; flex: 0 0 auto;
+    min-height: 48px; padding: 0 16px 0 12px; border-radius: 14px;
+    background: #1D4ED8; color: #FFFFFF;
+    font: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer; box-shadow: 0 2px 0 #1E3A8A; white-space: nowrap;
+    transition: transform 120ms ease;
+  }
+  .back-main:active { transform: scale(0.95); }
+  @media (prefers-color-scheme: dark) {
+    .back-main { background: #60A5FA; color: #0B1220; box-shadow: 0 2px 0 #1E40AF; }
+  }
+  .crumb { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; overflow-wrap: anywhere; }
+  .home-btn {
+    appearance: none; flex: 0 0 auto;
+    min-height: 44px; padding: 0 11px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .home-btn:active { transform: scale(0.96); }
+
+  /* 홈 */
+  #homeScreen { display: none; flex-direction: column; gap: 14px; }
+  body.home-mode #homeScreen { display: flex; }
+  body.home-mode main { display: none; }
+  .home-head { padding: 4px 2px 0; }
+  .home-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .home-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .folder-tile {
+    appearance: none; font: inherit; text-align: left;
+    color: var(--text); border: 1px solid var(--line); border-radius: var(--r-card);
+    padding: 18px 16px; min-height: 104px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    cursor: pointer; min-width: 0;
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  .folder-tile:active { transform: scale(0.97); opacity: 0.9; }
+  .folder-tile .ft-name { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #FFFFFF; }
+  .folder-tile .ft-desc { font-size: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .folder-tile { border: none; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10); }
+
+  .folder-tile[data-folder="wm"]    { background: #2563EB; }
+  .folder-tile[data-folder="fm"]    { background: #334155; }
+  .folder-tile[data-folder="env"]   { background: #7C3AED; }
+  .folder-tile[data-folder="fun"]   { background: #0F172A; }
+  .folder-tile[data-folder="wed"]   { background: #DB2777; }
+  .folder-tile[data-folder="dol"]   { background: #D97706; }
+  .folder-tile[data-folder="house"] { background: #059669; }
+  .folder-tile[data-folder="copy"]  { background: #0891B2; }
+
+  body[data-active-folder="wm"]    { --f-bg: #EFF6FF; --f-bd: #BFDBFE; --f-ink: #1D4ED8; }
+  body[data-active-folder="fm"]    { --f-bg: #F1F5F9; --f-bd: #CBD5E1; --f-ink: #334155; }
+  body[data-active-folder="env"]   { --f-bg: #F5F3FF; --f-bd: #DDD6FE; --f-ink: #6D28D9; }
+  body[data-active-folder="fun"]   { --f-bg: #EDF2F7; --f-bd: #C5D0DE; --f-ink: #0F172A; }
+  body[data-active-folder="wed"]   { --f-bg: #FDF2F8; --f-bd: #FBCFE8; --f-ink: #BE185D; }
+  body[data-active-folder="dol"]   { --f-bg: #FFFBEB; --f-bd: #FDE68A; --f-ink: #B45309; }
+  body[data-active-folder="house"] { --f-bg: #ECFDF5; --f-bd: #A7F3D0; --f-ink: #047857; }
+  body[data-active-folder="copy"]  { --f-bg: #ECFEFF; --f-bd: #A5F3FC; --f-ink: #0E7490; }
+
+  @media (prefers-color-scheme: dark) {
+    body[data-active-folder="wm"]    { --f-bg: rgba(37,99,235,0.22);  --f-bd: rgba(96,165,250,0.45);  --f-ink: #93C5FD; }
+    body[data-active-folder="fm"]    { --f-bg: rgba(100,116,139,0.24); --f-bd: rgba(148,163,184,0.45); --f-ink: #CBD5E1; }
+    body[data-active-folder="env"]   { --f-bg: rgba(124,58,237,0.22); --f-bd: rgba(167,139,250,0.45); --f-ink: #C4B5FD; }
+    body[data-active-folder="fun"]   { --f-bg: rgba(51,65,85,0.45);  --f-bd: rgba(148,163,184,0.45); --f-ink: #E2E8F0; }
+    body[data-active-folder="wed"]   { --f-bg: rgba(219,39,119,0.22); --f-bd: rgba(244,114,182,0.45); --f-ink: #F9A8D4; }
+    body[data-active-folder="dol"]   { --f-bg: rgba(217,119,6,0.22); --f-bd: rgba(251,191,36,0.45); --f-ink: #FCD34D; }
+    body[data-active-folder="house"] { --f-bg: rgba(5,150,105,0.22);  --f-bd: rgba(52,211,153,0.45); --f-ink: #6EE7B7; }
+    body[data-active-folder="copy"]  { --f-bg: rgba(8,145,178,0.22); --f-bd: rgba(34,211,238,0.45); --f-ink: #67E8F9; }
+  }
+
+  /* 폴더 화면 */
+  .folder-head { padding: 2px 2px 0; }
+  .folder-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .folder-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card { background: var(--card); border-radius: var(--r-card); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card.kawi-card { padding: 14px 14px 16px; }
+  .card h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .lead { margin: 0; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .lead b { color: var(--text); font-weight: 800; }
+  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.55; }
+
+  /* 카위 칩 */
+  .kawi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kawi-chip {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700;
+    min-height: 44px; padding: 0 13px; border-radius: 12px;
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .kawi-chip:active { transform: scale(0.96); }
+  .kawi-chip.is-red { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; font-weight: 800; }
+  .kawi-chip.is-red.on { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .kawi-chip.is-green { background: #F0FDF4; border-color: #86EFAC; color: #15803D; font-weight: 800; }
+  .kawi-chip.is-green.on { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .kawi-body { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .kawi-body .kawi-body { margin-top: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .kawi-chip { background: #1E293B; border-color: #475569; color: #E2E8F0; }
+    .kawi-chip.is-red { background: rgba(220,38,38,0.18); border-color: rgba(248,113,113,0.55); color: #FCA5A5; }
+    .kawi-chip.is-red.on { background: #DC2626; border-color: #EF4444; color: #FFFFFF; }
+    .kawi-chip.is-green { background: rgba(22,163,74,0.18); border-color: rgba(74,222,128,0.55); color: #86EFAC; }
+    .kawi-chip.is-green.on { background: #16A34A; border-color: #22C55E; color: #FFFFFF; }
+  }
+
+  /* 3초 계산기 */
+  .calc { display: flex; flex-direction: column; gap: 14px; }
+  .calc-group { display: flex; flex-direction: column; gap: 6px; }
+  .calc-label { font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .opt-grid { display: grid; gap: 6px; }
+  .opt-grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt-grid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt-grid.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+    color: var(--text); background: var(--fill); border: 1.5px solid transparent;
+    border-radius: 12px; min-height: 48px; padding: 6px 8px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background 120ms ease, border-color 120ms ease;
+  }
+  .opt:active { transform: scale(0.97); }
+  .opt[aria-pressed="true"] { background: var(--f-bg); border-color: var(--f-ink); color: var(--f-ink); font-weight: 800; box-shadow: inset 0 0 0 1px var(--f-ink); }
+  .calc-out { background: var(--f-bg); border: 1.5px solid var(--f-bd); border-radius: 16px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .calc-out-k { font-size: 12px; font-weight: 800; color: var(--f-ink); letter-spacing: 0.02em; }
+  .calc-out-v { font-size: 44px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.12; color: var(--f-ink); }
+  .calc-out-r { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.55; margin-top: 2px; }
+  .calc-out-r b { font-weight: 900; }
+  .calc-out-e { margin: 6px 0 0; padding: 8px 0 0 16px; border-top: 1px solid var(--f-bd); font-size: 12.5px; color: var(--quiet); line-height: 1.55; display: flex; flex-direction: column; gap: 2px; }
+
+  /* 규칙 리스트 */
+  .rules { display: flex; flex-direction: column; gap: 10px; }
+  .rule { display: flex; flex-direction: column; gap: 2px; }
+  .rule + .rule { border-top: 1px solid var(--line); padding-top: 10px; }
+  .rule .r-h { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; letter-spacing: -0.01em; }
+  .rule .r-b { font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .rule .r-b b { color: var(--text); font-weight: 800; }
+  .rule.accent { background: var(--fill); border-radius: var(--r-part); padding: 12px 14px; }
+  .rule.accent .r-h { color: var(--text); }
+  .rule.accent + .rule { border-top: 0; padding-top: 0; }
+
+  .callout { border-radius: var(--r-part); padding: 11px 13px; font-size: 13.5px; line-height: 1.55; font-weight: 700; }
+  .callout.point { background: var(--f-bg); color: var(--f-ink); }
+  .callout b { font-weight: 900; }
+
+  /* 표 */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; font-size: 12px; font-weight: 800; color: var(--quiet); padding: 4px 4px 8px; border-bottom: 1px solid var(--line); }
+  .tbl th.ta-r, .tbl td.ta-r { text-align: right; }
+  .tbl td { padding: 11px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl .t-main { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .tbl .t-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; margin-top: 1px; }
+  .tbl .t-amt { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--f-ink); white-space: nowrap; }
+
+  /* 불가능 / 가능 */
+  .yn { border-radius: 16px; padding: 14px 14px 10px; border: 1.5px solid; }
+  .yn-no { background: #FEF2F2; border-color: #EF4444; }
+  .yn-yes { background: #F0FDF4; border-color: #16A34A; }
+  .yn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .yn-badge { display: inline-flex; align-items: center; font-size: 14px; font-weight: 900; color: #FFFFFF; padding: 3px 11px; border-radius: 999px; letter-spacing: -0.01em; }
+  .yn-no .yn-badge { background: #DC2626; }
+  .yn-yes .yn-badge { background: #16A34A; }
+  .yn-sub { font-size: 12px; font-weight: 700; color: #B91C1C; }
+  .yn-yes .yn-sub { color: #15803D; }
+  .yn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .yn-list li { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-top: 1px solid rgba(220, 38, 38, 0.16); }
+  .yn-yes .yn-list li { border-top-color: rgba(22, 163, 74, 0.2); }
+  .yn-list li:first-child { border-top: 0; }
+  .yn-ic { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #FFFFFF; margin-top: 1px; }
+  .yn-no .yn-ic { background: #DC2626; }
+  .yn-yes .yn-ic { background: #16A34A; }
+  .yn-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .yn-d { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 1px; }
+  @media (prefers-color-scheme: dark) {
+    .yn-no { background: rgba(220, 38, 38, 0.13); border-color: rgba(248, 113, 113, 0.55); }
+    .yn-yes { background: rgba(22, 163, 74, 0.13); border-color: rgba(74, 222, 128, 0.55); }
+    .yn-no .yn-sub { color: #FCA5A5; }
+    .yn-yes .yn-sub { color: #86EFAC; }
+    .yn-list li { border-top-color: rgba(248, 113, 113, 0.22); }
+    .yn-yes .yn-list li { border-top-color: rgba(74, 222, 128, 0.25); }
+  }
+
+  /* 절차 스텝 */
+  .steps { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; background: var(--fill); border-radius: 14px; padding: 12px; }
+  .step-n { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-ink); color: var(--card); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .step-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .step-d { font-size: 13px; color: var(--quiet); line-height: 1.55; margin-top: 1px; }
+
+  /* 문구 타일 */
+  .phrase-list { display: flex; flex-direction: column; gap: 8px; }
+  .phrase { background: var(--f-bg); border: 1.5px solid var(--f-bd); border-radius: 14px; padding: 12px 14px; font-size: 16.5px; font-weight: 800; color: var(--f-ink); letter-spacing: -0.01em; }
+
+  /* 금액·선물 타일 */
+  .gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gift { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gift .g-k { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .gift .g-v { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.3; }
+  .gift .g-s { font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.5; }
+  .gift .g-name { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+
+  /* 봉투 SVG */
+  .env-head { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .env-badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 900; color: #FFFFFF; background: #7C3AED; padding: 3px 10px; border-radius: 999px; }
+  .env-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .env-svg { width: 100%; height: auto; display: block; }
+  .env-shadow { fill: rgba(15, 23, 42, 0.10); }
+  .env-paper { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.6; }
+  .env-frame { fill: none; stroke: #DCE2EA; stroke-width: 1.2; }
+  .env-hanja { font-family: "Nanum Myeongjo", "Noto Serif CJK KR", "Noto Serif KR", "AppleMyungjo", "Batang", serif; font-weight: 900; fill: #111318; }
+  .env-read { font-size: 15px; font-weight: 800; fill: #334155; letter-spacing: 2px; }
+  .env-alt { font-size: 11.5px; font-weight: 700; fill: #5B6472; }
+  .env-cap { font-size: 12px; font-weight: 700; fill: #5B6472; }
+  .env-flap { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1.4; stroke-linejoin: round; }
+  .env-flap-note { font-size: 10.5px; font-weight: 700; fill: #5B6472; }
+  .env-hl { fill: rgba(124, 58, 237, 0.08); stroke: #7C3AED; stroke-width: 1.3; stroke-dasharray: 4 3; }
+  .env-aff { font-size: 11px; font-weight: 700; fill: #5B6472; }
+  .env-name { font-size: 17px; font-weight: 900; fill: #111318; }
+  .env-call1 { font-size: 12.5px; font-weight: 800; fill: #6D28D9; }
+  .env-call2 { font-size: 11.5px; font-weight: 700; fill: #5B6472; }
+  .env-lead { stroke: #7C3AED; stroke-width: 1.2; stroke-dasharray: 3 2; }
+  .bill { fill: #DCFCE7; stroke: #86EFAC; stroke-width: 1.2; }
+  .bill-face { fill: #22C55E; }
+  .bill-num { fill: #15803D; font-weight: 800; font-family: Barlow Condensed, system-ui, sans-serif; }
+  .bill-fold { stroke: #86EFAC; stroke-width: 1; stroke-dasharray: 3 2; }
+  .env-arrow { stroke: #7C3AED; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .env-arrow-h { fill: #7C3AED; }
+  .env-slit { stroke: #94A3B8; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+  @media (prefers-color-scheme: dark) {
+    .env-shadow { fill: rgba(0, 0, 0, 0.4); }
+    .env-paper { fill: #23262D; stroke: #4B5563; }
+    .env-frame { stroke: #3A3F4B; }
+    .env-hanja { fill: #F4F5F7; }
+    .env-read { fill: #CBD5E1; }
+    .env-alt { fill: #9AA3AF; }
+    .env-cap { fill: #9AA3AF; }
+    .env-flap { fill: #2B2F38; stroke: #4B5563; }
+    .env-flap-note { fill: #9AA3AF; }
+    .env-hl { fill: rgba(167, 139, 250, 0.10); stroke: #A78BFA; }
+    .env-aff { fill: #9AA3AF; }
+    .env-name { fill: #F4F5F7; }
+    .env-call1 { fill: #C4B5FD; }
+    .env-call2 { fill: #9AA3AF; }
+    .env-lead { stroke: #A78BFA; }
+    .bill { fill: #143524; stroke: #2F855A; }
+    .bill-face { fill: #4ADE80; }
+    .bill-num { fill: #86EFAC; }
+    .bill-fold { stroke: #2F855A; }
+    .env-arrow { stroke: #A78BFA; }
+    .env-arrow-h { fill: #A78BFA; }
+    .env-slit { stroke: #64748B; }
+  }
+  .env-tip { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.55; }
+
+  /* 하객 동선 체크 */
+  .flow { display: flex; flex-direction: column; gap: 6px; }
+  .flow-item { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-height: 52px; cursor: pointer; position: relative; user-select: none; }
+  .flow-item:active { transform: scale(0.99); }
+  .flow-cb { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .flow-num { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--f-bg); border: 1.5px solid var(--f-bd); color: var(--f-ink); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: background 120ms ease; }
+  .flow-tx { display: flex; flex-direction: column; min-width: 0; }
+  .flow-tx b { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .flow-tx span { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .flow-cb:checked ~ .flow-num { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .flow-cb:checked ~ .flow-tx { opacity: 0.55; }
+  .flow-cnt { font-weight: 700; }
+
+  /* 복사 멘트 */
+  .msg-list { display: flex; flex-direction: column; gap: 8px; }
+  .msg { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 7px; }
+  .msg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .msg-tag { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .tone-0 { background: #FEF3C7; color: #92400E; }
+  .tone-1 { background: #DBEAFE; color: #1D4ED8; }
+  .tone-2 { background: #E2E8F0; color: #334155; }
+  @media (prefers-color-scheme: dark) {
+    .tone-0 { background: rgba(251, 191, 36, 0.2); color: #FCD34D; }
+    .tone-1 { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+    .tone-2 { background: rgba(148, 163, 184, 0.22); color: #CBD5E1; }
+  }
+  .msg-text { font-size: 14.5px; font-weight: 500; color: var(--text); line-height: 1.6; user-select: text; -webkit-user-select: text; white-space: pre-wrap; }
+  .copy-btn {
+    appearance: none; font: inherit; font-size: 13px; font-weight: 800;
+    min-height: 44px; min-width: 70px; padding: 0 14px; border-radius: 12px; border: 0;
+    background: #0891B2; color: #FFFFFF; cursor: pointer; flex: 0 0 auto;
+    -webkit-tap-highlight-color: transparent; transition: transform 100ms ease, background 120ms ease;
+  }
+  .copy-btn:active { transform: scale(0.95); }
+  .copy-btn.copied { background: #16A34A; }
+
+  /* 토스트 */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    background: #111827; color: #FFFFFF; padding: 11px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; white-space: nowrap; z-index: 99;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .foot { margin-top: 2px; padding: 2px 4px 0; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .foot strong { color: var(--quiet); }
+  .foot-visit { margin: 0; }
+  .visit-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 8px; padding: 3px 10px 3px 9px; border-radius: 999px;
+    background: var(--point-bg); color: var(--point);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45;
+  }
+  .visit-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; flex: 0 0 auto; }
+  .visit-pill b { font-weight: 900; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .visit-pill { border-color: rgba(96, 165, 250, 0.24); }
+  }
+
+  @media (min-width: 720px) {
+    .wrap { padding: 0 24px; }
+    .topbar { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="home-mode">
+<div class="wrap">
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-row" id="topbarTitle"><span class="tb-title">가끔 해서 헷갈리는 경조사</span></div>
+    <div class="topbar-row" id="topbarNav" hidden>
+      <button type="button" class="back-main" id="btnBack">← 뒤로</button>
+      <div class="crumb" id="crumb" aria-live="polite"></div>
+      <button type="button" class="home-btn" id="btnHome">⌂ 홈</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" aria-label="경조사 폴더">
+    <div class="home-head">
+      <h1>오늘은 어느 쪽이에요?</h1>
+      <p>축의금·부의금·봉투·매너를 3초 안에 확인해요. 위의 <b>← 뒤로</b>로 한 단계씩 돌아와요.</p>
+    </div>
+    <div class="home-grid" id="home-grid"></div>
+  </section>
+
+  <main id="stage"></main>
+
+  <footer class="foot">
+    <div class="foot-visit">
+      <span class="visit-pill" id="visitPill" hidden>누적 방문 <b id="visitCount">0</b>회</span>
+    </div>
+    <strong>출처: 조하이유</strong> · 2026-12-28 기준 · 금액·관례는 지역과 집안에 따라 조금씩 달라요. 참고용으로 봐 주세요.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_PREFIX = 'etq2026.';
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ========== 1) 내비게이션 (navStack · ← 뒤로 · ⌂ 홈) ========== */
+  var stage = document.getElementById('stage');
+  var crumbEl = document.getElementById('crumb');
+  var topbarTitle = document.getElementById('topbarTitle');
+  var topbarNav = document.getElementById('topbarNav');
+  var navStack = [];
+  var FOLDERS = [];
+  var FOLDER_BY_ID = {};
+  function addFolder(f) { FOLDERS.push(f); FOLDER_BY_ID[f.id] = f; return f; }
+
+  var homeEntry = { kind: 'home', crumb: '가끔 해서 헷갈리는 경조사', render: function () {} };
+
+  function pushEntry(entry) {
+    var cur = navStack[navStack.length - 1];
+    if (cur) cur.scrollY = window.scrollY || 0;
+    navStack.push(entry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function backEntry() {
+    if (navStack.length <= 1) return;
+    navStack.pop();
+    renderNav();
+    var cur = navStack[navStack.length - 1];
+    try { window.scrollTo(0, (cur && cur.scrollY) || 0); } catch (e) {}
+  }
+  function goHomeEntry() {
+    navStack.length = 0;
+    navStack.push(homeEntry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function folderEntry(f) {
+    return { kind: 'folder', folderId: f.id, crumb: f.name, render: function () { renderFolder(f); } };
+  }
+  function renderNav() {
+    var e = navStack[navStack.length - 1];
+    var home = e.kind === 'home';
+    document.body.classList.toggle('home-mode', home);
+    if (home) {
+      document.body.removeAttribute('data-active-folder');
+    } else {
+      var fid = null;
+      for (var i = navStack.length - 1; i >= 0; i--) {
+        if (navStack[i].folderId) { fid = navStack[i].folderId; break; }
+      }
+      if (fid) document.body.setAttribute('data-active-folder', fid);
+    }
+    topbarTitle.hidden = !home;
+    topbarNav.hidden = home;
+    if (!home) crumbEl.textContent = e.crumb || '';
+    stage.innerHTML = '';
+    if (!home) e.render();
+  }
+  document.getElementById('btnBack').addEventListener('click', backEntry);
+  document.getElementById('btnHome').addEventListener('click', goHomeEntry);
+
+  function renderFolder(f) {
+    if (f.customRender) { f.customRender(stage); return; }
+    stage.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+  }
+
+  /* ========== 2) 카위 공통 (칩 → 내용) ========== */
+  function mountKawi(host, items, accent, initial) {
+    var chips = document.createElement('div');
+    chips.className = 'kawi-chips';
+    var body = document.createElement('div');
+    body.className = 'kawi-body';
+    host.appendChild(chips);
+    host.appendChild(body);
+    var cur = initial || 0;
+    function draw() {
+      for (var i = 0; i < chips.children.length; i++) {
+        var it = items[i], b = chips.children[i];
+        b.className = 'kawi-chip' + (it.tone ? ' is-' + it.tone : '') + (i === cur ? ' on' : '');
+        b.style.background = ''; b.style.borderColor = ''; b.style.color = '';
+        if (!it.tone && i === cur) { b.style.background = accent; b.style.borderColor = accent; b.style.color = '#FFFFFF'; }
+        b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+      }
+      body.innerHTML = '';
+      items[cur].render(body);
+    }
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kawi-chip';
+      b.textContent = it.label;
+      b.addEventListener('click', function () { cur = i; draw(); });
+      chips.appendChild(b);
+    });
+    draw();
+  }
+
+  function renderFolderKawi(host, f, items, accent, initial) {
+    host.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+    var card = document.createElement('section');
+    card.className = 'card kawi-card';
+    host.appendChild(card);
+    mountKawi(card, items, accent, initial);
+  }
+
+  /* ========== 3) 불가능 / 가능 공통 ========== */
+  function ynNo(list) {
+    return '<div class="yn yn-no"><div class="yn-head"><span class="yn-badge">불가능</span><span class="yn-sub">이건 하지 말아요</span></div><ul class="yn-list">' +
+      list.map(function (it) {
+        return '<li><span class="yn-ic" aria-hidden="true">✕</span><div><div class="yn-t">' + it[0] + '</div>' + (it[1] ? '<div class="yn-d">' + it[1] + '</div>' : '') + '</div></li>';
+      }).join('') + '</ul></div>';
+  }
+  function ynYes(list) {
+    return '<div class="yn yn-yes"><div class="yn-head"><span class="yn-badge">가능</span><span class="yn-sub">이렇게 하면 OK</span></div><ul class="yn-list">' +
+      list.map(function (it) {
+        return '<li><span class="yn-ic" aria-hidden="true">✓</span><div><div class="yn-t">' + it[0] + '</div>' + (it[1] ? '<div class="yn-d">' + it[1] + '</div>' : '') + '</div></li>';
+      }).join('') + '</ul></div>';
+  }
+  function stepsHTML(list) {
+    return '<div class="steps">' + list.map(function (s, i) {
+      return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div><div class="step-t">' + s[0] + '</div><div class="step-d">' + s[1] + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ========== 4) 3초 계산기 ========== */
+  function calcWidget(host, cfg) {
+    var state = cfg.groups.map(function (g) { return g.def || 0; });
+    var box = document.createElement('div');
+    box.className = 'calc';
+    host.appendChild(box);
+    function draw() {
+      box.innerHTML = '';
+      cfg.groups.forEach(function (g, gi) {
+        var grp = document.createElement('div');
+        grp.className = 'calc-group';
+        var lb = document.createElement('div');
+        lb.className = 'calc-label';
+        lb.textContent = g.label;
+        grp.appendChild(lb);
+        var opts = document.createElement('div');
+        opts.className = 'opt-grid n' + g.options.length;
+        g.options.forEach(function (o, oi) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt';
+          b.textContent = o;
+          b.setAttribute('aria-pressed', state[gi] === oi ? 'true' : 'false');
+          b.addEventListener('click', function () { state[gi] = oi; draw(); });
+          opts.appendChild(b);
+        });
+        grp.appendChild(opts);
+        box.appendChild(grp);
+      });
+      var r = cfg.compute(state);
+      var out = document.createElement('div');
+      out.className = 'calc-out';
+      out.innerHTML = '<div class="calc-out-k">추천 금액</div>' +
+        '<div class="calc-out-v">' + r.amount + (r.plus ? '+' : '') + '</div>' +
+        '<div class="calc-out-r">' + r.reason + '</div>' +
+        (r.extras && r.extras.length ? '<ul class="calc-out-e">' + r.extras.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul>' : '');
+      box.appendChild(out);
+    }
+    draw();
+  }
+  function man(n) { return n + '만 원'; }
+
+  /* ========== 5) 폴더 1 · 축의금 ========== */
+  var W_BASE = [[5, 5, 10], [5, 10, 15], [10, 15, 20], [20, 30, 50]];
+  function renderWeddingCalc(host) {
+    host.innerHTML = '<h2>3초 금액 계산기</h2><p class="lead">아래에서 <b>관계 · 식사 · 청첩장 모임</b>만 눌러 주세요.</p>';
+    calcWidget(host, {
+      groups: [
+        { label: '관계', options: ['안 친함 · 지인', '보통 (직장·지인)', '친한 친구', '절친 · 가족'], def: 1 },
+        { label: '식사', options: ['식사 안 함', '식사 함', '가족 동반 (2인+)'], def: 1 },
+        { label: '청첩장 모임', options: ['없음', '밥 얻어먹음'], def: 0 }
+      ],
+      compute: function (s) {
+        var r = s[0], m = s[1], mt = s[2];
+        var n = W_BASE[r][m];
+        if (mt === 1 && !(r === 3 && m === 2)) n += (r === 3 ? 10 : 5);
+        var plus = (r === 3 && !(m === 2));
+        var reason = [
+          '안 친한 사이 — 식대·답례품 값만 생각해서 <b>5만 원</b>이 무난해요.',
+          '직장·지인 기본값 <b>10만 원</b>. 식사 안 하면 5만 원도 OK.',
+          '친한 친구는 <b>15~20만 원</b>. 식사 포함이면 15만이 기본.',
+          '절친·가족은 <b>30만 원 이상</b>. 형제·부모는 50~100만 원도.'
+        ][r];
+        var ex = [];
+        if (m === 2) ex.push('2인 이상 동반 → 2인분 기준으로 올렸어요.');
+        else if (m === 1) ex.push('식사(뷔페) 포함 기준이에요.');
+        if (mt === 1 && !(r === 3 && m === 2)) ex.push('청첩장 모임 밥 얻어먹음 → ' + (r === 3 ? '+10만' : '+5만') + ' 원 반영.');
+        ex.push('호텔식장이면 +5만 원 더 생각해요.');
+        return { amount: man(n), plus: plus, reason: reason, extras: ex };
+      }
+    });
+  }
+  function renderWeddingRates(host) {
+    host.innerHTML =
+      '<div class="card-h"><h2>관계별 시세</h2><span class="tag">2026년 한국 기준</span></div>' +
+      '<table class="tbl"><thead><tr><th>관계</th><th class="ta-r">식사 포함 시세</th></tr></thead><tbody>' +
+        '<tr><td><div class="t-main">안 친한 지인</div><div class="t-sub">동네·오랜만에 받은 청첩장</div></td><td class="ta-r t-amt">5만 원</td></tr>' +
+        '<tr><td><div class="t-main">직장 동료 · 보통 지인</div><div class="t-sub">식사 안 하면 5만 원</div></td><td class="ta-r t-amt">10만 원</td></tr>' +
+        '<tr><td><div class="t-main">친한 친구</div><div class="t-sub">밥 얻어먹었으면 +5만 원</div></td><td class="ta-r t-amt">15~20만 원</td></tr>' +
+        '<tr><td><div class="t-main">절친 · 친형제 · 가족</div><div class="t-sub">형제·부모는 50~100만 원도</div></td><td class="ta-r t-amt">30~50만 원+</td></tr>' +
+      '</tbody></table>' +
+      '<div class="callout point">호텔식장 · 뷔페면 <b>+5만 원</b> · 청첩장 모임(식사) 얻어먹었으면 <b>+5만 원</b></div>' +
+      '<div class="rule accent"><span class="r-h">홀수 룰 — 3 · 5 · 7 · 10만 원</span><span class="r-b">전통적으로 홀수(또는 10 단위)로 냅니다. <b>4 · 6 · 8 · 9만 원은 피해요.</b> 10 · 15 · 20 · 30만 원은 그대로 OK.</span></div>' +
+      '<p class="fine">지역·집안·식대 수준에 따라 다를 수 있어요. 참고용 기준입니다.</p>';
+  }
+  function renderWeddingTransfer(host) {
+    host.innerHTML =
+      '<h2>계좌이체 · 불참 팁</h2>' +
+      '<div class="rules">' +
+        '<div class="rule"><span class="r-h">입금자명 — 홍길동축하</span><span class="r-b">본인 이름 + <b>축하</b>. 예금주가 신랑·신부 이름인지 먼저 확인해요.</span></div>' +
+        '<div class="rule"><span class="r-h">메모 — 홍길동 결혼 축하합니다</span><span class="r-b">짧게 한 줄이면 충분해요.</span></div>' +
+        '<div class="rule"><span class="r-h">계좌이체 타이밍</span><span class="r-b">청첩장 받은 뒤 <b>예식 전</b>이나 <b>당일 식 전까지</b>. 모바일 청첩장에 계좌가 적힌 경우가 많아요.</span></div>' +
+        '<div class="rule"><span class="r-h">불참할 때 — 금액</span><span class="r-b">식사 안 한 기준으로 <b>지인 5만 / 친한 친구 10만 / 절친 15만+</b>. 못 가면 <b>문자 한 통</b>은 꼭.</span></div>' +
+        '<div class="rule"><span class="r-h">불참 문자 예시</span><span class="r-b">"못 가서 너무 아쉬워요. 결혼 진심으로 축하해!"</span></div>' +
+        '<div class="rule"><span class="r-h">계좌를 모르면</span><span class="r-b">신랑·신부에게 <b>"축의금 계좌 알려줘"</b>라고 직접 묻기. 이상한 게 아니에요.</span></div>' +
+      '</div>';
+  }
+  addFolder({
+    id: 'wm', name: '축의금', short: '3초 계산기 · 시세 · 계좌이체',
+    intro: '관계·식사·청첩장 모임만 고르면 금액이 바로 나와요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.wm, [
+        { label: '3초 금액 계산기', render: renderWeddingCalc },
+        { label: '관계별 시세', render: renderWeddingRates },
+        { label: '계좌이체 · 불참 팁', render: renderWeddingTransfer }
+      ], '#2563EB', 0);
+    }
+  });
+
+  /* ========== 6) 폴더 2 · 부의금 ========== */
+  var F_BASE = [3, 5, 10, 20];
+  function renderFuneralCalc(host) {
+    host.innerHTML = '<h2>3초 금액 계산기</h2><p class="lead">아래에서 <b>관계 · 조문 방식 · 근조화환</b>만 눌러 주세요.</p>';
+    calcWidget(host, {
+      groups: [
+        { label: '관계', options: ['안 친함 · 지인', '보통 (직장·지인)', '친한 친구', '가족 · 친형제'], def: 1 },
+        { label: '조문 방식', options: ['직접 방문', '못 감 (계좌이체)'], def: 0 },
+        { label: '근조화환', options: ['없음', '별도 (화환 보냄)'], def: 0 }
+      ],
+      compute: function (s) {
+        var r = s[0], how = s[1], fl = s[2];
+        var n = F_BASE[r];
+        var reason = [
+          '안 친한 지인은 <b>3만 원</b>이 기본선이에요.',
+          '직장 동료·보통 관계는 <b>5만 원</b>.',
+          '친한 친구·친척은 <b>10만 원</b>.',
+          '가족·친형제는 <b>20만 원 이상</b>.'
+        ][r];
+        var ex = [];
+        if (how === 1) ex.push('못 가도 금액은 그대로 · 입금자명은 "홍길동조의"로 계좌이체.');
+        else ex.push('직접 조문이 기본 — 봉투는 접수처나 상주에게.');
+        if (fl === 1) ex.push('근조화환 7~15만 원 별도 (봉투와 별개).');
+        ex.push('4 · 6 · 8 · 9만 원은 피해요.');
+        return { amount: man(n), plus: r === 3, reason: reason, extras: ex };
+      }
+    });
+  }
+  function renderFuneralRates(host) {
+    host.innerHTML =
+      '<div class="card-h"><h2>관계별 시세 · 홀수 룰</h2><span class="tag">2026년 한국 기준</span></div>' +
+      '<table class="tbl"><thead><tr><th>관계</th><th class="ta-r">부의금 시세</th></tr></thead><tbody>' +
+        '<tr><td><div class="t-main">안 친한 지인 · 이웃</div><div class="t-sub">봉투만 놓고 나와요</div></td><td class="ta-r t-amt">3만 원</td></tr>' +
+        '<tr><td><div class="t-main">직장 동료 · 보통</div><div class="t-sub">7만 원도 OK</div></td><td class="ta-r t-amt">5만 원</td></tr>' +
+        '<tr><td><div class="t-main">친한 친구 · 친척</div><div class="t-sub">시간 되면 밤샘 조문도</div></td><td class="ta-r t-amt">10만 원</td></tr>' +
+        '<tr><td><div class="t-main">가족 · 친형제 · 부모·자식</div><div class="t-sub">집안 관례를 따르세요</div></td><td class="ta-r t-amt">20~50만 원+</td></tr>' +
+      '</tbody></table>' +
+      '<div class="rule accent"><span class="r-h">홀수 룰 — 3 · 5 · 7 · 10만 원</span><span class="r-b">홀수로 내는 게 관례예요. <b>4 · 6 · 8 · 9만 원은 피해요.</b> 애매하면 5만·10만 원으로.</span></div>' +
+      '<p class="fine">부의금 봉투는 흰 봉투에 謹弔(근조). 장례식장에 봉투 접수처가 있어요.</p>';
+  }
+  function renderFuneralFlower(host) {
+    host.innerHTML =
+      '<h2>근조화환 · 계좌이체</h2>' +
+      '<div class="rules">' +
+        '<div class="rule"><span class="r-h">근조화환 시세 — 7~15만 원</span><span class="r-b">3단 <b>7~10만 원</b> · 4단·대형 <b>12~15만 원</b>. 배송비가 따로인 곳도 있어요.</span></div>' +
+        '<div class="rule"><span class="r-h">리본 문구</span><span class="r-b">위 <b>謹弔</b> · 아래 <b>삼가 故人의 冥福을 빕니다</b> · 보내는 사람 <b>홍길동 拜</b>(또는 회사명).</span></div>' +
+        '<div class="rule"><span class="r-h">주문할 때 알려줄 것</span><span class="r-b">고인 이름 · 상주 이름 · <b>빈소 호실</b> · 조문 전날이나 당일 아침에 주문.</span></div>' +
+        '<div class="rule"><span class="r-h">계좌이체</span><span class="r-b">입금자명 <b>홍길동조의</b> · 메모 <b>삼가 고인의 명복을 빕니다</b>. 유족에게 먼저 "계좌이체로 마음 전해도 될까요?" 문자.</span></div>' +
+        '<div class="rule"><span class="r-h">화환은 봉투와 별개</span><span class="r-b">봉투(부의금)와 화환은 따로예요. 둘 다 보내면 각각 마음으로 전해져요.</span></div>' +
+      '</div>';
+  }
+  addFolder({
+    id: 'fm', name: '부의금', short: '3초 계산기 · 시세 · 근조화환',
+    intro: '관계·조문 방식·화환만 고르면 조의금이 바로 나와요',
+    customRender: function (host) {
+      renderFolderKawi(host, FOLDER_BY_ID.fm, [
+        { label: '3초 금액 계산기', render: renderFuneralCalc },
+        { label: '관계별 시세 · 홀수 룰', render: renderFuneralRates },
+        { label: '근조화환 · 계좌이체', render: renderFuneralFlower }
+      ], '#334155', 0);
+    }
+  });
+
+  /* ========== 7) 폴더 3 · 봉투 쓰는 법 (SVG 도식) ========== */
+  var ENV_TYPES = [
+    { label: '결혼식', hanja: '祝結婚', read: '축 결혼', alt: ['축결혼 · 祝結婚 둘 다 OK'], hy: 92, ry: 120, ay: 142,
+      tip: '한자는 몰라도 괜찮아요 — "축 결혼" 한글로 써도 돼요.',
+      backTip: '뒷면 왼쪽 아래에 세로로 소속·이름. 없으면 이름만 크게.' },
+    { label: '장례식', hanja: '謹弔', read: '근조', alt: ['賻儀 = 부의 · 둘 중 하나만'], hy: 98, ry: 128, ay: 148,
+      tip: '謹弔(근조)와 賻儀(부의) 중 하나만 크게. 흰 봉투를 써요.',
+      backTip: '장례식 봉투 뒷면도 같은 위치 — 왼쪽 아래 세로로 소속·이름.' },
+    { label: '돌잔치', hanja: '祝生日', read: '축 생일', alt: ['첫돌이면 "축 첫돌"도 OK'], hy: 88, ry: 116, ay: 140,
+      tip: '분홍·노란 봉투도 OK. 앞면 한자는 祝生日(축 생일).',
+      backTip: '뒷면 왼쪽 아래에 세로로 소속·이름. 부모 이름으로 내도 돼요.' },
+    { label: '회갑·칠순', hanja: '祝回甲', read: '회갑 · 환갑(61)', alt: ['칠순 祝古稀(70) · 희수 祝喜壽(77)', '팔순 祝八旬(80)'], hy: 84, ry: 112, ay: 134,
+      tip: '회갑 祝回甲 · 칠순 祝古稀 · 희수 祝喜壽 · 팔순 祝八旬 — 나이에 맞는 글자 하나만.',
+      backTip: '뒷면 왼쪽 아래에 세로로 소속·이름. 부부면 두 사람 이름.' }
+  ];
+  function envFrontSvg(t) {
+    var n = t.hanja.length;
+    var size = n >= 3 ? 44 : 56;
+    var ls = n >= 3 ? 8 : 16;
+    var x = 170 - ls / 2;
+    var alt = (t.alt || []).map(function (line, i) {
+      return '<text x="170" y="' + (t.ay + i * 15) + '" text-anchor="middle" class="env-alt">' + line + '</text>';
+    }).join('');
+    return '<svg class="env-svg" viewBox="0 0 340 208" role="img" aria-label="' + t.label + ' 봉투 앞면 — 가운데에 ' + t.hanja + '">' +
+      '<rect x="29" y="27" width="292" height="152" rx="12" class="env-shadow"/>' +
+      '<rect x="24" y="20" width="292" height="152" rx="12" class="env-paper"/>' +
+      '<rect x="33" y="29" width="274" height="134" rx="7" class="env-frame"/>' +
+      '<text x="' + x + '" y="' + t.hy + '" text-anchor="middle" class="env-hanja" font-size="' + size + '" letter-spacing="' + ls + '">' + t.hanja + '</text>' +
+      '<text x="170" y="' + t.ry + '" text-anchor="middle" class="env-read">' + t.read + '</text>' +
+      alt +
+      '<text x="170" y="196" text-anchor="middle" class="env-cap">가운데 · 크게 — 봉투 앞면은 이 한 줄이면 끝</text>' +
+    '</svg>';
+  }
+  function envBackSvg(t) {
+    return '<svg class="env-svg" viewBox="0 0 340 208" role="img" aria-label="' + t.label + ' 봉투 뒷면 — 왼쪽 아래에 세로쓰기로 소속과 이름">' +
+      '<rect x="29" y="27" width="292" height="152" rx="12" class="env-shadow"/>' +
+      '<rect x="24" y="20" width="292" height="152" rx="12" class="env-paper"/>' +
+      '<path d="M 30 26 L 310 26 L 176 102 Q 170 106 164 102 Z" class="env-flap"/>' +
+      '<text x="170" y="54" text-anchor="middle" class="env-flap-note">봉투 입구 — 접착하지 않고 열어 둠</text>' +
+      '<rect x="38" y="94" width="62" height="72" rx="7" class="env-hl"/>' +
+      '<text x="84" y="112" text-anchor="middle" class="env-aff">회</text>' +
+      '<text x="84" y="126" text-anchor="middle" class="env-aff">사</text>' +
+      '<text x="84" y="140" text-anchor="middle" class="env-aff">명</text>' +
+      '<text x="58" y="116" text-anchor="middle" class="env-name">홍</text>' +
+      '<text x="58" y="136" text-anchor="middle" class="env-name">길</text>' +
+      '<text x="58" y="156" text-anchor="middle" class="env-name">동</text>' +
+      '<path d="M 102 130 L 114 130" class="env-lead"/>' +
+      '<text x="120" y="128" class="env-call1">이름 · 소속</text>' +
+      '<text x="120" y="144" class="env-call2">왼쪽 아래에 세로로</text>' +
+      '<text x="170" y="196" text-anchor="middle" class="env-cap">소속은 있을 때만 · 없으면 이름만 크게</text>' +
+    '</svg>';
+  }
+  var BILL_SVG =
+    '<svg class="env-svg" viewBox="0 0 340 120" role="img" aria-label="지폐를 인물 초상이 위로 가게 반 접어 봉투에 넣는 그림">' +
+      '<rect x="20" y="18" width="120" height="46" rx="6" class="bill"/>' +
+      '<circle cx="118" cy="31" r="9" class="bill-face"/>' +
+      '<text x="32" y="38" class="bill-num" font-size="14">10000</text>' +
+      '<line x1="28" y1="56" x2="132" y2="56" class="bill-fold"/>' +
+      '<path d="M 152 42 H 194" class="env-arrow"/>' +
+      '<path d="M 194 35 L 208 42 L 194 49 Z" class="env-arrow-h"/>' +
+      '<rect x="232" y="4" width="56" height="32" rx="4" class="bill"/>' +
+      '<circle cx="277" cy="15" r="6" class="bill-face"/>' +
+      '<rect x="212" y="26" width="106" height="70" rx="8" class="env-paper"/>' +
+      '<line x1="222" y1="34" x2="308" y2="34" class="env-slit"/>' +
+      '<text x="80" y="86" text-anchor="middle" class="env-cap">인물 초상이 위(입구 쪽)</text>' +
+      '<text x="80" y="103" text-anchor="middle" class="env-cap">반으로 접어 봉투에 쏙</text>' +
+      '<text x="265" y="112" text-anchor="middle" class="env-cap">봉투 입구는 열어 둬요</text>' +
+    '</svg>';
+
+  function renderEnvelopeFolder(host) {
+    var f = FOLDER_BY_ID.env;
+    host.innerHTML = '<div class="folder-head"><h1>' + f.name + '</h1><p>' + f.intro + '</p></div>';
+    var card = document.createElement('section');
+    card.className = 'card';
+    var row1 = document.createElement('div');
+    row1.className = 'kawi-chips';
+    var row2 = document.createElement('div');
+    row2.className = 'kawi-chips';
+    row2.style.marginTop = '6px';
+    var body = document.createElement('div');
+    body.className = 'kawi-body';
+    card.appendChild(row1);
+    card.appendChild(row2);
+    card.appendChild(body);
+    host.appendChild(card);
+    var ti = 0, side = 0;
+    var ACC = '#7C3AED';
+    function draw() {
+      var i, b;
+      for (i = 0; i < row1.children.length; i++) {
+        b = row1.children[i];
+        b.className = 'kawi-chip' + (i === ti ? ' on' : '');
+        b.style.background = ''; b.style.borderColor = ''; b.style.color = '';
+        if (i === ti) { b.style.background = ACC; b.style.borderColor = ACC; b.style.color = '#FFFFFF'; }
+        b.setAttribute('aria-pressed', i === ti ? 'true' : 'false');
+      }
+      for (i = 0; i < row2.children.length; i++) {
+        b = row2.children[i];
+        b.className = 'kawi-chip' + (i === side ? ' on' : '');
+        b.style.background = ''; b.style.borderColor = ''; b.style.color = '';
+        if (i === side) { b.style.background = '#0F172A'; b.style.borderColor = '#0F172A'; b.style.color = '#FFFFFF'; }
+        b.setAttribute('aria-pressed', i === side ? 'true' : 'false');
+      }
+      var t = ENV_TYPES[ti];
+      body.innerHTML =
+        '<div class="env-head"><span class="env-badge">' + (side === 0 ? '앞면' : '뒷면') + '</span><span class="env-title">' + t.label + ' 봉투 ' + (side === 0 ? '앞면' : '뒷면') + '</span></div>' +
+        (side === 0 ? envFrontSvg(t) : envBackSvg(t)) +
+        '<p class="env-tip">' + (side === 0 ? t.tip : t.backTip) + '</p>';
+    }
+    ENV_TYPES.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kawi-chip';
+      b.textContent = t.label;
+      b.addEventListener('click', function () { ti = i; draw(); });
+      row1.appendChild(b);
+    });
+    ['앞면', '뒷면'].forEach(function (lb, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kawi-chip';
+      b.textContent = lb;
+      b.addEventListener('click', function () { side = i; draw(); });
+      row2.appendChild(b);
+    });
+    draw();
+
+    var rulesCard = document.createElement('section');
+    rulesCard.className = 'card';
+    rulesCard.innerHTML =
+      '<h2>돈 넣는 방향 · 새 지폐 vs 구권</h2>' +
+      BILL_SVG +
+      '<div class="rules">' +
+        '<div class="rule"><span class="r-h">돈 접는 방향</span><span class="r-b">반으로 접어 <b>인물 초상이 위(봉투 입구 쪽)</b>로. 받는 사람이 꺼낼 때 바로 보여요.</span></div>' +
+        '<div class="rule"><span class="r-h">새 지폐 vs 구권</span><span class="r-b"><b>경사(결혼·돌·회갑)는 새 지폐</b>, <b>조사(장례)는 구권</b>.</span></div>' +
+        '<div class="rule"><span class="r-h">봉투 입구</span><span class="r-b">접착하지 말고 <b>열어 둬요</b>. 위쪽으로 열리는 봉투가 기본.</span></div>' +
+        '<div class="rule"><span class="r-h">안 적는 게 좋은 말</span><span class="r-b"><b>축의금·부조금</b> 같은 단어 X · "많이 드세요·행복하세요" 덕담 X → <b>한자 + 이름·소속만</b>.</span></div>' +
+      '</div>';
+    host.appendChild(rulesCard);
+  }
+  addFolder({
+    id: 'env', name: '봉투 쓰는 법', short: '앞·뒷면 실제 도식 4종',
+    intro: '결혼식·장례식·돌잔치·회갑 봉투 앞뒷면을 그림으로 봐요',
+    customRender: renderEnvelopeFolder
+  });
+
+  /* ========== 8) 폴더 4 · 장례식 매너 ========== */
+  var FUNERAL = {
+    no: [
+      ['건배 · "짠" 하기', '술자리처럼 들려요'],
+      ['큰 소리로 웃거나 잡담', '빈소는 조용히'],
+      ['"왜 돌아가셨어요?" 묻기', '유족이 가장 꺼리는 말'],
+      ['빨강·노랑·화려한 복장', '맨발·슬리퍼도 안 돼요'],
+      ['손님끼리 오래 붙잡고 수다', '5~10분 인사 후 자리 비키기'],
+      ['고인·유족 사진 찍기', '유족 동의 없이 절대 X'],
+      ['"수고하셨습니다" 인사', '상주에게는 "삼가 조의를 표합니다"']
+    ],
+    yes: [
+      ['검은·어두운 정장', '급하면 무채색 단정복 + 검은 양말'],
+      ['조용히 목례 후 짧은 위로', '"삼가 조의를 표합니다"'],
+      ['분향 — 향 1~3개', '입으로 불지 말고 손으로 흔들어 끄기'],
+      ['헌화 — 꽃봉오리가 영정 쪽', '국화를 영정 쪽으로 뉘어 놓기'],
+      ['조문은 5~10분', '상주가 지치지 않게'],
+      ['식사·음료는 조용히', '빈소 국수·커피 정도만']
+    ]
+  };
+  function renderFuneralManner(host) {
+    renderFolderKawi(host, FOLDER_BY_ID.fun, [
+      { label: '불가능', tone: 'red', render: function (h) { h.innerHTML = ynNo(FUNERAL.no); } },
+      { label: '가능', tone: 'green', render: function (h) { h.innerHTML = ynYes(FUNERAL.yes); } },
+      { label: '절 순서', render: function (h) {
+          h.innerHTML =
+            '<h2>절 순서 — 3단계</h2>' +
+            stepsHTML([
+              ['헌화 · 분향', '헌화는 꽃봉오리가 영정 쪽 · 분향은 향 1~3개, 입으로 불지 말고 손으로 흔들어 끄기'],
+              ['절 — 영정 앞 2번 · 상주와 맞절 1번', '남자 2번 · 여자 1번(또는 상황에 맞게 2번) → 상주와 맞절 1번'],
+              ['묵념', '잠시 고개 숙여 묵념하고 조용히 물러나기']
+            ]) +
+            '<div class="callout point">기독교 · 천주교는 <b>절 대신 헌화 · 기도 · 묵념</b>으로 해요.</div>' +
+            '<p class="fine">상주가 맞절로 답해요. 향이 없으면 헌화만, 꽃이 없으면 분향만 해도 OK.</p>';
+        } },
+      { label: '호칭 · 위로', render: function (h) {
+          h.innerHTML =
+            '<h2>빈소 호칭 · 위로 한마디</h2>' +
+            '<div class="phrase-list">' +
+              '<div class="phrase">삼가 조의를 표합니다</div>' +
+              '<div class="phrase">얼마나 상심이 크십니까</div>' +
+              '<div class="phrase">고인의 명복을 빕니다</div>' +
+            '</div>' +
+            '<div class="rules">' +
+              '<div class="rule"><span class="r-h">호칭</span><span class="r-b">상주에게는 <b>"상주님"</b> 또는 평소 관계 호칭으로.</span></div>' +
+              '<div class="rule"><span class="r-h">긴 말 X — 한마디면 충분</span><span class="r-b">맞절 후 5초 인사. 손을 잡고 오래 붙잡지 않기.</span></div>' +
+              '<div class="rule"><span class="r-h">이 말은 X</span><span class="r-b">"왜 돌아가셨어요?" · "수고하셨습니다" · "고생하셨습니다"</span></div>' +
+            '</div>';
+        } }
+    ], '#0F172A', 0);
+  }
+  addFolder({
+    id: 'fun', name: '장례식 매너', short: '불가능/가능 · 절 순서 · 호칭',
+    intro: '불가능은 빨강, 가능은 초록 — 절 순서와 위로 한마디까지',
+    customRender: renderFuneralManner
+  });
+
+  /* ========== 9) 폴더 5 · 결혼식 매너 ========== */
+  var WEDDING = {
+    no: [
+      ['올화이트·아이보리·연베이지 원피스', '신부와 겹쳐요 — 하객이 다 신부처럼 보여요'],
+      ['슬리퍼·운동복·과한 노출', '세미정장이 기본'],
+      ['지각해서 입장 중 끼어들기', '식 시작 후엔 문 앞에서 대기'],
+      ['신랑·신부 앞에서 다른 결혼·이혼 얘기', '최악의 화제'],
+      ['축의금 봉투에 이름 누락', '누가 냈는지 몰라요'],
+      ['단체사진 시간에 자리 이탈', '촬영 안내에 맞춰 줄 서기']
+    ],
+    yes: [
+      ['세미정장·단정 원피스', '네이비·차콜·파스텔 (화이트는 피함)'],
+      ['식 시작 20~30분 전 도착', '주차·접수 여유'],
+      ['뷔페 전 포토존·신부대기실 인사 완료', '배고파도 순서 지키기'],
+      ['가족·친구 단체사진 미리 줄 맞추기', '촬영 안내에 빨리'],
+      ['축의금은 방명록 옆 접수처에', '봉투 이름 확인'],
+      ['신부대기실 인사는 짧게', '신부·신랑·양가 부모에게']
+    ]
+  };
+  var WED_STEPS = [
+    ['도착 — 20~30분 전', '주차·접수 여유'],
+    ['방명록 · 축의금 접수', '봉투 이름 확인'],
+    ['신부대기실 인사', '신부·신랑·양가 부모'],
+    ['본식', '입장 중에는 문 앞 대기'],
+    ['원판사진', '단체 촬영 줄 맞추기'],
+    ['식사', '뷔페']
+  ];
+  function flowCheck(host, group, steps) {
+    var wrap = document.createElement('div');
+    wrap.className = 'flow';
+    steps.forEach(function (st, i) {
+      var key = STORE_PREFIX + 'chk.' + group + '.' + i;
+      var lab = document.createElement('label');
+      lab.className = 'flow-item';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'flow-cb';
+      try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+      var num = document.createElement('span');
+      num.className = 'flow-num';
+      num.textContent = String(i + 1);
+      var tx = document.createElement('span');
+      tx.className = 'flow-tx';
+      tx.innerHTML = '<b>' + st[0] + '</b><span>' + st[1] + '</span>';
+      cb.addEventListener('change', function () {
+        try { if (cb.checked) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch (e) {}
+        lab.classList.toggle('done', cb.checked);
+        updateCnt();
+      });
+      lab.appendChild(cb);
+      lab.appendChild(num);
+      lab.appendChild(tx);
+      wrap.appendChild(lab);
+    });
+    host.appendChild(wrap);
+    var cnt = document.createElement('p');
+    cnt.className = 'fine flow-cnt';
+    host.appendChild(cnt);
+    function updateCnt() {
+      var n = 0, all = wrap.querySelectorAll('.flow-cb');
+      for (var i = 0; i < all.length; i++) if (all[i].checked) n++;
+      cnt.textContent = n === all.length ? '동선 완료! 👍' : '체크 ' + n + '/' + all.length + ' — 누르면 체크돼요';
+    }
+    updateCnt();
+  }
+  function renderWeddingManner(host) {
+    renderFolderKawi(host, FOLDER_BY_ID.wed, [
+      { label: '불가능', tone: 'red', render: function (h) { h.innerHTML = ynNo(WEDDING.no); } },
+      { label: '가능', tone: 'green', render: function (h) { h.innerHTML = ynYes(WEDDING.yes); } },
+      { label: '하객 동선 체크', render: function (h) {
+          h.innerHTML = '<h2>하객 동선 체크</h2><p class="lead">도착부터 식사까지 순서대로 누르면 체크돼요.</p>';
+          flowCheck(h, 'wedding', WED_STEPS);
+        } }
+    ], '#DB2777', 0);
+  }
+  addFolder({
+    id: 'wed', name: '결혼식 매너', short: '불가능/가능 · 하객 동선',
+    intro: '불가능은 빨강, 가능은 초록 — 하객 동선 6단계까지',
+    customRender: renderWeddingManner
+  });
+
+  /* ========== 10) 폴더 6 · 돌잔치 · 백일 ========== */
+  var DOL = {
+    no: [
+      ['돌잡이 진행 중 자리 지나다니기', '카메라 앞을 가리지 않기'],
+      ['아기 얼굴 받아서 무단 SNS·단체방 공개', '부모 허락이 먼저'],
+      ['아기 손·얼굴 만지기 · 뽀뽀', '면역이 약해요'],
+      ['"돌잔치 비용 얼마 들었어?" 돈 얘기', '민감한 질문'],
+      ['안 간다고 말 없이 노쇼', '못 가면 미리 말하고 마음 전하기'],
+      ['봉투에 이름 안 쓰기', '누가 축하했는지 알 수 있게'],
+      ['작은 아기 옷 선물', '금방 커서 못 입혀요']
+    ],
+    yes: [
+      ['식 시작 10~15분 전 도착', '아기 낮잠 시간 배려'],
+      ['단체사진은 진행 순서에 맞춰 빠르게', '아기 컨디션 좋을 때'],
+      ['얼굴 사진은 부모 OK 받은 것만', '공개 범위 확인'],
+      ['봉투에 소속·이름 꼭', '축의도 예쁘게'],
+      ['"건강하게 잘 커줘" 짧은 덕담', '긴 말은 자리로'],
+      ['아기 용품은 부모에게 먼저 확인', '중복 선물 방지']
+    ]
+  };
+  function renderDolFolder(host) {
+    renderFolderKawi(host, FOLDER_BY_ID.dol, [
+      { label: '불가능', tone: 'red', render: function (h) { h.innerHTML = ynNo(DOL.no); } },
+      { label: '가능', tone: 'green', render: function (h) { h.innerHTML = ynYes(DOL.yes); } },
+      { label: '금액 기준', render: function (h) {
+          h.innerHTML =
+            '<div class="card-h"><h2>관계별 금액 기준</h2><span class="tag">2026년 한국 기준</span></div>' +
+            '<table class="tbl"><thead><tr><th>관계</th><th class="ta-r">돌 · 백일 시세</th></tr></thead><tbody>' +
+              '<tr><td><div class="t-main">보통 (지인·동료)</div><div class="t-sub">백일은 5만 원도 OK</div></td><td class="ta-r t-amt">5~10만 원</td></tr>' +
+              '<tr><td><div class="t-main">친함 (친구·가까운 지인)</div></td><td class="ta-r t-amt">10~20만 원</td></tr>' +
+              '<tr><td><div class="t-main">가족 (친척·삼촌·이모)</div><div class="t-sub">또는 돌반지</div></td><td class="ta-r t-amt">20~30만 원+</td></tr>' +
+            '</tbody></table>' +
+            '<div class="callout point">백일은 <b>5만 원</b>, 첫돌은 <b>10만 원</b>이 가장 무난해요.</div>' +
+            '<p class="fine">식사·답례품이 있는 잔치면 식대를 생각해 한 단 올려도 OK.</p>';
+        } },
+      { label: '인기 선물', render: function (h) {
+          h.innerHTML =
+            '<h2>인기 선물 리스트</h2>' +
+            '<div class="gift-grid">' +
+              '<div class="gift"><span class="g-name">현금 (봉투)</span><span class="g-s">가장 확실한 선물</span></div>' +
+              '<div class="gift"><span class="g-name">돌반지</span><span class="g-s">금 시세 확인 · 1돈</span></div>' +
+              '<div class="gift"><span class="g-name">기저귀 · 물티슈</span><span class="g-s">L~XL 큰 사이즈</span></div>' +
+              '<div class="gift"><span class="g-name">백화점 상품권</span><span class="g-s">부모가 골라 쓰게</span></div>' +
+              '<div class="gift"><span class="g-name">아기 옷</span><span class="g-s">12~24개월 큰 사이즈</span></div>' +
+              '<div class="gift"><span class="g-name">이유식 식기 · 장난감</span><span class="g-s">부모에게 미리 확인</span></div>' +
+            '</div>' +
+            '<p class="fine">향초·향 강한 화장품, 봉제인형은 아기에게 부담이 될 수 있어요.</p>';
+        } }
+    ], '#D97706', 0);
+  }
+  addFolder({
+    id: 'dol', name: '돌잔치 · 백일', short: '불가능/가능 · 금액 · 선물',
+    intro: '불가능/가능, 관계별 금액, 인기 선물까지 한 번에',
+    customRender: renderDolFolder
+  });
+
+  /* ========== 11) 폴더 7 · 집들이 · 기타 ========== */
+  var HOUSE_TOPICS = [
+    {
+      label: '집들이',
+      no: [
+        ['칼 · 가위 같은 날카로운 선물', '사이를 자른다는 속설 — 꼭 줘야 하면 동전·용돈을 같이'],
+        ['빈 지갑', '돈이 나간다는 속설 — 지갑은 동전·용돈 넣어서'],
+        ['향 강한 방향제 · 향초', '집 냄새와 부딪히고 두통 유발'],
+        ['빈손으로 방문', '작은 실용품이라도 들고 가요'],
+        ['"집값·전세 얼마야?" 캐묻기', '민감한 이야기 — 먼저 꺼내지 않기'],
+        ['집 안 구석구석 문 열어 보기', '초대된 공간만, 허락 없이 열지 않기']
+      ],
+      yes: [
+        ['휴지 · 세제 · 키친타월 · 쌀', '가장 실용적인 기본 선물'],
+        ['"필요한 거 있어?" 미리 묻기', '주인 부담을 덜어 주는 센스'],
+        ['향 없는 실용 선물 — 행주 · 수저세트', '집 냄새와 안 겹치는 게 좋아요'],
+        ['음식은 미리 물어보고', '남으면 주인 부담 — 유통기한 긴 것으로'],
+        ['신발 정리하고 1~2시간 안에 인사', '집은 주인의 공간이에요'],
+        ['초대해 준 주인에게 감사 한마디', '"초대해 줘서 고마워~"']
+      ],
+      money:
+        '<div class="gift-grid">' +
+          '<div class="gift"><span class="g-k">보통</span><span class="g-v">3~5만 원</span></div>' +
+          '<div class="gift"><span class="g-k">친한 사이</span><span class="g-v">10만 원</span></div>' +
+        '</div>' +
+        '<div class="rules">' +
+          '<div class="rule"><span class="r-h">추천 선물</span><span class="r-b">휴지·세제·키친타월 <b>실용 세트</b> · 고급 행주·수저세트 · 관리 쉬운 화분 · 와인·디저트 · 백화점 상품권</span></div>' +
+          '<div class="rule"><span class="r-h">돈으로?</span><span class="r-b">현금·상품권 <b>5만 원</b>도 OK. 아주 가까운 사이면 10만 원.</span></div>' +
+        '</div>'
+    },
+    {
+      label: '칠순·팔순',
+      no: [
+        ['흰 꽃 · 국화', '조문 꽃과 헷갈려요 — 밝은 색 꽃으로'],
+        ['"연세 많으시다" 나이 강조', '어르신 앞에서는 "건강하세요"로'],
+        ['검정·흰색 옷', '경사엔 따뜻한 색·단정한 옷'],
+        ['담배·술 권하기', '어르신 건강 먼저'],
+        ['어르신 앞에서 오래 붙잡기', '피곤하시니 짧게 인사하고 자리 비키기'],
+        ['값비싼 선물로 부담 주기', '과한 선물은 오히려 죄송해요']
+      ],
+      yes: [
+        ['밝은 색 꽃다발 — 빨강·노랑·분홍', '카네이션·장미·난'],
+        ['따뜻한 색 단정복', '네이비·베이지·파스텔'],
+        ['건강식품 · 상품권', '홍삼·유산균·백화점 상품권'],
+        ['"오래오래 건강하세요" 짧은 덕담', '긴 말은 자리로'],
+        ['가족 단체사진', '어르신을 가운데로'],
+        ['식사·손님 배웅 빠지지 않기', '주인공은 어르신']
+      ],
+      money:
+        '<div class="gift-grid">' +
+          '<div class="gift"><span class="g-k">지인·친척</span><span class="g-v">10~20만 원</span></div>' +
+          '<div class="gift"><span class="g-k">가족 (자녀·손주)</span><span class="g-v">20~30만 원+</span></div>' +
+        '</div>' +
+        '<div class="rules">' +
+          '<div class="rule"><span class="r-h">추천 선물</span><span class="r-b">현금·상품권 · 홍삼·건강식품 · 밝은 꽃다발 · 가족 여행·식사 대접</span></div>' +
+          '<div class="rule"><span class="r-h">봉투 앞면</span><span class="r-b">칠순 <b>祝古稀</b> · 팔순 <b>祝八旬</b> · 희수 <b>祝喜壽</b></span></div>' +
+        '</div>'
+    },
+    {
+      label: '개업',
+      no: [
+        ['흰 국화 · 조의 화환', '축하 자리엔 밝은 꽃·쌀 화환'],
+        ['"망하면 어쩌려고" 같은 조크', '불길한 말은 금지'],
+        ['권리금·임대료·빚 캐묻기', '장사 얘기는 사장님이 먼저'],
+        ['개업 첫날 늦게 방문', '오전에 방문해 첫 손님 돼 주기'],
+        ['빈손으로 와서 이것저것 요구', '단골이라면 살 수 있는 걸 사기'],
+        ['오래 앉아 장사 방해', '인사하고 자리 비켜주기']
+      ],
+      yes: [
+        ['화환 · 화분 · 쌀 화환', '리본에 祝開業 · 開業大吉'],
+        ['개업 오전에 방문', '첫 손님은 힘이 돼요'],
+        ['실제로 물건 사서 응원', '작은 구매가 큰 응원'],
+        ['짧게 축하 인사', '"번창하세요" 한마디면 충분'],
+        ['온라인 홍보 링크 공유', '가게 소식 단체방·SNS에 소개'],
+        ['개업 선물은 사장님 취향 확인', '인테리어와 안 맞을 수 있어요']
+      ],
+      money:
+        '<div class="gift-grid">' +
+          '<div class="gift"><span class="g-k">보통</span><span class="g-v">5만 원</span></div>' +
+          '<div class="gift"><span class="g-k">친한 사이</span><span class="g-v">10~20만 원</span></div>' +
+        '</div>' +
+        '<div class="rules">' +
+          '<div class="rule"><span class="r-h">추천 선물</span><span class="r-b">화환·화분·쌀 화환(리본 <b>祝開業</b> · 7~15만 원) · 상품권 · 사무용품(취향 확인) · 개업 첫 구매</span></div>' +
+        '</div>'
+    },
+    {
+      label: '출산',
+      no: [
+        ['예고 없는 병원 면회', '산모가 쉬어야 해요 — "면회 가능해?" 먼저'],
+        ['아기 손·얼굴 만지기', '신생아 면역이 약해요'],
+        ['"둘째는 언제?" · 성별 캐묻기', '민감한 질문'],
+        ['작은 사이즈 아기 옷', '금방 커서 못 입혀요'],
+        ['"살 많이 빠졌겠네" 외모 언급', '산모는 예민해질 수 있어요'],
+        ['봉투에 이름 누락', '누가 보냈는지 알 수 있게']
+      ],
+      yes: [
+        ['"면회 가능해?" 먼저 묻기', '보통 생후 1~2주 뒤에'],
+        ['마스크 · 손 소독 후 짧게', '5~10분이면 충분'],
+        ['기저귀 · 물티슈 · 상품권', '한 사이즈 큰 기저귀'],
+        ['축하 문자는 먼저 보내기', '답장이 없어도 괜찮아요'],
+        ['아기 얼굴 사진은 허락받고 공유', '부모 마음을 먼저'],
+        ['출산 축하는 부모에게', '산모 휴식이 최우선']
+      ],
+      money:
+        '<div class="gift-grid">' +
+          '<div class="gift"><span class="g-k">보통</span><span class="g-v">5~10만 원</span></div>' +
+          '<div class="gift"><span class="g-k">친한 사이</span><span class="g-v">10~20만 원</span></div>' +
+        '</div>' +
+        '<div class="rules">' +
+          '<div class="rule"><span class="r-h">추천 선물</span><span class="r-b">기저귀(한 사이즈 큰 것) · 물티슈 · 아기옷 <b>6~12개월</b> · 상품권 · 이유식 식기</span></div>' +
+        '</div>'
+    },
+    {
+      label: '병문안',
+      no: [
+        ['감기·발열 등 증상 있으면 방문', '환자에게 옮길 수 있어요'],
+        ['예고 없는 방문 · 30분 이상 체류', '환자가 쉬어야 해요'],
+        ['꽃 · 향 강한 화장품', '룸 냄새·알레르기 — 국화도 피하기'],
+        ['"나도 그런 병 앓았는데" 병원 얘기', '불안감만 키워요'],
+        ['사진 찍어 SNS 공개', '동의 없이 절대 X'],
+        ['종교 권유 · 건강 정보 훈수', '조용히 곁에 있는 것만으로 충분']
+      ],
+      yes: [
+        ['"언제 잠깐 볼 수 있어?" 예약', '10~20분 짧게'],
+        ['마스크 · 손 소독', '환자 보호'],
+        ['조용한 목소리 · 밝은 표정', '무거운 얘기는 금지'],
+        ['티슈 · 생수 · 회복 간식', '병원에서 허용되는 것'],
+        ['"빨리 나아서 밥 먹으러 가요"', '회복 후 약속'],
+        ['상품권 · 작은 선물', '현금보다 가벼운 마음']
+      ],
+      money:
+        '<div class="gift-grid">' +
+          '<div class="gift"><span class="g-k">평균 선물값</span><span class="g-v">3~5만 원</span></div>' +
+          '<div class="gift"><span class="g-k">현금은?</span><span class="g-v">가까운 사이만</span></div>' +
+        '</div>' +
+        '<div class="rules">' +
+          '<div class="rule"><span class="r-h">추천 선물</span><span class="r-b">티슈 · 물티슈 · 생수 · 회복 간식(병원 허용 확인) · 상품권 · 환자 좋아하는 잡지·책</span></div>' +
+        '</div>'
+    }
+  ];
+  function renderHouseFolder(host) {
+    renderFolderKawi(host, FOLDER_BY_ID.house, HOUSE_TOPICS.map(function (t) {
+      return {
+        label: t.label,
+        render: function (b) {
+          mountKawi(b, [
+            { label: '불가능', tone: 'red', render: function (h) { h.innerHTML = ynNo(t.no); } },
+            { label: '가능', tone: 'green', render: function (h) { h.innerHTML = ynYes(t.yes); } },
+            { label: '금액 · 선물', render: function (h) { h.innerHTML = t.money; } }
+          ], '#059669', 0);
+        }
+      };
+    }), '#059669', 0);
+  }
+  addFolder({
+    id: 'house', name: '집들이 · 기타', short: '집들이 · 칠순 · 개업 · 출산 · 병문안',
+    intro: '집들이·칠순·개업·출산·병문안을 골라서 불가능/가능만 봐요',
+    customRender: renderHouseFolder
+  });
+
+  /* ========== 12) 폴더 8 · 복사 멘트 ========== */
+  var COPY_CATS = [
+    { label: '결혼 축하', msgs: [
+      { tone: 0, tag: '편한 반말', text: '야 결혼 축하해!! 🎉 드디어 가는구나 ㅋㅋ 두 사람 행복하게 오래오래 잘 살아~' },
+      { tone: 1, tag: '깔끔한 존댓말', text: '결혼 진심으로 축하드려요! 두 분 앞날에 행복만 가득하길 바랄게요 😊' },
+      { tone: 2, tag: '어른·상사용 격식체', text: '결혼을 진심으로 축하드립니다. 백년해로하시길 빌며, 뵙고 인사드리겠습니다.' }
+    ] },
+    { label: '장례 위로', msgs: [
+      { tone: 0, tag: '편한 반말', text: '삼가 조의를 표해. 마음 많이 힘들 텐데 곁에 있어 줄게.' },
+      { tone: 1, tag: '깔끔한 존댓말', text: '삼가 고인의 명복을 빕니다. 마음이 많이 힘드실 텐데 조심히 잘 다녀오세요.' },
+      { tone: 2, tag: '어른·상사용 격식체', text: '삼가 조의를 표합니다. 고인의 명복을 빌며 유족께 깊은 위로를 전합니다.' }
+    ] },
+    { label: '돌잔치', msgs: [
+      { tone: 0, tag: '편한 반말', text: '우리 아기 첫돌 축하해!! 🎂 건강하게 잘 커줘서 고마워~' },
+      { tone: 1, tag: '깔끔한 존댓말', text: '첫돌 축하드려요! 아기가 건강하고 밝게 자라서 정말 기뻐요 😊' },
+      { tone: 2, tag: '어른·상사용 격식체', text: '첫돌을 진심으로 축하드립니다. 아기의 앞날에 건강과 행복이 가득하길 빕니다.' }
+    ] },
+    { label: '출산', msgs: [
+      { tone: 0, tag: '편한 반말', text: '축하해!! 🎉 건강하게 잘 태어나줘서 다행이야. 산모님도 수고 많았어!' },
+      { tone: 1, tag: '깔끔한 존댓말', text: '출산 진심으로 축하드려요! 산모님과 아기가 모두 건강하다니 정말 기뻐요 😊' },
+      { tone: 2, tag: '어른·상사용 격식체', text: '출산을 진심으로 축하드립니다. 산모님과 아기의 건강을 빕니다.' }
+    ] },
+    { label: '승진·개업', subs: [
+      { label: '승진', msgs: [
+        { tone: 0, tag: '편한 반말', text: '승진 축하해!! 👍 이제 더 높이 가자~ 한턱 쏴라 ㅋㅋ' },
+        { tone: 1, tag: '깔끔한 존댓말', text: '승진 진심으로 축하드려요! 그동안 노력의 결실을 맺으셨네요 👏' },
+        { tone: 2, tag: '어른·상사용 격식체', text: '승진을 진심으로 축하드립니다. 새 자리에서도 건승하시길 빕니다.' }
+      ] },
+      { label: '개업', msgs: [
+        { tone: 0, tag: '편한 반말', text: '개업 축하해!! 🎉 대박 나자~ 자주 놀러 갈게!' },
+        { tone: 1, tag: '깔끔한 존댓말', text: '개업 진심으로 축하드려요! 사업 번창하시길 바랄게요 😊' },
+        { tone: 2, tag: '어른·상사용 격식체', text: '개업을 진심으로 축하드립니다. 사업의 번창을 기원합니다.' }
+      ] }
+    ] },
+    { label: '병문안', msgs: [
+      { tone: 0, tag: '편한 반말', text: '많이 아팠지... 푹 쉬고 얼른 나아! 회복되면 밥 먹으러 가자 😊' },
+      { tone: 1, tag: '깔끔한 존댓말', text: '많이 놀라셨죠. 푹 쉬시면서 빨리 쾌차하시길 바랄게요. 필요한 거 있으면 말씀해 주세요.' },
+      { tone: 2, tag: '어른·상사용 격식체', text: '부디 푹 쉬시어 조속히 쾌차하시길 빕니다. 회복되시면 뵙겠습니다.' }
+    ] }
+  ];
+  function renderMsgList(host, msgs) {
+    host.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = 'msg-list';
+    msgs.forEach(function (m) {
+      var card = document.createElement('div');
+      card.className = 'msg';
+      var top = document.createElement('div');
+      top.className = 'msg-top';
+      var tag = document.createElement('span');
+      tag.className = 'msg-tag tone-' + m.tone;
+      tag.textContent = m.tag;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '복사';
+      btn.setAttribute('aria-label', m.tag + ' 메시지 복사');
+      btn.addEventListener('click', function () { copyText(m.text, btn, txt); });
+      top.appendChild(tag);
+      top.appendChild(btn);
+      var txt = document.createElement('div');
+      txt.className = 'msg-text';
+      txt.textContent = m.text;
+      card.appendChild(top);
+      card.appendChild(txt);
+      wrap.appendChild(card);
+    });
+    host.appendChild(wrap);
+    var hint = document.createElement('p');
+    hint.className = 'fine';
+    hint.textContent = '복사 버튼을 누르고 카톡에 붙여넣으면 끝! 버튼이 안 되면 문구를 길게 눌러 직접 복사해요.';
+    host.appendChild(hint);
+  }
+  function renderCopyFolder(host) {
+    renderFolderKawi(host, FOLDER_BY_ID.copy, COPY_CATS.map(function (c) {
+      return {
+        label: c.label,
+        render: function (b) {
+          if (c.subs) {
+            mountKawi(b, c.subs.map(function (s) {
+              return { label: s.label, render: function (h) { renderMsgList(h, s.msgs); } };
+            }), '#0891B2', 0);
+          } else {
+            renderMsgList(b, c.msgs);
+          }
+        }
+      };
+    }), '#0891B2', 0);
+  }
+  addFolder({
+    id: 'copy', name: '복사 멘트', short: '카톡 멘트 1탭 복사 21개',
+    intro: '반말 · 존댓말 · 격식체를 골라 1탭으로 복사해요',
+    customRender: renderCopyFolder
+  });
+
+  /* ========== 13) 복사 · 토스트 ========== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1700);
+  }
+  function copyText(text, btn, textEl) {
+    function selectText() {
+      try {
+        if (!textEl) return;
+        var r = document.createRange();
+        r.selectNodeContents(textEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+    }
+    function done(ok) {
+      if (ok) {
+        showToast('복사됨! 카톡에 붙여넣기');
+        if (btn) {
+          btn.textContent = '복사됨!';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+        }
+      } else {
+        selectText();
+        if (btn) btn.textContent = '길게 눌러 복사';
+        showToast('문구를 선택했어요 — 길게 눌러 복사해 주세요');
+      }
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+      } else {
+        fallback();
+      }
+    } catch (e) { fallback(); }
+  }
+
+  /* ========== 14) 홈 타일 & 시작 ========== */
+  (function buildHome() {
+    var grid = document.getElementById('home-grid');
+    FOLDERS.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'folder-tile';
+      b.setAttribute('data-folder', f.id);
+      b.innerHTML = '<span class="ft-name">' + f.name + '</span><span class="ft-desc">' + f.short + '</span>';
+      b.addEventListener('click', function () { pushEntry(folderEntry(f)); });
+      grid.appendChild(b);
+    });
+  })();
+
+  navStack.push(homeEntry);
+  renderNav();
+})();
+</script>
+<script>
+/* 방문자 수 카운터 — Abacus(abacus.jasoncameron.dev) 무료 JSON 카운터. 가입·키·쿠키·개인정보 수집 없음.
+   같은 탭 새로고침은 sessionStorage로 중복 집계하지 않고, 오프라인·차단 등 실패 시 조용히 숨김. */
+(function () {
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  var NS = 'johiyoutrip.github.io', KEY = 'event-visits';
+  var FLAG = 'johiyoutrip.eventVisitCounted';
+  var pill = document.getElementById('visitPill');
+  var out = document.getElementById('visitCount');
+  if (!pill || !out || !window.fetch) return;
+  var counted = false;
+  try { counted = sessionStorage.getItem(FLAG) === '1'; } catch (e) {}
+  var url = BASE + (counted ? 'get/' : 'hit/') + NS + '/' + KEY;
+  fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var n = data && Number(data.value);
+      if (typeof n !== 'number' || !isFinite(n)) throw new Error('bad value');
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      out.textContent = n.toLocaleString('ko-KR');
+      pill.hidden = false;
+    })
+    .catch(function () { pill.hidden = true; });
+})();
+</script>
+</body>
+</html>
