@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="테니스 15-30-40, 컬링 하우스 점수, 사격 10.9 만점 등 12종 올림픽·스포츠 규칙을 초단순 그림과 예: 한 줄로 정리 (출처: 조하이유)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="조하이유">
+<meta property="og:title" content="가끔 봐서 헷갈리는 올림픽 · 스포츠 룰 | 조하이유">
+<meta property="og:description" content="테니스 15-30-40, 컬링 하우스 점수, 사격 10.9 만점 등 12종 올림픽·스포츠 규칙을 초단순 그림과 예: 한 줄로 정리">
+<meta property="og:url" content="https://johiyoutrip.github.io/sports/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<title>가끔 봐서 헷갈리는 올림픽 · 스포츠 룰 | 조하이유</title>
+<style>
+  :root {
+    --ground: #F4F6F9;
+    --card: #FFFFFF;
+    --fill: #F3F5F8;
+    --line: rgba(17, 18, 20, 0.07);
+    --text: #111318;
+    --quiet: #5B6472;
+    --faint: #6E7683;
+    --warn-bg: #FEF2F2;
+    --warn-ink: #B91C1C;
+    --good-bg: #F0FDF4;
+    --good-ink: #15803D;
+    --point: #2563EB;
+    --point-bg: #EFF6FF;
+    --r-card: 18px;
+    --r-part: 12px;
+    --f-bg: #EFF6FF;
+    --f-bd: #BFDBFE;
+    --f-ink: #1D4ED8;
+    --ex-bg: #EFF6FF;
+    --ex-bd: #BFDBFE;
+    --ex-ink: #1F2937;
+    --ex-key: #1D4ED8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #9AA3AF;
+      --warn-bg: rgba(248, 113, 113, 0.14);
+      --warn-ink: #FCA5A5;
+      --good-bg: rgba(74, 222, 128, 0.14);
+      --good-ink: #86EFAC;
+      --point: #60A5FA;
+      --point-bg: rgba(96, 165, 250, 0.14);
+      --ex-bg: rgba(96, 165, 250, 0.16);
+      --ex-bd: rgba(96, 165, 250, 0.40);
+      --ex-ink: #F4F5F7;
+      --ex-key: #BFDBFE;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 상단 바 */
+  .topbar { position: sticky; top: 0; z-index: 60; margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; background: var(--ground); }
+  body:not(.home-mode) .topbar { border-bottom: 1px solid var(--line); }
+  .topbar-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tb-title { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; padding: 6px 2px; }
+  .back-main {
+    appearance: none; border: 0; flex: 0 0 auto;
+    min-height: 48px; padding: 0 16px 0 12px; border-radius: 14px;
+    background: #1D4ED8; color: #FFFFFF;
+    font: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer; box-shadow: 0 2px 0 #1E3A8A; white-space: nowrap;
+    transition: transform 120ms ease;
+  }
+  .back-main:active { transform: scale(0.95); }
+  @media (prefers-color-scheme: dark) {
+    .back-main { background: #60A5FA; color: #0B1220; box-shadow: 0 2px 0 #1E40AF; }
+  }
+  .crumb { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; overflow-wrap: anywhere; }
+  .home-btn {
+    appearance: none; flex: 0 0 auto;
+    min-height: 44px; padding: 0 11px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .home-btn:active { transform: scale(0.96); }
+
+  /* 홈 */
+  #homeScreen { display: none; flex-direction: column; gap: 12px; }
+  body.home-mode #homeScreen { display: flex; }
+  body.home-mode main { display: none; }
+  .home-head { padding: 4px 2px 0; }
+  .home-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+  .home-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+
+  /* 분류 필터 */
+  .cat-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-chip {
+    appearance: none; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
+    min-height: 44px; padding: 0 12px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--quiet);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background 120ms ease, color 120ms ease, border-color 120ms ease;
+    white-space: nowrap;
+  }
+  .cat-chip:active { transform: scale(0.96); }
+  .cat-chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--card); }
+
+  /* 폴더 타일 */
+  .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .folder-tile {
+    appearance: none; font: inherit; text-align: left;
+    color: var(--text); border: none; border-radius: var(--r-card);
+    padding: 16px 14px; min-height: 104px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    cursor: pointer; min-width: 0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
+    transition: transform 120ms ease, opacity 120ms ease;
+  }
+  .folder-tile:active { transform: scale(0.97); opacity: 0.9; }
+  .folder-tile .ft-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #FFFFFF; display: flex; align-items: center; gap: 6px; }
+  .folder-tile .ft-ico { font-size: 21px; line-height: 1; }
+  .folder-tile .ft-desc { font-size: 12px; color: rgba(255, 255, 255, 0.92); line-height: 1.42; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .folder-tile[data-folder="tennis"]      { background: #16A34A; }
+  .folder-tile[data-folder="curling"]     { background: #0284C7; }
+  .folder-tile[data-folder="shooting"]    { background: #DC2626; }
+  .folder-tile[data-folder="football"]    { background: #4D7C0F; }
+  .folder-tile[data-folder="baseball"]    { background: #78350F; }
+  .folder-tile[data-folder="basketball"]  { background: #EA580C; }
+  .folder-tile[data-folder="volleyball"]  { background: #2563EB; }
+  .folder-tile[data-folder="badminton"]   { background: #7C3AED; }
+  .folder-tile[data-folder="tabletennis"] { background: #DB2777; }
+  .folder-tile[data-folder="archery"]     { background: #0D9488; }
+  .folder-tile[data-folder="fencing"]     { background: #475569; }
+  .folder-tile[data-folder="shorttrack"]  { background: #1E40AF; }
+
+  body[data-active-folder="tennis"]      { --f-bg: #F0FDF4; --f-bd: #BBF7D0; --f-ink: #15803D; }
+  body[data-active-folder="curling"]     { --f-bg: #F0F9FF; --f-bd: #BAE6FD; --f-ink: #0369A1; }
+  body[data-active-folder="shooting"]    { --f-bg: #FEF2F2; --f-bd: #FECACA; --f-ink: #B91C1C; }
+  body[data-active-folder="football"]    { --f-bg: #F7FEE7; --f-bd: #D9F99D; --f-ink: #3F6212; }
+  body[data-active-folder="baseball"]    { --f-bg: #FFFBEB; --f-bd: #FDE68A; --f-ink: #92400E; }
+  body[data-active-folder="basketball"]  { --f-bg: #FFF7ED; --f-bd: #FED7AA; --f-ink: #C2410C; }
+  body[data-active-folder="volleyball"]  { --f-bg: #EFF6FF; --f-bd: #BFDBFE; --f-ink: #1D4ED8; }
+  body[data-active-folder="badminton"]   { --f-bg: #F5F3FF; --f-bd: #DDD6FE; --f-ink: #6D28D9; }
+  body[data-active-folder="tabletennis"] { --f-bg: #FDF2F8; --f-bd: #FBCFE8; --f-ink: #BE185D; }
+  body[data-active-folder="archery"]     { --f-bg: #F0FDFA; --f-bd: #99F6E4; --f-ink: #0F766E; }
+  body[data-active-folder="fencing"]     { --f-bg: #F8FAFC; --f-bd: #CBD5E1; --f-ink: #334155; }
+  body[data-active-folder="shorttrack"]  { --f-bg: #EEF2FF; --f-bd: #C7D2FE; --f-ink: #1D4ED8; }
+  @media (prefers-color-scheme: dark) {
+    body[data-active-folder="tennis"]      { --f-bg: rgba(22,163,74,0.24);  --f-bd: rgba(74,222,128,0.45);  --f-ink: #86EFAC; }
+    body[data-active-folder="curling"]     { --f-bg: rgba(2,132,199,0.24);  --f-bd: rgba(56,189,248,0.45);  --f-ink: #7DD3FC; }
+    body[data-active-folder="shooting"]    { --f-bg: rgba(220,38,38,0.22);  --f-bd: rgba(248,113,113,0.45); --f-ink: #FCA5A5; }
+    body[data-active-folder="football"]    { --f-bg: rgba(77,124,15,0.26);  --f-bd: rgba(163,230,53,0.45);  --f-ink: #BEF264; }
+    body[data-active-folder="baseball"]    { --f-bg: rgba(146,64,14,0.28);  --f-bd: rgba(251,191,36,0.45);  --f-ink: #FCD34D; }
+    body[data-active-folder="basketball"]  { --f-bg: rgba(234,88,12,0.24);  --f-bd: rgba(251,146,60,0.45);  --f-ink: #FDBA74; }
+    body[data-active-folder="volleyball"]  { --f-bg: rgba(37,99,235,0.22);  --f-bd: rgba(96,165,250,0.45);  --f-ink: #93C5FD; }
+    body[data-active-folder="badminton"]   { --f-bg: rgba(124,58,237,0.22); --f-bd: rgba(167,139,250,0.45); --f-ink: #C4B5FD; }
+    body[data-active-folder="tabletennis"] { --f-bg: rgba(219,39,119,0.22); --f-bd: rgba(244,114,182,0.45); --f-ink: #F9A8D4; }
+    body[data-active-folder="archery"]     { --f-bg: rgba(13,148,136,0.24); --f-bd: rgba(45,212,191,0.45);  --f-ink: #5EEAD4; }
+    body[data-active-folder="fencing"]     { --f-bg: rgba(71,85,105,0.35);  --f-bd: rgba(148,163,184,0.5);  --f-ink: #CBD5E1; }
+    body[data-active-folder="shorttrack"]  { --f-bg: rgba(29,78,216,0.24);  --f-bd: rgba(129,140,248,0.5);  --f-ink: #A5B4FC; }
+  }
+
+  /* 폴더 화면 */
+  .folder-head { padding: 2px 2px 0; }
+  .folder-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+  .folder-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); }
+  main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card { background: var(--card); border-radius: var(--r-card); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card.kawi-card { padding: 14px 14px 16px; }
+  .card h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .lead { margin: 0; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .lead b { color: var(--text); font-weight: 800; }
+  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.55; }
+
+  /* 예: 파란 예시 박스 */
+  .ex-line {
+    display: block;
+    margin-top: 5px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--ex-bg);
+    border: 1px solid var(--ex-bd);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ex-ink);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    text-align: left;
+  }
+  .ex-line .ex-k { font-weight: 900; color: var(--ex-key); margin-right: 2px; }
+  .ex-line b { font-weight: 900; color: var(--ex-ink); }
+
+  /* 한 줄 결론 배너 */
+  .tldr-bar {
+    display: block;
+    background: var(--f-ink);
+    color: #FFFFFF;
+    border: 2px solid var(--f-ink);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 16.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tldr-bar { color: #0B1220; }
+  }
+
+  /* 카위 칩 */
+  .kawi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kawi-chip {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700;
+    min-height: 44px; padding: 0 13px; border-radius: 12px;
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease, background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .kawi-chip:active { transform: scale(0.96); }
+  .kawi-chip.is-red { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; font-weight: 800; }
+  .kawi-chip.is-red.on { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .kawi-chip.is-green { background: #F0FDF4; border-color: #86EFAC; color: #15803D; font-weight: 800; }
+  .kawi-chip.is-green.on { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .kawi-body { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .kawi-body .kawi-body { margin-top: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .kawi-chip { background: #1E293B; border-color: #475569; color: #E2E8F0; }
+    .kawi-chip.is-red { background: rgba(220,38,38,0.18); border-color: rgba(248,113,113,0.55); color: #FCA5A5; }
+    .kawi-chip.is-red.on { background: #DC2626; border-color: #EF4444; color: #FFFFFF; }
+    .kawi-chip.is-green { background: rgba(22,163,74,0.18); border-color: rgba(74,222,128,0.55); color: #86EFAC; }
+    .kawi-chip.is-green.on { background: #16A34A; border-color: #22C55E; color: #FFFFFF; }
+  }
+
+  /* 숫자 타일 */
+  .gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gift { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gift .g-k { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .gift .g-v { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.3; }
+  .gift .g-s { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.45; }
+
+  /* 규칙 리스트 */
+  .rules { display: flex; flex-direction: column; gap: 10px; }
+  .rule { display: flex; flex-direction: column; gap: 2px; }
+  .rule + .rule { border-top: 1px solid var(--line); padding-top: 10px; }
+  .rule .r-h { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; letter-spacing: -0.01em; }
+  .rule .r-b { font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .rule .r-b b { color: var(--text); font-weight: 800; }
+
+  .callout { border-radius: var(--r-part); padding: 11px 13px; font-size: 13.5px; line-height: 1.55; font-weight: 700; }
+  .callout.point { background: var(--f-bg); color: var(--f-ink); }
+  .callout b { font-weight: 900; }
+  .callout.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .callout.good { background: var(--good-bg); color: var(--good-ink); }
+
+  /* 불가능 / 가능 */
+  .yn { border-radius: 16px; padding: 14px 14px 10px; border: 1.5px solid; }
+  .yn-no { background: #FEF2F2; border-color: #EF4444; }
+  .yn-yes { background: #F0FDF4; border-color: #16A34A; }
+  .yn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .yn-badge { display: inline-flex; align-items: center; font-size: 14px; font-weight: 900; color: #FFFFFF; padding: 3px 11px; border-radius: 999px; letter-spacing: -0.01em; }
+  .yn-no .yn-badge { background: #DC2626; }
+  .yn-yes .yn-badge { background: #16A34A; }
+  .yn-sub { font-size: 12px; font-weight: 700; color: #B91C1C; }
+  .yn-yes .yn-sub { color: #15803D; }
+  .yn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .yn-list li { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-top: 1px solid rgba(220, 38, 38, 0.16); }
+  .yn-yes .yn-list li { border-top-color: rgba(22, 163, 74, 0.2); }
+  .yn-list li:first-child { border-top: 0; }
+  .yn-ic { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #FFFFFF; margin-top: 1px; }
+  .yn-no .yn-ic { background: #DC2626; }
+  .yn-yes .yn-ic { background: #16A34A; }
+  .yn-t { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .yn-d { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 1px; }
+  .yn-d b { color: var(--text); font-weight: 800; }
+  @media (prefers-color-scheme: dark) {
+    .yn-no { background: rgba(220, 38, 38, 0.13); border-color: rgba(248, 113, 113, 0.55); }
+    .yn-yes { background: rgba(22, 163, 74, 0.13); border-color: rgba(74, 222, 128, 0.55); }
+    .yn-no .yn-sub { color: #FCA5A5; }
+    .yn-yes .yn-sub { color: #86EFAC; }
+    .yn-list li { border-top-color: rgba(248, 113, 113, 0.22); }
+    .yn-yes .yn-list li { border-top-color: rgba(74, 222, 128, 0.25); }
+  }
+
+  .foot { margin-top: 2px; padding: 2px 4px 0; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .foot strong { color: var(--quiet); }
+  .foot-visit { margin: 0; }
+  .visit-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 8px; padding: 3px 10px 3px 9px; border-radius: 999px;
+    background: var(--point-bg); color: var(--point);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45;
+  }
+  .visit-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; flex: 0 0 auto; }
+  .visit-pill b { font-weight: 900; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .visit-pill { border-color: rgba(96, 165, 250, 0.24); }
+  }
+
+  @media (min-width: 720px) {
+    .wrap { padding: 0 24px; }
+    .topbar { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ===== 초단순 그림 (SVG) ===== */
+  .dg { width: 100%; height: auto; display: block; margin: 2px 0 0; }
+  .dg-bg { fill: #F1F5F9; }
+  .dg-card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; }
+  .dg-pill { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; }
+  .dg-panel { fill: #EFF6FF; stroke: #BFDBFE; stroke-width: 1.5; }
+  .dg-t { font-size: 12px; font-weight: 800; fill: #111318; text-anchor: middle; }
+  .dg-tl { font-size: 12px; font-weight: 800; fill: #111318; text-anchor: start; }
+  .dg-tr { font-size: 12px; font-weight: 800; fill: #111318; text-anchor: end; }
+  .dg-s { font-size: 10.5px; font-weight: 700; fill: #475569; text-anchor: middle; }
+  .dg-sl { font-size: 10.5px; font-weight: 700; fill: #475569; text-anchor: start; }
+  .dg-num { font-size: 20px; font-weight: 900; fill: #111318; text-anchor: middle; }
+  .dg-big { font-size: 34px; font-weight: 900; fill: #C2410C; text-anchor: middle; }
+  .dg-wn { font-size: 11px; font-weight: 900; fill: #FFFFFF; text-anchor: middle; }
+  .dg-red { fill: #DC2626; }
+  .dg-green { fill: #16A34A; }
+  .dg-blue { fill: #2563EB; }
+  .dg-t.redt { fill: #C2410C; }
+  .dg-t.greent { fill: #15803D; }
+  .dg-pitch { fill: #DCFCE7; }
+  .dg-dirtfill { fill: #FDE68A; stroke: #D97706; stroke-width: 2; }
+  .dg-base { fill: #FFFFFF; stroke: #111318; stroke-width: 1.5; }
+  .dg-court3 { fill: #FDE3B5; stroke: #B45309; stroke-width: 2; }
+  .dg-paint { fill: rgba(234, 88, 12, 0.20); stroke: #B45309; stroke-width: 1.5; }
+  .dg-woodline { fill: none; stroke: #B45309; }
+  .dg-court2 { fill: #FFF7ED; stroke: #94A3B8; stroke-width: 2; }
+  .dg-dashline { fill: none; stroke: #94A3B8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .dg-netline { fill: none; stroke: #111827; }
+  .dg-pcard { fill: #FFFFFF; stroke: #64748B; stroke-width: 2; }
+  .dg-ring12 { fill: #FFFFFF; stroke: #2563EB; stroke-width: 3; }
+  .dg-ring8 { fill: #F1F5F9; stroke: #64748B; stroke-width: 2; }
+  .dg-ring4 { fill: #FFFFFF; stroke: #DC2626; stroke-width: 2; }
+  .dg-btn { fill: #DC2626; }
+  .dg-court { fill: #FFFFFF; stroke: #334155; stroke-width: 2.5; }
+  .dg-cline { fill: none; stroke: #334155; stroke-width: 1.5; }
+  .dg-servA { fill: #DCFCE7; stroke: #16A34A; stroke-width: 1.5; }
+  .dg-post { fill: #334155; }
+  .dg-table { fill: #B45309; stroke: #78350F; stroke-width: 1.5; }
+  .dg-segA { fill: #DBEAFE; stroke: #93C5FD; stroke-width: 1.5; }
+  .dg-segB { fill: #FCE7F3; stroke: #F9A8D4; stroke-width: 1.5; }
+  .dg-body { fill: #CBD5E1; }
+  .dg-bodyS { stroke: #CBD5E1; fill: none; }
+  .dg-foil { fill: #16A34A; stroke: #15803D; stroke-width: 1.5; }
+  .dg-foilS { stroke: #16A34A; fill: none; }
+  .dg-epee { fill: #2563EB; stroke: #1D4ED8; stroke-width: 1.5; }
+  .dg-epeeS { stroke: #2563EB; fill: none; }
+  .dg-sabre { fill: #EA580C; stroke: #C2410C; stroke-width: 1.5; }
+  .dg-sabreS { stroke: #EA580C; fill: none; }
+  .dg-ice2 { fill: #BFDBFE; stroke: #1D4ED8; stroke-width: 2.5; }
+  .dg-infield { fill: #F8FAFC; stroke: #64748B; stroke-width: 2; }
+  @media (prefers-color-scheme: dark) {
+    .dg-bg { fill: #171B22; }
+    .dg-card, .dg-pill { fill: #232832; stroke: #4B5563; }
+    .dg-panel { fill: rgba(37, 99, 235, 0.18); stroke: rgba(96, 165, 250, 0.45); }
+    .dg-t, .dg-tl, .dg-tr, .dg-num { fill: #F4F5F7; }
+    .dg-s, .dg-sl { fill: #B6BAC4; }
+    .dg-big { fill: #FDBA74; }
+    .dg-t.redt { fill: #FDBA74; }
+    .dg-t.greent { fill: #86EFAC; }
+    .dg-pitch { fill: #1B3A2A; }
+    .dg-dirtfill { fill: #4A3A1A; stroke: #B45309; }
+    .dg-base { fill: #F4F5F7; stroke: #111318; }
+    .dg-court3 { fill: #3A2E1A; stroke: #B45309; }
+    .dg-paint { fill: rgba(234, 88, 12, 0.30); stroke: #FDBA74; }
+    .dg-woodline { stroke: #FCD34D; }
+    .dg-court2 { fill: #221F1B; stroke: #64748B; }
+    .dg-dashline { stroke: #64748B; }
+    .dg-netline { stroke: #E2E8F0; }
+    .dg-pcard { fill: #232832; stroke: #94A3B8; }
+    .dg-ring12 { fill: #1E293B; stroke: #60A5FA; }
+    .dg-ring8 { fill: #27303C; stroke: #94A3B8; }
+    .dg-ring4 { fill: #1E293B; stroke: #F87171; }
+    .dg-btn { fill: #F87171; }
+    .dg-court { fill: #1E2530; stroke: #CBD5E1; }
+    .dg-cline { stroke: #CBD5E1; }
+    .dg-servA { fill: #14532D; stroke: #4ADE80; }
+    .dg-post { fill: #CBD5E1; }
+    .dg-table { fill: #92400E; stroke: #FCD34D; }
+    .dg-segA { fill: rgba(37, 99, 235, 0.3); stroke: rgba(96, 165, 250, 0.5); }
+    .dg-segB { fill: rgba(219, 39, 119, 0.3); stroke: rgba(244, 114, 182, 0.5); }
+    .dg-body { fill: #475569; }
+    .dg-bodyS { stroke: #475569; }
+    .dg-foil { fill: #22C55E; stroke: #86EFAC; }
+    .dg-foilS { stroke: #22C55E; }
+    .dg-epee { fill: #60A5FA; stroke: #BFDBFE; }
+    .dg-epeeS { stroke: #60A5FA; }
+    .dg-sabre { fill: #FB923C; stroke: #FED7AA; }
+    .dg-sabreS { stroke: #FB923C; }
+    .dg-ice2 { fill: #1E3A5F; stroke: #60A5FA; }
+    .dg-infield { fill: #171B22; stroke: #94A3B8; }
+  }
+</style>
+</head>
+<body class="home-mode">
+<div class="wrap">
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-row" id="topbarTitle"><span class="tb-title">가끔 봐서 헷갈리는 올림픽 · 스포츠 룰</span></div>
+    <div class="topbar-row" id="topbarNav" hidden>
+      <button type="button" class="back-main" id="btnBack">← 뒤로</button>
+      <div class="crumb" id="crumb" aria-live="polite"></div>
+      <button type="button" class="home-btn" id="btnHome">⌂ 홈</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" aria-label="스포츠 룰 폴더">
+    <div class="home-head">
+      <h1>오늘은 뭐 보는데?</h1>
+      <p>점수·반칙·꿀팁을 그림으로 3초 만에. 보고 싶은 종목을 누르세요.</p>
+    </div>
+    <div class="cat-bar" id="catBar" role="group" aria-label="종목 분류"></div>
+    <div class="home-grid" id="home-grid"></div>
+  </section>
+
+  <main id="stage"></main>
+
+  <footer class="foot">
+    <div class="foot-visit">
+      <span class="visit-pill" id="visitPill" hidden>누적 방문 <b id="visitCount">0</b>회</span>
+    </div>
+    <strong>출처: 조하이유</strong> · 2026-12-29 기준 · ISSF(2026)·World Curling(2026-09)·World Archery(2026-08)·FIE(2026-08)·ISU(2026-06)·BWF(2025/2027)·ITTF(2026)·FIVB(2025-2028)·FIBA(2026)·IFAB(2026/27)·KBO·MLB(2026)·ITF(2026) 규칙 기준. 대회별 규정은 다를 수 있어요.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+
+  /* ========== 1) 내비게이션 (navStack · ← 뒤로 · ⌂ 홈) ========== */
+  var stage = document.getElementById('stage');
+  var crumbEl = document.getElementById('crumb');
+  var topbarTitle = document.getElementById('topbarTitle');
+  var topbarNav = document.getElementById('topbarNav');
+  var navStack = [];
+  var FOLDERS = [];
+  var FOLDER_BY_ID = {};
+  function addFolder(f) { FOLDERS.push(f); FOLDER_BY_ID[f.id] = f; return f; }
+
+  var APP_TITLE = '가끔 봐서 헷갈리는 올림픽 · 스포츠 룰';
+  var homeEntry = { kind: 'home', crumb: APP_TITLE, render: function () {} };
+
+  function pushEntry(entry) {
+    var cur = navStack[navStack.length - 1];
+    if (cur) cur.scrollY = window.scrollY || 0;
+    navStack.push(entry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function backEntry() {
+    if (navStack.length <= 1) return;
+    navStack.pop();
+    renderNav();
+    var cur = navStack[navStack.length - 1];
+    try { window.scrollTo(0, (cur && cur.scrollY) || 0); } catch (e) {}
+  }
+  function goHomeEntry() {
+    navStack.length = 0;
+    navStack.push(homeEntry);
+    renderNav();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function folderEntry(f) {
+    return { kind: 'folder', folderId: f.id, crumb: (f.icon ? f.icon + ' ' : '') + f.name, render: function () { renderFolder(f); } };
+  }
+  function renderNav() {
+    var e = navStack[navStack.length - 1];
+    var home = e.kind === 'home';
+    document.body.classList.toggle('home-mode', home);
+    if (home) {
+      document.body.removeAttribute('data-active-folder');
+    } else {
+      var fid = null;
+      for (var i = navStack.length - 1; i >= 0; i--) {
+        if (navStack[i].folderId) { fid = navStack[i].folderId; break; }
+      }
+      if (fid) document.body.setAttribute('data-active-folder', fid);
+    }
+    topbarTitle.hidden = !home;
+    topbarNav.hidden = home;
+    if (!home) crumbEl.textContent = e.crumb || '';
+    stage.innerHTML = '';
+    if (!home) e.render();
+  }
+  document.getElementById('btnBack').addEventListener('click', backEntry);
+  document.getElementById('btnHome').addEventListener('click', goHomeEntry);
+
+  function renderFolder(f) {
+    if (f.customRender) { f.customRender(stage); return; }
+    stage.innerHTML = '<div class="folder-head"><h1>' + (f.icon ? f.icon + ' ' : '') + f.name + '</h1><p>' + f.intro + '</p></div>';
+  }
+
+  /* ========== 2) 카위 공통 (칩 → 내용) ========== */
+  function mountKawi(host, items, accent, initial) {
+    var chips = document.createElement('div');
+    chips.className = 'kawi-chips';
+    var body = document.createElement('div');
+    body.className = 'kawi-body';
+    host.appendChild(chips);
+    host.appendChild(body);
+    var cur = initial || 0;
+    function draw() {
+      for (var i = 0; i < chips.children.length; i++) {
+        var it = items[i], b = chips.children[i];
+        b.className = 'kawi-chip' + (it.tone ? ' is-' + it.tone : '') + (i === cur ? ' on' : '');
+        b.style.background = ''; b.style.borderColor = ''; b.style.color = '';
+        if (!it.tone && i === cur) { b.style.background = accent; b.style.borderColor = accent; b.style.color = '#FFFFFF'; }
+        b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+      }
+      body.innerHTML = '';
+      items[cur].render(body);
+    }
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kawi-chip';
+      b.textContent = it.label;
+      b.addEventListener('click', function () { cur = i; draw(); });
+      chips.appendChild(b);
+    });
+    draw();
+  }
+
+  function renderFolderKawi(host, f, items, accent, initial) {
+    host.innerHTML = '<div class="folder-head"><h1>' + (f.icon ? f.icon + ' ' : '') + f.name + '</h1><p>' + f.intro + '</p></div>';
+    var card = document.createElement('section');
+    card.className = 'card kawi-card';
+    host.appendChild(card);
+    mountKawi(card, items, accent, initial);
+  }
+
+  /* ========== 3) 공통 조각 (불가능/가능 · 타일 · 규칙 · 예시) ========== */
+  function ynBlock(tone, badge, sub, list) {
+    var ic = tone === 'no' ? '✕' : '✓';
+    return '<div class="yn yn-' + (tone === 'no' ? 'no' : 'yes') + '"><div class="yn-head"><span class="yn-badge">' + badge + '</span><span class="yn-sub">' + sub + '</span></div><ul class="yn-list">' +
+      list.map(function (it) {
+        return '<li><span class="yn-ic" aria-hidden="true">' + ic + '</span><div><div class="yn-t">' + it[0] + '</div>' + (it[1] ? '<div class="yn-d">' + it[1] + '</div>' : '') + '</div></li>';
+      }).join('') + '</ul></div>';
+  }
+  function ynNo(list, badge, sub) { return ynBlock('no', badge || '불가능 · 반칙', sub || '이건 하지 마세요', list); }
+  function ynYes(list, badge, sub) { return ynBlock('yes', badge || '가능 · 꿀팁', sub || '이렇게 하면 OK', list); }
+  function tiles(list) {
+    return '<div class="gift-grid">' + list.map(function (t) {
+      return '<div class="gift"><span class="g-k">' + t[0] + '</span><span class="g-v">' + t[1] + '</span>' + (t[2] ? '<span class="g-s">' + t[2] + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function rules(list) {
+    return '<div class="rules">' + list.map(function (r) {
+      return '<div class="rule"><div class="r-h">' + r[0] + '</div>' + (r[1] ? '<div class="r-b">' + r[1] + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function callout(html, tone) { return '<div class="callout ' + (tone || 'point') + '">' + html + '</div>'; }
+  function tldrHTML(text) { return '<div class="tldr-bar">' + text + '</div>'; }
+  function ex(text) { return '<span class="ex-line"><span class="ex-k">예:</span> ' + text + '</span>'; }
+
+  /* ========== 4) 다이어그램 공통 ========== */
+  var DG_SEQ = 0;
+  var DG_COL = { orange: '#EA580C', blue: '#2563EB', red: '#DC2626', green: '#16A34A', slate: '#64748B', ink: '#334155' };
+  function dgSvg(seq, h, inner, aria) {
+    var defs = '';
+    Object.keys(DG_COL).forEach(function (k) {
+      defs += '<marker id="ar' + seq + k + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="' + DG_COL[k] + '"/></marker>';
+    });
+    return '<svg class="dg" viewBox="0 0 340 ' + h + '" role="img" aria-label="' + aria + '"><defs>' + defs + '</defs>' +
+      '<rect class="dg-bg" x="0" y="0" width="340" height="' + h + '" rx="16"/>' + inner + '</svg>';
+  }
+  function sp(cx, cy, w, txt, extra, fs) {
+    return '<rect class="dg-pill" x="' + (cx - w / 2) + '" y="' + (cy - 10) + '" width="' + w + '" height="20" rx="10"/>' +
+      '<text class="dg-t' + (extra ? ' ' + extra : '') + '" x="' + cx + '" y="' + cy + '" dy=".36em"' + (fs ? ' style="font-size:' + fs + 'px"' : '') + '>' + txt + '</text>';
+  }
+
+  /* ---------- 1. 테니스 그림 ---------- */
+  function diagTennis() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<text class="dg-tl" x="14" y="24" style="font-size:13px">한 게임 = 4점 먼저!</text>' +
+      '<rect class="dg-card" x="15" y="38" width="54" height="52" rx="12"/><text class="dg-num" x="42" y="64" dy=".36em">0</text>' +
+      '<rect class="dg-card" x="79" y="38" width="54" height="52" rx="12"/><text class="dg-num" x="106" y="64" dy=".36em">15</text>' +
+      '<rect class="dg-card" x="143" y="38" width="54" height="52" rx="12"/><text class="dg-num" x="170" y="64" dy=".36em">30</text>' +
+      '<rect class="dg-card" x="207" y="38" width="54" height="52" rx="12"/><text class="dg-num" x="234" y="64" dy=".36em">40</text>' +
+      '<rect class="dg-green" x="271" y="38" width="54" height="52" rx="12"/><text class="dg-wn" x="298" y="64" dy=".36em" style="font-size:15px">게임</text>' +
+      '<path d="M70 59 L78 64 L70 69 Z" fill="#64748B"/><path d="M134 59 L142 64 L134 69 Z" fill="#64748B"/>' +
+      '<path d="M198 59 L206 64 L198 69 Z" fill="#64748B"/><path d="M262 59 L270 64 L262 69 Z" fill="#64748B"/>' +
+      '<text class="dg-s" x="42" y="104">0점</text><text class="dg-s" x="106" y="104">1점</text><text class="dg-s" x="170" y="104">2점</text><text class="dg-s" x="234" y="104">3점</text><text class="dg-s" x="298" y="104">게임!</text>' +
+      '<rect class="dg-panel" x="15" y="120" width="310" height="100" rx="14"/>' +
+      '<text class="dg-tl" x="28" y="142" style="font-size:12.5px">40-40 = 듀스</text>' +
+      '<rect class="dg-pill" x="28" y="152" width="84" height="32" rx="16"/><text class="dg-t" x="70" y="168" dy=".36em" style="font-size:11.5px">40-40 듀스</text>' +
+      '<path d="M114 163 L122 168 L114 173 Z" fill="#64748B"/>' +
+      '<rect class="dg-pill" x="124" y="152" width="96" height="32" rx="16"/><text class="dg-t" x="172" y="168" dy=".36em" style="font-size:11.5px">어드밴티지</text>' +
+      '<path d="M222 163 L230 168 L222 173 Z" fill="#64748B"/>' +
+      '<rect class="dg-green" x="232" y="152" width="80" height="32" rx="16"/><text class="dg-wn" x="272" y="168" dy=".36em" style="font-size:12.5px">게임!</text>' +
+      '<path d="M172 186 L172 204 L70 204 L70 190" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ar' + s + 'red)"/>' +
+      '<text class="dg-tl" x="182" y="206" style="font-size:10.5px;fill:#DC2626">한 점 지면 → 다시 듀스</text>' +
+      '<text class="dg-t" x="170" y="240" style="font-size:12px">타이브레이크(6-6) = 7점 먼저 · 2점 차</text>' +
+      '<text class="dg-s" x="170" y="258" style="font-size:11px">그랜드슬램 최종세트 6-6 → 10점 타이브레이크</text>';
+    return dgSvg(s, 268, inner, '테니스 점수 흐름 그림 — 0에서 15, 30, 40을 거쳐 게임, 40-40 듀스면 2점 연속으로 게임');
+  }
+
+  /* ---------- 2. 컬링 그림 ---------- */
+  function diagCurling() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<text class="dg-tl" x="14" y="22" style="font-size:12.5px">하우스 — 버튼(중심)에 가까운 돌만!</text>' +
+      '<circle cx="176" cy="140" r="102" class="dg-ring12"/>' +
+      '<circle cx="176" cy="140" r="68" class="dg-ring8"/>' +
+      '<circle cx="176" cy="140" r="34" class="dg-ring4"/>' +
+      '<circle cx="176" cy="140" r="10" class="dg-btn"/>' +
+      sp(176, 42, 50, '12피트', '', 10.5) +
+      sp(176, 78, 46, '8피트', '', 10.5) +
+      sp(176, 110, 46, '4피트', '', 10.5) +
+      sp(176, 140, 40, '버튼', '', 10.5) +
+      '<circle cx="198" cy="170" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="198" y="170" dy=".36em">2</text>' +
+      '<circle cx="142" cy="160" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="142" y="160" dy=".36em">1</text>' +
+      '<circle cx="212" cy="112" r="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="212" y="112" dy=".36em">A</text>' +
+      '<circle cx="96" cy="106" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="96" y="106" dy=".36em">3</text>' +
+      '<circle cx="176" cy="222" r="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="176" y="222" dy=".36em">B</text>' +
+      '<text class="dg-t" x="170" y="270" style="font-size:12.5px">빨강 1·2번이 파랑 A보다 안쪽 → 빨강 2점!</text>';
+    return dgSvg(s, 284, inner, '컬링 하우스 동심원 그림 — 버튼에 가장 가까운 빨강 돌 2개만 파랑 A보다 안쪽이라 빨강 2점');
+  }
+
+  /* ---------- 3. 사격 그림 ---------- */
+  function diagShooting() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var rings = '';
+    var rs = [100, 90, 80, 70, 60, 50, 40, 30, 20];
+    rs.forEach(function (r, i) {
+      rings += '<circle cx="104" cy="152" r="' + r + '" fill="' + (i % 2 === 0 ? '#E2E8F0' : '#FFFFFF') + '" stroke="#94A3B8" stroke-width="1.2"/>';
+    });
+    var ins = '';
+    var zr = [58, 52, 46, 40, 34, 28, 22, 17];
+    zr.forEach(function (r, i) {
+      ins += '<circle cx="262" cy="96" r="' + r + '" fill="' + (i % 2 === 0 ? '#FEF9C3' : '#FDE68A') + '" stroke="#D97706" stroke-width="0.9"/>';
+    });
+    var inner =
+      '<text class="dg-tl" x="14" y="22" style="font-size:12.5px">한 발 최고점 = 10.9점!</text>' +
+      '<g>' + rings +
+      '<circle cx="104" cy="152" r="10" fill="#FACC15" stroke="#B45309" stroke-width="2"/>' +
+      '<path d="M104 142 L104 162 M94 152 L114 152" stroke="#B45309" stroke-width="1.2"/></g>' +
+      '<path d="M112 146 L156 122" stroke="#64748B" stroke-width="1.5" fill="none"/>' +
+      '<text class="dg-tl" x="158" y="118" style="font-size:11.5px">10링</text>' +
+      '<g>' + ins +
+      '<circle cx="262" cy="96" r="12" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/>' +
+      '<text class="dg-wn" x="262" y="96" dy=".36em" style="font-size:10px">10.9</text></g>' +
+      '<text class="dg-s" x="262" y="31" style="font-size:10.5px">10.0</text>' +
+      '<text class="dg-tl" x="210" y="174" style="font-size:13px">0.1점 단위!</text>' +
+      '<text class="dg-sl" x="210" y="192">한가운데 = 10.9점</text>' +
+      '<text class="dg-sl" x="210" y="208">24발 만점 261.6</text>' +
+      '<text class="dg-t" x="170" y="274" style="font-size:11.5px">12발부터 2발마다 한 명 탈락 · 22발 동메달 · 24발 금·은</text>' +
+      '<text class="dg-s" x="170" y="290" style="font-size:10.5px">12→8위 · 14→7위 · 16→6위 · 18→5위 · 20→4위 · 22→3위 · 24→1·2위</text>';
+    return dgSvg(s, 300, inner, '사격 10.9점 표적 그림 — 10링 안쪽 0.1점 단위로 채점, 한가운데가 10.9점');
+  }
+
+  /* ---------- 4. 축구 그림 ---------- */
+  function diagFootball() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<rect class="dg-pitch" x="8" y="46" width="316" height="184" rx="6"/>' +
+      '<rect x="252" y="92" width="72" height="92" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2"/>' +
+      '<rect x="302" y="112" width="22" height="52" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2"/>' +
+      '<rect x="324" y="118" width="12" height="40" fill="none" stroke="#FFFFFF" stroke-width="3"/>' +
+      '<line x1="206" y1="46" x2="206" y2="230" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+      sp(206, 28, 86, '오프사이드 선', '', 11) +
+      sp(206, 80, 78, '마지막 수비수', '', 10.5) +
+      '<circle cx="206" cy="104" r="11" class="dg-red" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="206" y="104" dy=".36em">수</text>' +
+      '<circle cx="312" cy="146" r="10" class="dg-red" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="312" y="146" dy=".36em" style="font-size:8.5px">GK</text>' +
+      '<circle cx="240" cy="94" r="11" class="dg-blue" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="240" y="94" dy=".36em">1</text>' +
+      '<path d="M233 87 L247 101 M247 87 L233 101" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>' +
+      sp(272, 66, 76, '오프사이드!', 'redt', 11) +
+      '<circle cx="206" cy="190" r="11" class="dg-blue" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="206" y="190" dy=".36em">2</text>' +
+      sp(132, 212, 108, '같은 선 = 온사이드', 'greent', 10.5) +
+      '<circle cx="48" cy="146" r="11" class="dg-blue" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="48" y="146" dy=".36em">P</text>' +
+      '<circle cx="66" cy="140" r="6" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>' +
+      sp(48, 118, 46, '패스', '', 10.5) +
+      '<path d="M 76 138 Q 150 104 226 96" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ar' + s + 'orange)"/>' +
+      '<text class="dg-t" x="170" y="254" style="font-size:12px">① 상대 진영 ② 패스 순간 ③ 수비수보다 골대 쪽</text>' +
+      '<text class="dg-s" x="170" y="271" style="font-size:11px">→ 공을 건드리면 오프사이드! (골킥·스로인·코너는 예외)</text>';
+    return dgSvg(s, 280, inner, '축구 오프사이드 그림 — 패스 순간 마지막 수비수보다 골대 쪽 공격수는 오프사이드, 같은 선은 온사이드');
+  }
+
+  /* ---------- 5. 야구 그림 ---------- */
+  function diagBaseball() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<text class="dg-t" x="170" y="16" style="font-size:11.5px">① 1·2루 이상 주자 ② 2아웃 미만</text>' +
+      '<text class="dg-t" x="170" y="32" style="font-size:11.5px">③ 내야수가 평범하게 잡을 수 있는 뜬공</text>' +
+      '<rect class="dg-pitch" x="8" y="44" width="324" height="212" rx="6"/>' +
+      '<polygon class="dg-dirtfill" points="170,244 272,158 170,72 68,158"/>' +
+      '<rect class="dg-base" x="164" y="238" width="12" height="12" transform="rotate(45 170 244)"/>' +
+      '<rect class="dg-base" x="266" y="152" width="12" height="12" transform="rotate(45 272 158)"/>' +
+      '<rect class="dg-base" x="164" y="66" width="12" height="12" transform="rotate(45 170 72)"/>' +
+      '<rect class="dg-base" x="62" y="152" width="12" height="12" transform="rotate(45 68 158)"/>' +
+      '<text class="dg-sl" x="288" y="182" style="font-size:10px">1루</text>' +
+      '<text class="dg-sl" x="186" y="68" style="font-size:10px">2루</text>' +
+      '<text class="dg-sl" x="24" y="182" style="font-size:10px">3루</text>' +
+      '<text class="dg-tr" x="154" y="250" style="font-size:10px">홈</text>' +
+      '<circle cx="246" cy="158" r="8" fill="#FACC15" stroke="#A16207" stroke-width="1.5"/><text x="246" y="158" dy=".36em" style="font-size:9px;font-weight:900;text-anchor:middle;fill:#1F2937">주</text>' +
+      '<circle cx="170" cy="94" r="8" fill="#FACC15" stroke="#A16207" stroke-width="1.5"/><text x="170" y="94" dy=".36em" style="font-size:9px;font-weight:900;text-anchor:middle;fill:#1F2937">주</text>' +
+      '<circle cx="214" cy="126" r="12" fill="#475569" stroke="#FFFFFF" stroke-width="2"/><text class="dg-wn" x="214" y="126" dy=".36em">수</text>' +
+      '<path d="M 178 224 Q 198 168 212 140" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar' + s + 'orange)"/>' +
+      '<circle cx="204" cy="102" r="6" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>' +
+      '<text class="dg-t" x="170" y="274" style="font-size:12.5px">인필드 플라이 선언 → 타자 아웃!</text>' +
+      '<text class="dg-s" x="170" y="291" style="font-size:11px">공을 떨어뜨려도 타자 아웃 · 주자는 위험 없이 그대로</text>';
+    return dgSvg(s, 300, inner, '야구 인필드 플라이 그림 — 1사 1·2루에서 내야 뜬공은 타자 아웃, 주자는 그대로');
+  }
+
+  /* ---------- 6. 농구 그림 ---------- */
+  function diagBasketball() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<text class="dg-tl" x="14" y="24" style="font-size:12.5px">공격은 24초 · 리바운드 후엔 14초!</text>' +
+      '<rect class="dg-court3" x="10" y="40" width="316" height="182" rx="6"/>' +
+      '<rect class="dg-paint" x="258" y="96" width="68" height="70"/>' +
+      '<circle cx="258" cy="131" r="26" class="dg-woodline" stroke-width="2"/>' +
+      '<path d="M 213 40 A 136 136 0 0 0 213 222" class="dg-woodline" stroke-width="2.5"/>' +
+      '<circle cx="312" cy="131" r="5" fill="#DC2626"/>' +
+      '<line x1="320" y1="117" x2="320" y2="145" class="dg-woodline" stroke-width="3"/>' +
+      '<text class="dg-t redt" x="299" y="150" style="font-size:11px">3초 룰</text>' +
+      '<text class="dg-s" x="299" y="162" style="font-size:9.5px">제한구역</text>' +
+      '<circle cx="74" cy="104" r="42" fill="none" stroke="#EA580C" stroke-width="6"/>' +
+      '<text class="dg-big" x="74" y="104" dy=".36em">24</text>' +
+      '<text class="dg-t" x="74" y="162" style="font-size:11.5px">24초 안에 슛!</text>' +
+      '<rect class="dg-pill" x="24" y="174" width="100" height="30" rx="15"/>' +
+      '<text class="dg-t redt" x="74" y="189" dy=".36em" style="font-size:10.5px">리바운드 → 14초</text>' +
+      '<text class="dg-t" x="170" y="248" style="font-size:12px">8초 안에 하프라인 통과 · 24초 안에 슛(림 맞힘)!</text>' +
+      '<text class="dg-s" x="170" y="266" style="font-size:11px">FIBA 4쿼터 × 10분 · 공격 리바운드·림 맞고 재공격 → 14초</text>';
+    return dgSvg(s, 280, inner, '농구 24초 룰 그림 — 공격 24초, 오펜 리바운드 후 14초, 제한구역 3초 룰');
+  }
+
+  /* ---------- 7. 배구 그림 ---------- */
+  function diagVolleyball() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var blue = 'stroke="#2563EB" stroke-width="3.5" marker-end="url(#ar' + s + 'blue)"';
+    var inner =
+      '<text class="dg-t" x="170" y="24" style="font-size:12.5px">서브권을 얻으면 시계방향으로 한 칸!</text>' +
+      '<rect class="dg-court2" x="30" y="46" width="280" height="180" rx="6"/>' +
+      '<line x1="30" y1="106" x2="310" y2="106" class="dg-dashline"/>' +
+      '<line x1="30" y1="166" x2="310" y2="166" class="dg-dashline"/>' +
+      '<line x1="22" y1="136" x2="318" y2="136" class="dg-netline" stroke-width="4"/>' +
+      '<line x1="22" y1="112" x2="22" y2="160" class="dg-netline" stroke-width="3"/>' +
+      '<line x1="318" y1="112" x2="318" y2="160" class="dg-netline" stroke-width="3"/>' +
+      '<text class="dg-s" x="170" y="72" style="font-size:11px">상대 코트</text>' +
+      '<text class="dg-sl" x="240" y="101" style="font-size:9.5px">3m 공격선</text>' +
+      '<text class="dg-sl" x="36" y="176" style="font-size:9.5px">3m 공격선</text>' +
+      '<text class="dg-s" x="170" y="126" style="font-size:10.5px">네트</text>' +
+      '<circle cx="90" cy="152" r="17" class="dg-pcard"/><text class="dg-t" x="90" y="152" dy=".36em" style="font-size:14px">4</text>' +
+      '<circle cx="170" cy="152" r="17" class="dg-pcard"/><text class="dg-t" x="170" y="152" dy=".36em" style="font-size:14px">3</text>' +
+      '<circle cx="250" cy="152" r="17" class="dg-pcard"/><text class="dg-t" x="250" y="152" dy=".36em" style="font-size:14px">2</text>' +
+      '<circle cx="90" cy="206" r="17" class="dg-pcard"/><text class="dg-t" x="90" y="206" dy=".36em" style="font-size:14px">5</text>' +
+      '<circle cx="170" cy="206" r="17" class="dg-pcard"/><text class="dg-t" x="170" y="206" dy=".36em" style="font-size:14px">6</text>' +
+      '<circle cx="250" cy="206" r="17" class="dg-blue"/><text class="dg-wn" x="250" y="206" dy=".36em" style="font-size:15px">1</text>' +
+      '<line x1="250" y1="171" x2="250" y2="183" ' + blue + '/>' +
+      '<line x1="231" y1="206" x2="193" y2="206" ' + blue + '/>' +
+      '<line x1="151" y1="206" x2="113" y2="206" ' + blue + '/>' +
+      '<line x1="90" y1="187" x2="90" y2="175" ' + blue + '/>' +
+      '<line x1="109" y1="152" x2="147" y2="152" ' + blue + '/>' +
+      '<line x1="189" y1="152" x2="227" y2="152" ' + blue + '/>' +
+      '<text class="dg-s" x="250" y="240" style="font-size:10.5px;fill:#2563EB">서브 자리</text>' +
+      '<text class="dg-t" x="170" y="258" style="font-size:11.5px">2번(앞 오른쪽) → 1번(뒤 오른쪽)으로 내려와 서브</text>' +
+      '<text class="dg-s" x="170" y="274" style="font-size:11px">앞줄 4·3·2 / 뒷줄 5·6·1 · 리베로는 다른 색</text>';
+    return dgSvg(s, 284, inner, '배구 로테이션 그림 — 서브권을 얻으면 2번이 1번 자리로 내려와 서브, 시계방향 회전');
+  }
+
+  /* ---------- 8. 배드민턴 그림 ---------- */
+  function diagBadminton() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<text class="dg-t" x="170" y="20" style="font-size:11.5px">짝수 = 오른쪽 · 홀수 = 왼쪽 · 대각선으로!</text>' +
+      '<rect class="dg-court" x="76" y="42" width="188" height="220"/>' +
+      '<rect class="dg-servA" x="170" y="202" width="94" height="48"/>' +
+      '<rect class="dg-servA" x="76" y="54" width="94" height="48"/>' +
+      '<line x1="76" y1="102" x2="264" y2="102" class="dg-cline"/>' +
+      '<line x1="76" y1="202" x2="264" y2="202" class="dg-cline"/>' +
+      '<line x1="76" y1="54" x2="264" y2="54" class="dg-cline"/>' +
+      '<line x1="76" y1="250" x2="264" y2="250" class="dg-cline"/>' +
+      '<line x1="170" y1="42" x2="170" y2="102" class="dg-cline"/>' +
+      '<line x1="170" y1="202" x2="170" y2="262" class="dg-cline"/>' +
+      '<line x1="64" y1="152" x2="276" y2="152" class="dg-netline" stroke-width="4"/>' +
+      '<rect class="dg-post" x="60" y="138" width="6" height="28"/>' +
+      '<rect class="dg-post" x="274" y="138" width="6" height="28"/>' +
+      '<text class="dg-t" x="217" y="232" style="font-size:10.5px">짝수 서브</text>' +
+      '<text class="dg-t" x="123" y="232" style="font-size:10.5px">홀수 서브</text>' +
+      '<text class="dg-t" x="123" y="84" style="font-size:10.5px">받는 곳</text>' +
+      '<path d="M 224 208 Q 178 140 116 92" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ar' + s + 'orange)"/>' +
+      '<circle cx="230" cy="212" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>' +
+      '<text class="dg-sl" x="252" y="132" style="font-size:10.5px;fill:#EA580C">대각선!</text>' +
+      '<text class="dg-t" x="170" y="282" style="font-size:11.5px">0-0(짝수) → 오른쪽에서 대각선. 1점 따면 왼쪽에서!</text>' +
+      '<text class="dg-s" x="170" y="297" style="font-size:10.5px">서브 1.15m 아래 · 2027년 1월 4일부터 15점제로 변경</text>';
+    return dgSvg(s, 304, inner, '배드민턴 서비스 코트 그림 — 점수가 짝수면 오른쪽, 홀수면 왼쪽에서 대각선으로 서브');
+  }
+
+  /* ---------- 9. 탁구 그림 ---------- */
+  function diagTableTennis() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<text class="dg-t" x="170" y="20" style="font-size:12.5px">서브 토스 16cm↑ · 서브는 2개씩 번갈아</text>' +
+      '<line x1="170" y1="72" x2="170" y2="134" class="dg-netline" stroke-width="3"/>' +
+      '<text class="dg-sl" x="178" y="86" style="font-size:10px">네트</text>' +
+      '<rect class="dg-table" x="22" y="120" width="296" height="12" rx="3"/>' +
+      '<circle cx="58" cy="74" r="6" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="3 2"/>' +
+      '<circle cx="58" cy="114" r="6" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>' +
+      '<line x1="58" y1="106" x2="58" y2="84" stroke="#EA580C" stroke-width="2.5" marker-end="url(#ar' + s + 'orange)"/>' +
+      sp(98, 92, 54, '16cm↑', '', 11) +
+      '<path d="M 64 112 Q 86 134 110 122" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+      '<path d="M 110 122 Q 168 10 232 122" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ar' + s + 'orange)"/>' +
+      '<circle cx="110" cy="122" r="3.5" fill="#EA580C"/>' +
+      '<circle cx="232" cy="122" r="3.5" fill="#EA580C"/>' +
+      '<text class="dg-s" x="110" y="144" style="font-size:10px">내 코트</text>' +
+      '<text class="dg-s" x="232" y="144" style="font-size:10px">상대 코트</text>' +
+      '<text class="dg-tl" x="16" y="166" style="font-size:11px">서브 순서</text>' +
+      '<rect class="dg-segA" x="16" y="174" width="58" height="28" rx="6"/><text class="dg-t" x="45" y="188" dy=".36em" style="font-size:10.5px">A 2개</text>' +
+      '<rect class="dg-segB" x="78" y="174" width="58" height="28" rx="6"/><text class="dg-t" x="107" y="188" dy=".36em" style="font-size:10.5px">B 2개</text>' +
+      '<rect class="dg-segA" x="140" y="174" width="58" height="28" rx="6"/><text class="dg-t" x="169" y="188" dy=".36em" style="font-size:10.5px">A 2개</text>' +
+      '<rect class="dg-segB" x="202" y="174" width="58" height="28" rx="6"/><text class="dg-t" x="231" y="188" dy=".36em" style="font-size:10.5px">B 2개</text>' +
+      '<path d="M262 188 L274 188" stroke="#64748B" stroke-width="2.5" marker-end="url(#ar' + s + 'slate)"/>' +
+      '<rect class="dg-pill" x="278" y="174" width="52" height="28" rx="8"/><text class="dg-t" x="304" y="188" dy=".36em" style="font-size:10px">1개씩</text>' +
+      '<text class="dg-s" x="304" y="166" style="font-size:9px">10-10~</text>' +
+      '<text class="dg-t" x="170" y="232" style="font-size:11.5px">한 게임 11점 (10-10 → 2점 차) · 보통 5판 3선승</text>' +
+      '<text class="dg-s" x="170" y="250" style="font-size:10.5px">올림픽 단식 7판 4선승 · 단체 5경기 3선승 (복식 1 + 단식 4)</text>';
+    return dgSvg(s, 266, inner, '탁구 서브 그림 — 16cm 토스 후 자기 코트와 상대 코트에 바운드, 서브는 2개마다 교대');
+  }
+
+  /* ---------- 10. 양궁 그림 ---------- */
+  function diagArchery() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<text class="dg-tl" x="14" y="20" style="font-size:11.5px">10링 · X10 (그림은 5~10링)</text>' +
+      '<circle cx="112" cy="142" r="106" fill="#93C5FD" stroke="#1E40AF" stroke-width="1.5"/>' +
+      '<circle cx="112" cy="142" r="90" fill="#60A5FA" stroke="#1E40AF" stroke-width="1"/>' +
+      '<circle cx="112" cy="142" r="74" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1"/>' +
+      '<circle cx="112" cy="142" r="58" fill="#EF4444" stroke="#B91C1C" stroke-width="1"/>' +
+      '<circle cx="112" cy="142" r="42" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>' +
+      '<circle cx="112" cy="142" r="26" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>' +
+      '<circle cx="112" cy="142" r="13" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 3"/>' +
+      '<text x="112" y="161" dy=".36em" style="font-size:10px;font-weight:900;text-anchor:middle;fill:#78350F">10</text>' +
+      '<text x="112" y="176" dy=".36em" style="font-size:10px;font-weight:900;text-anchor:middle;fill:#78350F">9</text>' +
+      '<text x="112" y="192" dy=".36em" style="font-size:10px;font-weight:900;text-anchor:middle;fill:#FFFFFF">8</text>' +
+      '<text x="112" y="208" dy=".36em" style="font-size:10px;font-weight:900;text-anchor:middle;fill:#FFFFFF">7</text>' +
+      '<text x="112" y="224" dy=".36em" style="font-size:10px;font-weight:900;text-anchor:middle;fill:#FFFFFF">6</text>' +
+      '<text x="112" y="240" dy=".36em" style="font-size:10px;font-weight:900;text-anchor:middle;fill:#FFFFFF">5</text>' +
+      '<text class="dg-tl" x="226" y="46" style="font-size:13px">동점이면</text>' +
+      '<text class="dg-sl" x="226" y="66" style="font-size:11px">① X10 많은 쪽</text>' +
+      '<text class="dg-sl" x="226" y="84" style="font-size:11px">② 10 많은 쪽</text>' +
+      '<text class="dg-sl" x="226" y="102" style="font-size:11px">③ 슛오프 1발</text>' +
+      '<line x1="226" y1="114" x2="334" y2="114" stroke="#CBD5E1" stroke-width="1.5"/>' +
+      '<text class="dg-tl" x="226" y="136" style="font-size:11.5px">X10 = 10링 안쪽</text>' +
+      '<text class="dg-sl" x="226" y="152" style="font-size:10.5px">(흰 점선 원)</text>' +
+      '<text class="dg-tl" x="226" y="176" style="font-size:11.5px">10점 = 노란 10링</text>' +
+      '<text class="dg-sl" x="226" y="192" style="font-size:10.5px">9점 = 그 바깥 링</text>' +
+      '<text class="dg-t" x="170" y="272" style="font-size:11.5px">리커브 = 세트제: 3발 이기면 2점 → 먼저 6점</text>' +
+      '<text class="dg-s" x="170" y="288" style="font-size:10.5px">컴파운드 = 15발 합산(만점 150) · 동점이면 슛오프 1발</text>';
+    return dgSvg(s, 298, inner, '양궁 10링 표적 그림 — 10점은 노란 10링, X10은 안쪽 흰 점선 원으로 동점 때 우선');
+  }
+
+  /* ---------- 11. 펜싱 그림 ---------- */
+  function diagFencing() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      '<line x1="8" y1="130" x2="332" y2="130" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+      '<text class="dg-sl" x="8" y="124" style="font-size:9.5px">허리선</text>' +
+      /* 플뢰레 */
+      '<circle cx="60" cy="52" r="13" class="dg-body"/>' +
+      '<line x1="44" y1="78" x2="28" y2="112" class="dg-bodyS" stroke-width="10" stroke-linecap="round"/>' +
+      '<line x1="76" y1="78" x2="92" y2="112" class="dg-bodyS" stroke-width="10" stroke-linecap="round"/>' +
+      '<line x1="52" y1="130" x2="44" y2="186" class="dg-bodyS" stroke-width="11" stroke-linecap="round"/>' +
+      '<line x1="68" y1="130" x2="76" y2="186" class="dg-bodyS" stroke-width="11" stroke-linecap="round"/>' +
+      '<rect class="dg-foil" x="44" y="68" width="32" height="62" rx="8"/>' +
+      '<rect class="dg-foil" x="53" y="62" width="14" height="8" rx="3"/>' +
+      /* 에페 */
+      '<circle cx="170" cy="52" r="13" class="dg-epee"/>' +
+      '<line x1="154" y1="78" x2="138" y2="112" class="dg-epeeS" stroke-width="10" stroke-linecap="round"/>' +
+      '<line x1="186" y1="78" x2="202" y2="112" class="dg-epeeS" stroke-width="10" stroke-linecap="round"/>' +
+      '<line x1="162" y1="130" x2="154" y2="186" class="dg-epeeS" stroke-width="11" stroke-linecap="round"/>' +
+      '<line x1="178" y1="130" x2="186" y2="186" class="dg-epeeS" stroke-width="11" stroke-linecap="round"/>' +
+      '<rect class="dg-epee" x="154" y="68" width="32" height="62" rx="8"/>' +
+      /* 사브르 */
+      '<line x1="272" y1="130" x2="264" y2="186" class="dg-bodyS" stroke-width="11" stroke-linecap="round"/>' +
+      '<line x1="288" y1="130" x2="296" y2="186" class="dg-bodyS" stroke-width="11" stroke-linecap="round"/>' +
+      '<circle cx="280" cy="52" r="13" class="dg-sabre"/>' +
+      '<line x1="264" y1="78" x2="248" y2="112" class="dg-sabreS" stroke-width="10" stroke-linecap="round"/>' +
+      '<line x1="296" y1="78" x2="312" y2="112" class="dg-sabreS" stroke-width="10" stroke-linecap="round"/>' +
+      '<rect class="dg-sabre" x="264" y="68" width="32" height="62" rx="8"/>' +
+      /* 라벨 */
+      '<text class="dg-t" x="60" y="208" style="font-size:13px">플뢰레</text>' +
+      '<text class="dg-s" x="60" y="224" style="font-size:10.5px">몸통만 · 찌르기</text>' +
+      '<text class="dg-t greent" x="60" y="240" style="font-size:11px">우선권 O</text>' +
+      '<text class="dg-t" x="170" y="208" style="font-size:13px">에페</text>' +
+      '<text class="dg-s" x="170" y="224" style="font-size:10.5px">온몸 · 찌르기</text>' +
+      '<text class="dg-t redt" x="170" y="240" style="font-size:11px">우선권 X</text>' +
+      '<text class="dg-t" x="280" y="208" style="font-size:13px">사브르</text>' +
+      '<text class="dg-s" x="280" y="224" style="font-size:9.5px">허리 위 · 베기·찌르기</text>' +
+      '<text class="dg-t greent" x="280" y="240" style="font-size:11px">우선권 O</text>' +
+      '<text class="dg-t" x="170" y="262" style="font-size:11.5px">동시 득점: 에페 = 둘 다 1점</text>' +
+      '<text class="dg-s" x="170" y="278" style="font-size:11px">플뢰레·사브르 = 우선권(먼저 공격) 쪽만 1점</text>';
+    return dgSvg(s, 288, inner, '펜싱 3종 유효면 그림 — 플뢰레는 몸통, 에페는 온몸, 사브르는 허리 위가 유효면');
+  }
+
+  /* ---------- 12. 쇼트트랙 그림 ---------- */
+  function diagShortTrack() {
+    DG_SEQ++;
+    var s = DG_SEQ;
+    var inner =
+      sp(170, 20, 190, '반시계 방향 · 한 바퀴 111.12m', '', 10.5) +
+      '<ellipse cx="170" cy="136" rx="152" ry="94" class="dg-ice2"/>' +
+      '<ellipse cx="170" cy="136" rx="100" ry="48" class="dg-infield"/>' +
+      '<circle cx="270" cy="136" r="3.5" fill="#F59E0B"/><circle cx="220" cy="177.6" r="3.5" fill="#F59E0B"/><circle cx="120" cy="177.6" r="3.5" fill="#F59E0B"/>' +
+      '<circle cx="70" cy="136" r="3.5" fill="#F59E0B"/><circle cx="120" cy="94.4" r="3.5" fill="#F59E0B"/><circle cx="220" cy="94.4" r="3.5" fill="#F59E0B"/>' +
+      '<path d="M 290 196 L 294 172" fill="none" stroke="#EA580C" stroke-width="3" marker-end="url(#ar' + s + 'orange)"/>' +
+      '<path d="M 104 58 L 78 60" fill="none" stroke="#EA580C" stroke-width="3" marker-end="url(#ar' + s + 'orange)"/>' +
+      '<text class="dg-t" x="170" y="126" style="font-size:12px">추월은 언제든 OK</text>' +
+      '<text class="dg-t" x="170" y="145" style="font-size:11px">앞선 선수 = 우선권</text>' +
+      '<text class="dg-t" x="170" y="162" style="font-size:10.5px">접촉은 추월한 쪽 책임</text>' +
+      '<circle cx="196" cy="198" r="10" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>' +
+      '<circle cx="118" cy="212" r="10" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>' +
+      '<path d="M 130 210 Q 186 228 240 210" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ar' + s + 'blue)"/>' +
+      sp(242, 180, 66, '앞선 선수', '', 10) +
+      sp(118, 238, 44, '추월', '', 10) +
+      '<text class="dg-t" x="170" y="262" style="font-size:11.5px">바깥으로 돌아 추월 → OK · 부딪히면 PEN</text>' +
+      '<text class="dg-s" x="170" y="278" style="font-size:10.5px">블록 안쪽(왼쪽)으로 질러가면 OFF-TRACK</text>';
+    return dgSvg(s, 290, inner, '쇼트트랙 트랙 그림 — 반시계 방향, 앞선 선수가 우선권이고 추월은 언제든 가능하지만 접촉은 추월한 쪽 책임');
+  }
+
+  /* ========== 5) 12개 종목 ========== */
+  function regSport(o) {
+    addFolder({
+      id: o.id, name: o.name, icon: o.icon, short: o.short, intro: o.intro, cats: o.cats,
+      customRender: function (host) {
+        renderFolderKawi(host, FOLDER_BY_ID[o.id], [
+          { label: '핵심 3초', render: o.core },
+          { label: '그림으로 보기', render: o.diag },
+          { label: '불가능(반칙)', tone: 'red', render: o.no },
+          { label: '가능 · 꿀팁', tone: 'green', render: o.yes }
+        ], o.accent, 0);
+      }
+    });
+  }
+
+  /* 1. 테니스 */
+  regSport({
+    id: 'tennis', name: '테니스', icon: '🎾', accent: '#16A34A', cats: ['ball'],
+    short: '15·30·40 점수 · 듀스 · 타이브레이크',
+    intro: '0 → 15 → 30 → 40 → 게임 · 듀스 · 타이브레이크',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('0 → 15 → 30 → 40 → 게임! 40-40이면 2점 연속!') +
+        tiles([
+          ['한 게임', '4점', '0 · 15 · 30 · 40 → 게임'],
+          ['40-40 듀스', '2점 연속', '1점 따면 어드밴티지'],
+          ['한 세트', '6게임', '6-6이면 타이브레이크'],
+          ['타이브레이크', '7점 먼저', '2점 차 (그랜드슬램 최종세트 10점)']
+        ]) +
+        ex('40-30에서 한 점 따면 게임 끝. 40-40이면 듀스 — 어드밴티지 따고 다음 점까지 따야 게임.') +
+        rules([
+          ['점수 순서', '그냥 외우기: <b>0 → 15 → 30 → 40 → 게임</b>. 4점째가 게임!'],
+          ['서브는 2번 기회', '1서브 실패 → 2서브. 둘 다 실패(더블 폴트)하면 상대 1점.'],
+          ['서브 순서', '한 게임은 같은 선수가 계속 서브 — 다음 게임은 번갈아.'],
+          ['경기 방식', '보통 3판 2선승. 그랜드슬램 남자 단식만 5판 3선승.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagTennis() +
+        '<p class="fine">점수는 1점 = 15, 2점 = 30, 3점 = 40. 40 다음 한 점 = 게임!</p>' +
+        ex('15-15는 동점. 15-30이면 서버가 뒤지는 점수 — 다음 점을 따면 30-30.') +
+        rules([
+          ['타이브레이크', '6-6에서 7점 먼저 (2점 차). 6점마다 코트 교대, A 1점 서브 → B 2점 → A 2점…'],
+          ['그랜드슬램 최종세트', '6-6이면 10점 타이브레이크 (2점 차). 4대 대회 모두 동일.'],
+          ['올림픽', '3판 2선승 — 남자 결승도 5판 아님!']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['풋 폴트', '서브할 때 베이스라인·코트를 밟거나 센터마크 선을 밟으면 → 1서브 날림.' + ex('서브 직전에 발이 베이스라인에 닿으면 풋 폴트, 2서브.')],
+          ['더블 폴트', '1·2서브 둘 다 실패 → 상대 1점.'],
+          ['두 번 바운드', '공이 내 코트에 두 번 튀면 → 상대 1점.'],
+          ['라켓·몸으로 네트 넘어 치기', '공이 넘어오기 전에 라켓·몸·옷이 네트를 건드리면 → 상대 1점.'],
+          ['공을 몸으로 멈춤', '몸·옷에 공이 닿으면 → 상대 1점.']
+        ]) +
+        callout('서브 토스를 던졌다가 안 치고 손으로 받아 잡아도 <b>폴트 아님</b> — 다시 서브하면 돼요.', 'point');
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['서브 렛', '서브가 네트에 맞고 정확히 들어가면 → 무효, 다시 서브. 1서브 렛이면 다시 1서브.'],
+          ['토스 놓침', '공을 던지고 안 치고 받아 잡으면 → 서브 아님 (다시 가능).'],
+          ['라인에 걸친 공', '라인에 조금이라도 닿으면 IN!'],
+          ['타이브레이크 서브', 'A가 1점 서브 → B가 2점 → A가 2점 → 6점마다 코트 교대.'],
+          ['25초 룰', '포인트 사이 25초 안에 서브해야 해요 (서브 시계).']
+        ]) +
+        ex('결정적 세트 6-6 → 10점 타이브레이크. 10-10이면 2점 차 날 때까지 계속!') +
+        callout('그랜드슬램·투어·올림픽 모두 <b>3판 2선승</b>이 기본 (남자 그랜드슬램 단식만 5판 3선승).', 'point');
+    }
+  });
+
+  /* 2. 컬링 */
+  regSport({
+    id: 'curling', name: '컬링', icon: '🥌', accent: '#0284C7', cats: ['winter'],
+    short: '하우스 점수 세기 · 스위핑 · 해머 · 5스톤 룰',
+    intro: '하우스 점수 세기 · 스위핑 · 해머 · 5스톤 룰',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('하우스 안에서 버튼(중심)에 가장 가까운 돌만 점수!') +
+        tiles([
+          ['한 엔드', '16개', '팀당 돌 8개'],
+          ['한 경기', '10엔드', '믹스더블은 8엔드 · 돌 5개'],
+          ['점수', '한 팀만', '상대 최근접 돌보다 안쪽 내 돌 수'],
+          ['해머', '마지막 돌', '점수 낸 팀이 다음 엔드에 넘겨줌']
+        ]) +
+        ex('빨강 2개가 파랑 1번 돌보다 중심에 가까우면 → 빨강 2점. 빨강 3번째는 파랑 1번보다 밖이면 안 셈.') +
+        rules([
+          ['블랭크 엔드', '아무도 못 넣으면 0-0 — 해머는 그대로 유지 (믹스더블은 넘어감).'],
+          ['동점이면', '연장 엔드 — 먼저 점수를 낸 팀이 이김.'],
+          ['해머는 누구에게?', '점수를 낸 팀이 다음 엔드에서 먼저 던짐 → 해머는 상대에게.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagCurling() +
+        '<p class="fine">하우스 지름 12피트(3.66m) · 버튼 1피트 · 돌 무게 17~20kg</p>' +
+        ex('빨강이 2개, 파랑이 5개 하우스에 있어도 — 파랑 5개가 모두 빨강 2개보다 밖이면 → 빨강 2점!') +
+        rules([
+          ['5스톤 룰 (가드 보호)', '매 엔드 6번째 돌 전까지는 상대 가드존(하우스 앞~호그라인) 돌을 쳐내면 → 내가 친 돌 제거 + 원위치. 6번째 돌부터 자유.'],
+          ['노틱 룰', '6번째 돌 전, 중앙선에 걸친 상대 가드 돌을 옆으로 밀면 → 상대가 원위치 또는 그대로를 선택.'],
+          ['스위핑', '앞에선 우리 팀이 마음껏 브룸질(돌을 더 멀리). 티라인 뒤와 상대 돌은 스킵·바이스킵만 한 명.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['5스톤 룰 위반', '6번째 돌 전에 상대 가드 돌을 쳐내면 → 친 돌 제거, 상대 돌 복구.' + ex('1엔드 3번째 돌로 상대 가드 돌을 쳐내면 → 내 돌만 사라짐.')],
+          ['노틱 위반', '6번째 돌 전 중앙선 가드 돌을 옆으로 밀면 → 상대가 원위치를 고를 수 있음.'],
+          ['호그라인 미통과', '던진 돌이 호그라인을 못 넘으면 → 즉시 제거.'],
+          ['스위핑 반칙', '상대 돌을 티라인 앞에서 닦거나, 스킵·바이스킵 아닌 선수가 상대 돌을 닦으면 반칙.'],
+          ['잘못된 해크', '오른손잡이는 왼쪽 해크 — 반대 해크에서 던지면 돌 제거.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['블랭크 엔드', '점수 안 내면 해머 유지 (믹스더블은 예외).'],
+          ['스위핑', '앞에선 두 명이 마음껏, 티라인 뒤는 팀당 한 명 — 상대는 스킵·바이스킵만.'],
+          ['해머 빼앗기', '내가 점수 내면 → 다음 엔드 해머는 상대.'],
+          ['5스톤 룰', '6번째 돌부터는 가드 돌을 자유롭게 쳐냄.'],
+          ['믹스더블', '8엔드 · 팀당 돌 5개 · 4번째 돌 전엔 가드 보호 · 파워플레이 1회.']
+        ]) +
+        ex('마지막 해머 돌로 상대 돌을 쳐내고 내 돌만 남으면 → 1점 + 다음 엔드 해머는 상대에게.') +
+        callout('한 엔드에서 점수는 <b>한 팀만</b> 냅니다 — 상대 돌이 하나도 안 남으면 내 돌 전부를 셈.', 'point');
+    }
+  });
+
+  /* 3. 사격 */
+  regSport({
+    id: 'shooting', name: '사격', icon: '🎯', accent: '#DC2626', cats: ['winter', 'hero'],
+    short: '10.9 소수점 만점 · 결선 탈락제',
+    intro: '10.9 소수점 만점 · 공기총·권총 결선 탈락제',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('결선은 0.1점 단위! 24발 합계 최고 261.6점!') +
+        tiles([
+          ['한 발 만점', '10.9점', '10링 한가운데'],
+          ['10m 공기총 결선', '24발', '5발×2 + 1발×14'],
+          ['결선 만점', '261.6점', '10.9 × 24발'],
+          ['탈락', '12번째 발부터', '2발마다 최하위 탈락']
+        ]) +
+        ex('9.7점 vs 9.8점 — 0.1점 차로 메달 색이 바뀐다!') +
+        rules([
+          ['본선 vs 결선', '본선은 정수 점수(10·9·8…), 결선은 소수 0.1점까지.'],
+          ['결선은 0점부터', '본선 점수는 안 가져옴 — 8명이 0점에서 다시 시작.'],
+          ['쏘는 방법', '1~10발: 5발씩 2시리즈(250초). 11~24발: 한 발씩 50초.'],
+          ['동점이면', '탈락 자리에서 동점이면 추가 1발 슛오프.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagShooting() +
+        '<p class="fine">10m 공기총 표적 — 10링 안이 10.0~10.9점.</p>' +
+        ex('10링에 걸치면 10.0점, 한가운데 맞으면 10.9점.') +
+        rules([
+          ['탈락 순서', '12발 뒤 8위 → 14발 7위 → 16발 6위 → 18발 5위 → 20발 4위 → 22발 동메달(3위) → 24발 금·은.'],
+          ['25m 권총 결선', '히트/미스(10.2점 구역) · 5발씩 10시리즈 · 4시리즈 뒤부터 탈락.'],
+          ['50m 소총 3자세', '무릎·엎드려·서서 45발. 서서 2시리즈 뒤 2명 탈락 → 1발씩 탈락.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['50초 초과', '1발씩 쏘는 구간에서 50초 안에 못 쏘면 → 그 발은 0점.' + ex('START 뒤 50초가 지나면 그 발 미스.')],
+          ['START 전 발사', '구령 전에 쏘면 → 그 발 0점(미스).'],
+          ['과녁 밖 명중', '점수 링 바깥에 맞으면 → 0점(미스).'],
+          ['시간 초과 후 발사', 'STOP 뒤에 쏜 발도 → 0점 처리.']
+        ]) +
+        callout('결선은 한 발이 <b>0.1점</b> — 50초 시계와 구령을 꼭 지켜야 해요.', 'point');
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['동점이면 슛오프', '탈락 자리 동점이면 추가 1발 — 높은 점수면 살아남음.'],
+          ['본선 접수', '본선 60발(공기총) 상위 8명이 결선 진출.'],
+          ['25m 속사권총', '8초·6초·4초 안에 5발 — 표적이 정면으로 나오는 시간.'],
+          ['혼성 단체', '남녀 2명 합산 — 18번째 발 뒤부터 3발마다 최하위 팀 탈락, 총 24발.']
+        ]) +
+        ex('24발 모두 10.9면 261.6점 — 이론상 최고점!') +
+        callout('결선 소수점 채점은 2026년에도 그대로 — <b>10.9점이 한 발 만점</b>.', 'point');
+    }
+  });
+
+  /* 4. 축구 */
+  regSport({
+    id: 'football', name: '축구', icon: '⚽', accent: '#4D7C0F', cats: ['ball'],
+    short: '오프사이드 선 · 핸드볼 · VAR · 승부차기',
+    intro: '오프사이드 선 · 핸드볼 · VAR · 승부차기',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('패스 나가는 순간, 두 번째 뒷선수보다 골대 쪽이면 오프사이드!') +
+        tiles([
+          ['오프사이드 기준', '두 번째 뒷선수', '보통 골키퍼 빼고 마지막 수비수'],
+          ['오프사이드 위치', '상대 진영 + 골대 쪽', '같은 선이면 온사이드'],
+          ['핸드볼 경계', '겨드랑이 아래', '팔·손으로 공을 막으면 반칙'],
+          ['승부차기', '5명씩', '동점이면 서든데스']
+        ]) +
+        ex('내가 마지막 수비수보다 반 발 앞서 패스를 받으면 → 오프사이드. 딱 같은 선이면 온사이드!') +
+        rules([
+          ['위치만으로는 반칙 아님', '오프사이드 위치에 있어도 공을 건드리거나 상대를 방해해야 반칙.'],
+          ['예외 3가지', '골킥·스로인·코너킥에서 바로 받으면 오프사이드 없음.'],
+          ['VAR', '골·페널티·퇴장·선수 착각 4가지만 — 명백한 오심만 뒤집음.'],
+          ['경기 시간', '전·후반 45분씩 + 추가시간. 동점이면 연장 30분 → 승부차기.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagFootball() +
+        '<p class="fine">파랑 = 공격, 빨강 = 수비. 점선 = 마지막 수비수(두 번째 뒷선수) 위치.</p>' +
+        ex('골키퍼는 두 번째 뒷선수에서 빠짐 — 마지막 수비수 한 명만 기준!') +
+        rules([
+          ['오프사이드가 되는 순간', '패스를 받는 게 아니라, <b>동료가 공을 차는 순간</b>의 위치로 판정.'],
+          ['보호 대상?', '오프사이드 위치에 있어도 가만히 있으면 OK — 공을 건드리거나 상대를 방해하면 반칙.'],
+          ['반칙이면', '오프사이드 지점에서 상대 간접 프리킥.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['오프사이드', '오프사이드 위치에서 공을 받거나 상대를 방해 → 간접 프리킥.'],
+          ['핸드볼', '손·팔(겨드랑이 아래)로 공을 고의로 막으면 → 직접 프리킥, 페널티박스 안이면 PK.'],
+          ['8초 룰', '골키퍼가 공을 8초 넘게 잡고 있으면 → 상대 코너킥 (심판이 5초부터 손가락 카운트).' + ex('골키퍼가 8초를 넘기면 → 상대 코너킥.')],
+          ['골키퍼 방해', '골키퍼가 공을 잡은 상태에서 차지 못하게 막으면 → 반칙.'],
+          ['PK 골라인 위반', '찰 때 골키퍼가 한 발도 골라인에 안 남으면 → 재차 시도.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['라인 위 공', '공 전체가 골라인을 넘어야 골 — 라인에 걸친 공은 노골.'],
+          ['자연스러운 팔', '팔이 몸에 붙어 있고 공이 그냥 맞은 경우 → 반칙 아님.'],
+          ['승부차기', '5명씩 번갈아 → 동점이면 서든데스. 내가 넣고 상대가 막히면 끝.'],
+          ['PK 2026/27', '차는 순간 발 두 개가 동시에 맞고 들어가면 → 다시 차기. 안 들어가면 실축.'],
+          ['골키퍼 한 발', '찰 때 골키퍼는 한 발이 골라인에 닿거나 일직선·뒤에 있어야 정상.']
+        ]) +
+        ex('승부차기 5-5 → 6번째부터 서든데스. 골키퍼가 막거나 슛이 빗나가면 끝!') +
+        callout('VAR은 <b>골 · 페널티 · 퇴장 · 선수 착각</b> 4가지 상황만 개입 — 오프사이드는 반자동 판독(SAOT)으로.', 'point');
+    }
+  });
+
+  /* 5. 야구 */
+  regSport({
+    id: 'baseball', name: '야구', icon: '⚾', accent: '#78350F', cats: ['ball'],
+    short: '인필드플라이 · 보크 · 태그업 · 피치클락',
+    intro: '인필드플라이 · 보크 · 태그업 · 피치클락',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('평범하게 잡을 수 있는 내야 뜬공 = 인필드 플라이, 타자 무조건 아웃!') +
+        tiles([
+          ['인필드 플라이', '타자 아웃', '1·2루 이상 + 2아웃 미만'],
+          ['보크', '주자 전원 1루 진루', '주자 있을 때 투수 꼼수'],
+          ['피치클락 KBO 2026', '18초 / 23초', '주자 없을 때 / 있을 때'],
+          ['피치클락 MLB 2026', '15초 / 18초', '3번째 견제 실패 → 보크']
+        ]) +
+        ex('1사 1·2루에서 내야수가 평범히 잡을 뜬공 → 인필드 플라이! 타자 아웃, 주자는 그대로.') +
+        rules([
+          ['태그업', '플라이를 잡은 뒤에만 다음 루로 출발 — 너무 일찍 떠나면 송구로 아웃(어필).'],
+          ['KBO 2026 피치클락', '2025년 20초/25초에서 2초 단축 → 18초/23초. 견제(투수판 이탈) 제한은 없음.'],
+          ['MLB 피치클락', '15초/18초 — 타석당 투수판 이탈 2번, 3번째에 아웃 못 잡으면 보크.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagBaseball() +
+        '<p class="fine">1사 1·2루에서 내야수가 잡을 수 있는 뜬공 = 인필드 플라이 선언.</p>' +
+        ex('2사 만루에는 인필드 플라이 없음 — 공을 떨어뜨리면 주자도 타자도 살아!') +
+        rules([
+          ['인필드 플라이 조건', '① 1·2루 이상 주자 ② 2아웃 미만 ③ 내야수가 평범하게 잡을 수 있는 뜬공.'],
+          ['선언되면', '공을 잡든 떨어뜨리든 타자는 아웃. 주자는 다음 루로 나갈지 선택.'],
+          ['파울 뜬공은?', '파울 플라이엔 인필드 플라이 없음.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['보크', '주자 있을 때 투수가 규정 없이 꼼수(시늉만·스텝 위반) → 주자 전원 1루 진루.' + ex('1루로 던지는 시늉만 하면 → 보크, 1루 주자 2루로.')],
+          ['태그업 위반', '플라이를 잡기 전에 베이스를 떠나면 → 잡은 뒤 송구해 아웃.'],
+          ['피치클락 위반', '투수 0초 초과 → 자동 볼. 타자 8초 안에 타석 준비 안 되면 → 자동 스트라이크.'],
+          ['수비 방해', '주자가 베이스에 있는데 송구를 막거나 충돌 → 베이스 부여.'],
+          ['주루 방해', '주자가 수비 동작을 방해 → 아웃.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['KBO 2026 피치클락', '주자 없이 18초 · 주자 있으면 23초 (2025년보다 2초 단축).'],
+          ['MLB 피치클락', '15초/18초 · 견제·스텝오프 2번까지, 3번째에 아웃 못 잡으면 보크.'],
+          ['타자 타임', 'KBO 한 타석 2회 · MLB 1회.'],
+          ['KBO 2026 새 규칙', '견제 상황 주루방해도 1루 진루권 부여.'],
+          ['인필드 플라이', '심판이 선언해야 적용 — 선언 전에 떨어뜨리면 공격 계속.']
+        ]) +
+        ex('1사 만루 내야 뜬공 → 인필드 플라이 선언. 공을 떨어뜨려도 타자만 아웃, 주자는 살아 있음.') +
+        callout('KBO 2026은 피치클락만 빨라졌고 <b>견제 제한은 없음</b> (퓨처스리그만 3회 제한).', 'point');
+    }
+  });
+
+  /* 6. 농구 */
+  regSport({
+    id: 'basketball', name: '농구', icon: '🏀', accent: '#EA580C', cats: ['ball'],
+    short: '트래블링 · 24초 룰 · 더블드리블 · 팀파울',
+    intro: '트래블링 · 24초 룰 · 더블드리블 · 팀파울',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('공 잡고 두 걸음까지 OK, 세 발째는 트래블링! 공격은 24초 안에 슛!') +
+        tiles([
+          ['공격 제한', '24초', '림 맞고 같은 팀 리바운드 → 14초'],
+          ['팀 반칙', '쿼터 4개 → 자유투 2개', '다음 비슛 파울부터'],
+          ['개인 반칙', '5개 → 퇴장', 'FIBA 기준'],
+          ['경기 시간', '4쿼터 × 10분', 'NBA는 12분']
+        ]) +
+        ex('공을 잡고 1·2·3 걸음 → 트래블링, 상대 공.') +
+        rules([
+          ['피벗', '한 발을 고정하면 다른 발은 몇 번이든 움직여도 OK.'],
+          ['3점슛', '3점 라인 밟으면 2점, 밟지 않으면 3점.'],
+          ['8초 룰', '8초 안에 하프라인을 넘어 공격 진영으로.'],
+          ['3초 룰', '상대 골대 아래 제한구역에 3초 이상 머무르면 반칙.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagBasketball() +
+        '<p class="fine">FIBA 코트 기준 — 오렌지 제한구역은 3초 룰이 적용되는 곳.</p>' +
+        ex('오펜 리바운드를 잡으면 24초가 아니라 14초로 리셋!') +
+        rules([
+          ['리셋 규칙', '림에 맞은 뒤 같은 팀이 다시 잡으면 → 14초. 상대가 잡으면 → 24초.'],
+          ['파울로 멈추면', '수비 파울로 공격이 멈추면 → 남은 시간이 14초 이상이면 그대로, 13초 이하면 14초로.'],
+          ['백코트', '하프라인을 넘긴 공격 팀이 공을 자기 진영으로 되돌리면 바이올레이션.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['트래블링', '공을 잡고 3걸음 — 드리블 끝내고 다시 걸으면 반칙.'],
+          ['더블드리블', '드리블을 멈춘 뒤 다시 드리블하면 반칙.' + ex('공을 두 손으로 잡았다가 다시 튀기면 → 더블드리블.')],
+          ['24초 바이올레이션', '24초 안에 슛을 시도(공이 손을 떠나 림을 맞힘)하지 못하면 → 상대 공.'],
+          ['3초 룰', '공격자가 상대 제한구역에 3초 이상 머무름.'],
+          ['8초 룰', '8초 안에 하프라인을 통과하지 못하면 → 상대 공.'],
+          ['5반칙', '개인 파울 5개 → 퇴장 (FIBA).']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['피벗', '한 발 고정 — 다른 발로 발짝은 얼마든지.'],
+          ['자유투 개수', '슛 중 반칙: 안 들어가면 2개(3점이면 3개), 들어가면 1개(+1).'],
+          ['팀 반칙', '쿼터에 4개까지는 보통 스로인 — 5번째부터 비슛 파울도 자유투 2개.'],
+          ['FIBA 2026 신규', '테크니컬 2종 분리 — 퇴장 카운트에 들어가는 1종, 안 들어가는 2종.'],
+          ['파울 구분', '2026부터 비신사적 파울 = 디스럽티브(퇴장 X)와 플래그런트(퇴장 O)로 나뉨.']
+        ]) +
+        ex('쿼터에 팀 파울이 4개 쌓인 뒤 — 다음 비슛 파울은 상대 자유투 2개.') +
+        callout('NBA와 헷갈리지 말기: <b>FIBA는 10분·5반칙·3초 수비 없음</b>, NBA는 12분·6반칙·3초 수비 있음.', 'point');
+    }
+  });
+
+  /* 7. 배구 */
+  regSport({
+    id: 'volleyball', name: '배구', icon: '🏐', accent: '#2563EB', cats: ['ball'],
+    short: '로테이션 · 리베로 · 터치아웃 · 더블콘택트',
+    intro: '로테이션 · 리베로 · 터치아웃 · 더블콘택트',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('서브권을 얻으면 시계방향으로 한 칸씩! 한 세트 25점!') +
+        tiles([
+          ['세트', '25점', '2점 차 · 5세트는 15점'],
+          ['코트', '6명', '앞 3 · 뒤 3'],
+          ['회전', '시계방향 1칸', '서브권 얻을 때만'],
+          ['터치아웃', '상대 손 맞고 OUT → 내 점', '블로커 맞고 밖이면 공격팀 득점']
+        ]) +
+        ex('24-24면 → 2점 연속 득점해야 세트 승리!') +
+        rules([
+          ['랠리 포인트', '서브·블로킹·공격 무엇이든 랠리를 이기면 1점 + 서브권.'],
+          ['3번 터치', '공을 상대 코트로 넘기기 전 팀 접촉 3번까지 (블로킹은 안 셈).'],
+          ['로테이션', '서브권을 얻은 팀만 시계방향 한 칸 — 2번 자리 선수가 1번(서브)으로.'],
+          ['네트 통과', '공이 네트 위로 완전히 넘어가야 공격 가능.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagVolleyball() +
+        '<p class="fine">네트는 위쪽. 서브권을 얻으면 2→1, 1→6, 6→5, 5→4, 4→3, 3→2 순으로 한 칸.</p>' +
+        ex('상대 서브 미스로 서브권을 얻으면 → 2번(앞 오른쪽) 선수가 1번(뒤 오른쪽)으로 내려와 서브.') +
+        rules([
+          ['1번 자리', '서브하는 선수 자리 — 뒤 오른쪽. 로테이션은 시계방향.'],
+          ['리베로', '다른 색 유니폼 · 후위 3명만 교대 · 서브·블로킹·네트 위 공격 불가.'],
+          ['터치아웃', '공이 상대 블로커 손·몸에 맞고 밖으로 → 공격한 팀 점수.'],
+          ['블로킹 터치', '블로킹 터치는 팀 접촉 3번에 포함 안 됨 — 이후 3번 더 터치 가능.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['더블콘택트', '한 선수가 공을 연달아 두 번 → 반칙 (블로킹·팀 첫 터치 한 동작은 예외).'],
+          ['네트 터치', '안테나 사이 네트에 몸·유니폼이 닿으면 → 반칙.'],
+          ['4번 터치', '블로킹을 뺀 팀 접촉이 4번 → 반칙.'],
+          ['백로우 공격', '3m 라인 안에서 백로우 선수가 네트 위 높이로 공격 → 반칙.'],
+          ['리베로 제한', '리베로가 네트 위 높이에서 공격·블로킹·서브 → 반칙.'],
+          ['홀딩 · 캐치', '공을 잡거나 던지면 반칙 — 튀어나가야 함.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['터치아웃', '공이 상대 손에 맞고 OUT → 내 점. 라인에 걸치면 IN (상대 점).'],
+          ['블로킹 터치', '블로킹 연속 접촉은 한 동작이면 OK, 블로킹 후 팀 접촉 3번 더 가능.'],
+          ['안테나', '공이 안테나에 맞으면 OUT — 안테나 바깥으로 넘어가면 상대 점.'],
+          ['리베로', '다른 색 유니폼, 후위 3명 자리만 교대 — 서브는 불가(FIVB).'],
+          ['2025-2028 규칙', 'VNL 더블콘택트 완화 시범은 아직 정식 규칙 아님.']
+        ]) +
+        ex('상대 스파이크가 우리 블로커 손에 걸려 밖으로 → 터치아웃, 상대 점수!') +
+        callout('5세트(결정 세트)는 <b>15점</b>, 2점 차 날 때까지 계속. 경기는 5세트 3선승.', 'point');
+    }
+  });
+
+  /* 8. 배드민턴 */
+  regSport({
+    id: 'badminton', name: '배드민턴', icon: '🏸', accent: '#7C3AED', cats: ['ball', 'hero'],
+    short: '21점 랠리 · 30점 끝 · 복식 서브 자리',
+    intro: '21점 랠리 · 30점 끝 · 복식 서브 자리 · 2027년 15점제',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('게임은 21점 먼저! 20-20이면 2점 차, 29-29면 다음 1점이 끝!') +
+        tiles([
+          ['지금(2026)', '21점', '20-20 → 2점 차 · 29-29 → 30점'],
+          ['2027년 1월 4일부터', '15점', '14-14 → 2점 차 · 20-20 → 21점'],
+          ['서브 높이', '1.15m 아래', '셔틀콕 전체가'],
+          ['경기', '3판 2선승', '랠리 포인트']
+        ]) +
+        ex('20-20 → 22-20이면 끝. 29-29까지 가면 30점째에 끝!') +
+        rules([
+          ['랠리 포인트', '랠리를 이기면 점수 + 서브. 랠리마다 1점씩.'],
+          ['2027년 1월 4일부터', '3×15: 게임 15점, 14-14 듀스, 20-20이면 21점째에 끝. 3세트는 8점에서 교대.'],
+          ['서브', '1.15m 아래에서, 대각선 서비스코트로. 짝수 점수=오른쪽, 홀수=왼쪽.'],
+          ['스핀 서브 금지', '2025 규칙부터 채를 휘둘러 회전 주는 서브는 폴트.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagBadminton() +
+        '<p class="fine">대각선으로 서브! 내 점수 짝수 → 오른쪽, 홀수 → 왼쪽.</p>' +
+        ex('0-0(짝수)이면 오른쪽에서 대각선으로. 1점을 따면 반대쪽(왼쪽)에서.') +
+        rules([
+          ['복식 서브 순서', '서브권을 얻으면 점수에 맞는 자리에서 서브 — 이기면 같은 팀이 번갈아 서브, 지면 상대 서브.'],
+          ['서브 자리 유지', '복식에서 서브권이 넘어갈 때 선수는 자기 서비스코트 그대로 — 서버만 바뀜.'],
+          ['잘못된 자리', '서비스 코트 에러 — 발견 즉시 교정, 점수는 그대로.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['서브 1.15m 초과', '셔틀콕 전체가 1.15m보다 높으면 → 서브 폴트.'],
+          ['서브 때 발 떼기', '서브 시작~타격 순간 발이 라인에 닿거나 떠 있으면 → 폴트.'],
+          ['라켓 멈춤', '서브 스윙이 앞으로 계속 안 움직이면 → 폴트.'],
+          ['스핀 서브', '공에 회전을 주는 서브 → 폴트 (2025 규칙부터).'],
+          ['네트 넘어 침범', '라켓·몸이 네트를 넘어 상대 코트를 치면 → 폴트.'],
+          ['아웃 · 네트', '셔틀콕이 라인 밖에 떨어지거나 네트에 걸리면 → 상대 점.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['라인 위', '셔틀콕이 라인에 걸치면 IN.'],
+          ['서브 방향', '짝수 점수 = 오른쪽 서비스코트, 홀수 = 왼쪽. 대각선으로.'],
+          ['2027 3×15', '2027년 1월 4일부터 15점제 — 14-14 듀스, 20-20이면 21점째 끝.'],
+          ['복식', '서브권 이기면 점수대로 서브 자리 변경 — 지면 자리 그대로, 서브권만 넘어감.'],
+          ['2026년 남은 시즌', '아직 21점제 — 2027년 1월 4일 전 대회는 21점제로 진행.']
+        ]) +
+        ex('복식에서 서브권을 따냈는데 점수가 안 늘었으면 → 자리는 그대로, 서버만 바뀜.') +
+        callout('2027년 1월 4일부터 <b>3×15점제</b>로 바뀝니다 (14-14 듀스 · 20-20 캡 · 결정세트 8점 교대).', 'point');
+    }
+  });
+
+  /* 9. 탁구 */
+  regSport({
+    id: 'tabletennis', name: '탁구', icon: '🏓', accent: '#DB2777', cats: ['ball', 'hero'],
+    short: '11점 · 2개씩 서브 · 네트 엣지 · 촉진 룰',
+    intro: '11점 · 2개씩 서브 · 네트 엣지 · 촉진 룰',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('한 게임 11점 먼저! 서브는 2개씩, 10-10이면 1개씩!') +
+        tiles([
+          ['게임', '11점', '10-10 → 2점 차'],
+          ['서브 교대', '2점마다', '10-10부터는 1점마다'],
+          ['토스', '16cm 이상', '수직으로 올렸다가 떨어질 때'],
+          ['경기', '보통 5판 3선승', '올림픽 단식은 7판 4선승']
+        ]) +
+        ex('10-10이면 A 1개 → B 1개 → A 1개… 2점 먼저 앞서면 게임 끝.') +
+        rules([
+          ['서브 방법', '손바닥에 공을 얹어 16cm 이상 똑바로 올렸다가 떨어질 때 침.'],
+          ['서브 코스', '자기 코트에 한 번 → 상대 코트에 한 번 (복식은 오른쪽 반 대각선).'],
+          ['렛', '서브가 네트에 걸리고 넘어가 들어가면 → 무효, 다시 서브.'],
+          ['촉진 룰', '10분 지나도 게임이 안 끝나면(점수 합 18점 미만) 1점씩 서브 + 받는 쪽 13번 리턴하면 점수.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagTableTennis() +
+        '<p class="fine">서브는 자기 코트 → 네트 → 상대 코트. 16cm 이상 토스!</p>' +
+        ex('내가 서브로 2점 땄으면 → 2점 뒤 서브가 상대에게 넘어감.') +
+        rules([
+          ['10-10 이후', '서브 1개씩 번갈아 · 2점 차 나면 게임 끝.'],
+          ['복식 서브', '오른쪽 반코트에서 대각선으로 — 서브 후에는 어디서 쳐도 OK.'],
+          ['마지막 게임', '5점 먼저 이르면 코트(엔드) 교대.'],
+          ['촉진 룰', '10분 경과 + 점수 합 18점 미만일 때 발동 → 1점씩 서브, 13번 리턴 성공 시 받는 쪽 득점.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['16cm 미만 토스', '서브 토스가 16cm보다 낮으면 → 폴트.'],
+          ['서브 가림', '공을 손·몸으로 가리거나 라켓을 테이블 위로 넣고 치면 → 폴트.'],
+          ['서브 위치', '서브할 때 공이 테이블 위가 아니거나 엔드라인 뒤가 아니면 → 폴트.'],
+          ['내 코트 두 번 바운드', '공이 내 코트에 두 번 튀면 → 실점.'],
+          ['몸·옷 접촉', '공이 내 코트에 닿기 전에 몸·옷에 닿으면 → 실점.'],
+          ['복식 서브 코스 위반', '서브가 대각선 오른쪽 반코트에 안 떨어지면 → 폴트.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['엣지 볼', '공이 테이블 모서리에 맞으면 IN.'],
+          ['네트 엣지', '랠리 중 네트에 맞고 넘어가 상대 코트에 들어가면 IN!'],
+          ['촉진 룰', '10분 경과 + 점수 합 18점 미만 → 1점씩 서브, 받는 쪽 13번 리턴하면 점수.'],
+          ['서브 렛', '서브가 네트에 맞고 넘어가 들어가면 → 렛, 다시 서브.'],
+          ['라켓 손', '손목 아래 라켓으로 맞으면 OK — 손으로 맞으면 실점.']
+        ]) +
+        ex('랠리 중 공이 네트 위에 걸려 넘어가 상대 코트에 떨어지면 → IN, 경기 계속!') +
+        callout('올림픽 단식·혼성복식은 <b>7판 4선승</b>, 단체전은 5경기 3선승 (복식 1 + 단식 4).', 'point');
+    }
+  });
+
+  /* 10. 양궁 */
+  regSport({
+    id: 'archery', name: '양궁', icon: '🏹', accent: '#0D9488', cats: ['winter', 'hero'],
+    short: '리커브 세트제 · 컴파운드 합산 · 슛오프 · X10',
+    intro: '리커브 세트제 · 컴파운드 합산 · 슛오프 · X10',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('리커브는 세트제 — 3발 이기면 2점, 먼저 6점!') +
+        tiles([
+          ['리커브', '70m · 세트제', '3발 묶음 → 이기면 2점 · 비기면 1점'],
+          ['승리', '6세트포인트', '5-5면 슛오프 1발'],
+          ['컴파운드', '50m · 15발 합산', '5엔드 × 3발 · 만점 150'],
+          ['동점 우선', 'X10 → 10 개수', '그래도 같으면 슛오프']
+        ]) +
+        ex('세트를 3번 이기면 6점 → 3세트 만에 끝!') +
+        rules([
+          ['한 세트', '3발 합계가 높은 쪽이 2세트포인트, 같으면 1점씩.'],
+          ['리커브 vs 컴파운드', '리커브(올림픽) = 세트제, 컴파운드 = 15발 합산제.'],
+          ['단체전', '3명 × 2발 = 6발 세트 · 먼저 5세트포인트 (혼성은 2명 × 2발).'],
+          ['화살 채점', '링 경계선에 걸치면 높은 점수로 인정.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagArchery() +
+        '<p class="fine">10링 = 노란 원, X10 = 그 안쪽 반원(동점 때 우선).</p>' +
+        ex('10링에 걸치면 10점. 10링 한가운데(X10)에 맞으면 동점 때 앞선다.') +
+        rules([
+          ['리커브 세트 점수', '이기면 2점 · 비기면 1점 · 지면 0점 → 먼저 6점. 5-5면 슛오프.'],
+          ['슛오프', '1발씩 쏴 중심에 가까운 쪽 승 — 점수가 같으면 중심 거리로 결정.'],
+          ['컴파운드', '15발 합산 (만점 150) · 동점이면 슛오프.'],
+          ['단체·혼성', '세트포인트 5점 먼저 (혼성 4발, 단체 6발 세트).']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['시간 초과', '정해진 시간(번갈아 쏠 때 1발 20초) 안에 못 쏘면 → 그 화살 실점.'],
+          ['신호 전 · 후 발사', '시작 신호 전이나 종료 신호 후에 쏘면 → 그 엔드 최고점 화살 하나가 미스 처리.'],
+          ['다른 표적에 명중', '남의 표적에 맞은 화살 → 미스(0점).'],
+          ['과녁 화살 과다', '한 엔드에 정해진 수보다 많이 꽂히면 → 낮은 점수 화살부터 미스 처리.'],
+          ['연습 구역 밖 발사', '연습 종료 후 경기장에서 활을 당겨 쏘면 → 다음 엔드 최고점 화살 미스.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['라인 경계', '화살이 링 경계선에 걸치면 → 높은 점수로 인정.'],
+          ['화살 맞고 튕김', '다른 화살에 맞고 튕겨도 → 맞은 화살의 점수로 인정.'],
+          ['X10', '10링 안쪽 반원 — 점수는 10점, 동점 때 X 개수로 순위.'],
+          ['동점 처리', 'X10 많은 쪽 → 10 많은 쪽 → 그래도 같으면 슛오프.'],
+          ['단체전 순서', '3명이 2발씩 6발이 1세트 — 혼성은 남녀 2발씩 4발.']
+        ]) +
+        ex('9링·10링 경계선에 걸친 화살 → 10점!') +
+        callout('리커브 개인전은 <b>6세트포인트</b>, 단체·혼성은 <b>5세트포인트</b> 먼저 — 슛오프는 1발.', 'point');
+    }
+  });
+
+  /* 11. 펜싱 */
+  regSport({
+    id: 'fencing', name: '펜싱', icon: '🤺', accent: '#475569', cats: ['hero'],
+    short: '플뢰레·에페·사브르 유효면 & 우선권',
+    intro: '플뢰레 · 에페 · 사브르 3종 유효면 & 우선권',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('에페=온몸+마음껏, 플뢰레=몸통만+우선권, 사브르=허리 위+베기!') +
+        tiles([
+          ['플뢰레', '몸통만 · 찌르기', '우선권 O'],
+          ['에페', '온몸 · 찌르기', '우선권 X — 동시에 맞으면 둘 다 1점'],
+          ['사브르', '허리 위 · 베기+찌르기', '우선권 O'],
+          ['경기', '풀 5점 · 토너먼트 15점', '단체 45점 (3명 × 9경기)']
+        ]) +
+        ex('에페에서 0.01초 차로 둘 다 찔렀다 → 양쪽 1점. 플뢰레는 우선권 있는 쪽만 1점.') +
+        rules([
+          ['풀리그', '5점 먼저 — 3분.'],
+          ['토너먼트', '15점 먼저 — 3분 × 3라운드 (사이 1분 휴식).'],
+          ['단체전', '3명이 3바퀴 9경기 합산 → 45점 먼저.'],
+          ['전자호구', '유효면을 찌르면 등이 켜짐 — 오프타깃은 불이 안 들어옴.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagFencing() +
+        '<p class="fine">초록 = 플뢰레 유효면 · 파랑 = 에페 유효면 · 주황 = 사브르 유효면.</p>' +
+        ex('플뢰레에서 팔에 찔리면 → 무효(오프타깃). 사브르에서 허벅지를 베면 → 무효.') +
+        rules([
+          ['플뢰레', '몸통(겨드랑이~허리·사타구니) + 턱 아래 빕. 머리·팔·다리는 무효.'],
+          ['에페', '머리부터 발끝까지 전신 — 신발·옷·장비까지 유효.'],
+          ['사브르', '허리 위(머리·팔·몸통) — 베기와 찌르기 모두 유효.'],
+          ['우선권', '플뢰레·사브르만 — 먼저 공격을 시작한 쪽에 우선권. 방어는 패리 후 반격해야 점수.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['오프타깃', '플뢰레: 팔·머리·다리 / 사브르: 허리 아래 → 무효.' + ex('사브르에서 허벅지를 맞으면 → 무효, 그 사이 상대가 찔렀으면 상대 1점.')],
+          ['피스트 밖', '양발이 피스트 밖으로 나가면 → 상대 1점.'],
+          ['유효면 가리기', '플뢰레에서 손·옷으로 몸통을 가리면 → 반칙(경고, 맞은 점수는 무효).'],
+          ['상대 검 잡기 · 밟기', '손으로 상대 검을 잡거나 발로 밟으면 → 반칙.'],
+          ['플레슈', '사브르: 뒤발이 앞발을 넘어가는 플레슈 → 반칙 (플뢰레·에페는 허용).']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['에페 동시 터치', '우선권 없음 — 둘 다 찔렀으면 양쪽 1점.'],
+          ['플뢰레 · 사브르', '우선권이 있는 쪽만 점수. 동시에 맞고 우선권이 없으면 둘 다 0점.'],
+          ['리포스트', '패리 후 바로 찌르는 반격 — 우선권을 가져오는 행동.'],
+          ['검을 떨어뜨림', '경기 중 검을 떨어뜨리면 → 경고(1그룹).'],
+          ['피스트 한 발', '뒤로 물러날 수 있고, 앞발이 앞으로 나가는 것도 OK (플레슈만 사브르 금지).']
+        ]) +
+        ex('내가 먼저 찌르는 동작을 시작했고 상대도 동시에 찔렀다 → 둘 다 등이 켜져도 내 점수.') +
+        callout('3종 구분: <b>몸통(플뢰레) · 온몸(에페) · 허리 위(사브르)</b> — 그리고 우선권은 <b>플뢰레·사브르만</b>.', 'point');
+    }
+  });
+
+  /* 12. 쇼트트랙 */
+  regSport({
+    id: 'shorttrack', name: '쇼트트랙', icon: '⛸️', accent: '#1E40AF', cats: ['winter', 'hero'],
+    short: '임페딩 · 추월 · 계주 터치 · 페널티',
+    intro: '임페딩 · 추월 · 계주 터치 · 페널티',
+    core: function (host) {
+      host.innerHTML =
+        tldrHTML('추월은 언제든 OK! 나란해지기 전 접촉·방해는 추월한 쪽 책임!') +
+        tiles([
+          ['한 바퀴', '111.12m', '반시계 · 안쪽이 왼손'],
+          ['거리', '500 · 1000 · 1500m', '계주 남 5000 · 여 3000 · 혼성 2000m'],
+          ['계주', '4명', '마지막 2바퀴는 한 명이'],
+          ['페널티', 'PEN', '그 레이스 기록 상실 · 맨 뒤 순위']
+        ]) +
+        ex('안쪽으로 파고들다 앞 선수와 부딪히면 → PEN, 내 실격.') +
+        rules([
+          ['앞선 선수 우선권', '앞서 있는 선수가 우선 — 직선에서 나란히(레벨) 서면 우선권을 나눠 가짐.'],
+          ['추월', '언제든 가능 — 단, 나란해지기 전까지는 부딪힘 책임이 추월한 쪽에.'],
+          ['계주 교대', '뒤에서 밀기(터치) — 4명 모두 달리고 마지막 2바퀴는 한 명이.'],
+          ['판정', '분명하고 명백할 때만 페널티 — 애매한 접촉은 넘어감.']
+        ]);
+    },
+    diag: function (host) {
+      host.innerHTML =
+        diagShortTrack() +
+        '<p class="fine">반시계 방향 · 안쪽(주황 블록)이 왼손.</p>' +
+        ex('앞 선수가 라인을 지켰는데 내가 뒤에서 접촉하면 → 나만 PEN.') +
+        rules([
+          ['오프트랙', '코스 블록 안쪽(왼쪽)으로 질러가면 반칙.'],
+          ['레벨', '직선에서 스케이트와 엉덩이가 나란해지면 우선권 공유 — 코너에선 앞 선수 우선.'],
+          ['직선 레인 체인지', '엉덩이가 상대 어깨보다 앞설 때만 가능 — 코너에선 금지.'],
+          ['계주 교대', '마지막 2바퀴 교대는 마지막 코너 진입 전 직선에서 — 아니면 PEN.']
+        ]);
+    },
+    no: function (host) {
+      host.innerHTML =
+        ynNo([
+          ['임페딩', '밀기·막기·충돌로 상대 경기를 흔들면 → PEN.' + ex('안쪽으로 파고들다 접촉 → PEN, 해당 레이스 실격.')],
+          ['오프트랙', '코스 블록 안쪽(왼쪽)으로 질러 달리면 → PEN.'],
+          ['계주 터치 누락', '교대 터치 없이 넘어가면 → PEN.'],
+          ['계주 마지막 2바퀴', '다른 선수가 마지막 2바퀴를 달리면 → PEN (넘어지면 예외).'],
+          ['나란하기 전 레인 체인지', '직선에서 엉덩이가 상대 어깨를 못 넘었는데 옆으로 붙어 접촉 → PEN.'],
+          ['추월당하는데 길 막기', '바깥으로 비켜주지 않아 방해하면 → 옐로/레드카드.']
+        ]);
+    },
+    yes: function (host) {
+      host.innerHTML =
+        ynYes([
+          ['추월', '언제든 OK — 단, 나란해지기 전 접촉 책임은 추월한 쪽.'],
+          ['계주', '뒤에서 밀기로 교대 — 마지막 2바퀴는 한 선수가 완주.'],
+          ['페널티가 아니면', '분명하고 명백한 반칙만 PEN — 애매한 접촉은 그냥 넘어감.'],
+          ['카드 3단계', 'PEN → 옐로카드(그 거리 전체 기록 상실) → 레드카드.'],
+          ['2026 규칙', '임페딩·킥아웃이 한 레이스에 여러 번이면 옐로카드(YC-2).']
+        ]) +
+        ex('1500m에서 앞 선수가 넘어지고 내가 피하느라 3위로 들어오면 → 상대 PEN으로 내가 은메달.') +
+        callout('쇼트트랙은 <b>먼저 결승선을 찍은 사람</b>이 아니라 <b>반칙 없는 사람</b>이 순위를 받는 종목 — 판정이 결과를 바꿉니다.', 'point');
+    }
+  });
+
+  /* ========== 6) 홈 · 분류 필터 ========== */
+  (function buildHome() {
+    var grid = document.getElementById('home-grid');
+    var bar = document.getElementById('catBar');
+    var CATS = [
+      { id: 'all', label: '전체', match: function () { return true; } },
+      { id: 'ball', label: '구기 · 라켓', match: function (f) { return f.cats.indexOf('ball') >= 0; } },
+      { id: 'winter', label: '동계 · 과녁', match: function (f) { return f.cats.indexOf('winter') >= 0; } },
+      { id: 'hero', label: '올림픽 효자', match: function (f) { return f.cats.indexOf('hero') >= 0; } }
+    ];
+    var cur = 'all';
+    try { cur = sessionStorage.getItem('sportsFilter') || 'all'; } catch (e) {}
+
+    FOLDERS.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'folder-tile';
+      b.setAttribute('data-folder', f.id);
+      b.innerHTML = '<span class="ft-name"><span class="ft-ico" aria-hidden="true">' + f.icon + '</span>' + f.name + '</span><span class="ft-desc">' + f.short + '</span>';
+      b.addEventListener('click', function () { pushEntry(folderEntry(f)); });
+      grid.appendChild(b);
+    });
+
+    function applyCat(id) {
+      var found = false;
+      CATS.forEach(function (c) { if (c.id === id) found = true; });
+      if (!found) id = 'all';
+      cur = id;
+      try { sessionStorage.setItem('sportsFilter', id); } catch (e) {}
+      var cat = CATS.filter(function (c) { return c.id === id; })[0];
+      Array.prototype.forEach.call(bar.children, function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-cat') === id ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(grid.children, function (t) {
+        var f = FOLDER_BY_ID[t.getAttribute('data-folder')];
+        t.hidden = !cat.match(f);
+      });
+    }
+
+    CATS.forEach(function (c) {
+      var n = FOLDERS.filter(c.match).length;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat-chip';
+      b.setAttribute('data-cat', c.id);
+      b.textContent = c.label + ' (' + n + ')';
+      b.addEventListener('click', function () { applyCat(c.id); });
+      bar.appendChild(b);
+    });
+
+    applyCat(cur);
+  })();
+
+  navStack.push(homeEntry);
+  renderNav();
+})();
+</script>
+<script>
+/* 방문자 수 카운터 — Abacus(abacus.jasoncameron.dev) 무료 JSON 카운터. 가입·키·쿠키·개인정보 수집 없음.
+   같은 탭 새로고침은 sessionStorage로 중복 집계하지 않고, 오프라인·차단 등 실패 시 조용히 숨김. */
+(function () {
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  var NS = 'johiyoutrip.github.io', KEY = 'sports-visits';
+  var FLAG = 'johiyoutrip.sportsVisitCounted';
+  var pill = document.getElementById('visitPill');
+  var out = document.getElementById('visitCount');
+  if (!pill || !out || !window.fetch) return;
+  var counted = false;
+  try { counted = sessionStorage.getItem(FLAG) === '1'; } catch (e) {}
+  var url = BASE + (counted ? 'get/' : 'hit/') + NS + '/' + KEY;
+  fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var n = data && Number(data.value);
+      if (typeof n !== 'number' || !isFinite(n)) throw new Error('bad value');
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      out.textContent = n.toLocaleString('ko-KR');
+      pill.hidden = false;
+    })
+    .catch(function () { pill.hidden = true; });
+})();
+</script>
+</body>
+</html>
